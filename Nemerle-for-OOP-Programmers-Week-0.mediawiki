@@ -1,0 +1,425 @@
+In this first lesson, we will get in touch with Nemerle syntax,
+and some of the basic features of the language. At the end, we will also
+learn how to install and configure a usable Nemerle compiler.
+
+We assume that you have general knowledge about all the items that
+are treated here, so we won't dig so much into them.
+
+== Values and Variables ==
+
+Just as a review: a ''value'' is a place in memory that holds some
+data. Each value has an ''identifier'', or name, which allows
+us to refer to its contents, and operate on it. In most languages,
+identifiers declared in code are read-write variables, but this is not
+the default scheme in Nemerle. Indeed, there are two kinds of identifiers:
+'''mutable''' and '''immutable'''.
+
+Immutable identifiers ('''values'''), far more commonly used in Nemerle, are
+defined with the following syntax. There's always an initializer,
+because if there wasn't, we wouldn't be able to use it at all:
+```nemerle
+def name : type = value
+```
+
+For mutable identifiers ('''variables''') we just change the <code>def</code> keyword to
+<code>mutable</code>, like this:
+```nemerle
+mutable name : type = value
+```
+
+Immutable values are typically used for naming some object, and
+using that same instance for the life of the value. Mutable 
+variables are used as place holders for some data which is meant to be 
+changed in further computation. You will see that such a distinction 
+leads to a different approach to solving programming problems.
+
+== Type Inference ==
+
+You might have wondered why we use a special keyword for declaring
+values, instead of just writing <code>type name;</code> as in C. This is
+because the type can be skipped in most cases. So instead of writing:
+```nemerle
+def x : int = 42;
+```
+you write:
+```nemerle
+def x = 42;
+```
+
+This is not limited to literals, as you can also write something like:
+```nemerle
+mutable y = null;
+// do something
+y = SomeComplexObject ();
+```
+
+This is still OK.
+
+== Methods ==
+As you surely know, a method or function is a group of statements, 
+executed sequentially, which are given a meaningful name. Optionally, methods
+can have a ''return value'' as the final value of the computation. Methods
+can also have ''parameters'', that is, values that are given to the method
+so it can know what to do. The general syntax for methods is:
+
+```nemerle
+name ( parameter1 : type, parameter2 : type ... ) : return_type
+```
+
+As you can see, the only difference when compared against C#, C++ or Java 
+is that types are written after the parameter name, instead of before them. 
+This is just a matter of convention; Visual Basic, for example, also
+places it after the name.
+
+''NOTE:'' type inference is not available for parameters and return types
+of methods. Having type inference for public methods could lead to accidently
+changing exported interfaces of classes &mdash; which is Not Good&trade;.
+We plan to implement it for private methods though.
+
+=== Returning Values ===
+Continuing in the functional programming tradition, Nemerle doesn't
+use '''return''' or any other keyword to specify which value a function 
+gives back as it's result. This fits very well in Nemerle: there are no goto, 
+break or label statements that could disrupt normal program flow (well, 
+there are some macros extending the language to allow them, but for now 
+let us just ignore them).
+
+The question then arises: if there is no keyword, how does the
+compiler know which value to return? The answer is very easy: 
+the last value that has been computed. The easiest example to understand
+this is:
+```nemerle
+add (number1 : int, number2 : int) : int {
+    number1 + number2
+}
+```
+So the function's return type should agree with the type of last
+expression in its body. If it does not yield any value, then the function
+does not return anything (and its return type is called '''void''').
+
+== Primitive Types ==
+Well, up to this point we have used the word '''type''' lots of times, but 
+we have not really defined it. ''Type'' is a fundamental concept in Object
+Oriented Programming. It represents an abstract idea of what a value
+is. For now, we will only introduce the primitive types:
+
+<table border=1>
+  <tr>
+    <th>Short name</th>
+    <th>Full name</th>
+    <th>Description</th>
+  </tr>
+
+  <tr>
+    <td><code>sbyte</code></td>
+    <td><code>System.SByte</code></td>
+    <td>A signed 8-bit wide integer.</td>
+  </tr>
+  
+  <tr>
+    <td><code>short</code></td>
+    <td><code>System.Int16</code></td>
+    <td>A signed 16-bit wide integer.</td>
+  </tr>
+  
+  <tr>
+    <td><code>int</code></td>
+    <td><code>System.Int32</code></td>
+    <td>A signed 32-bit wide integer.</td>
+  </tr>
+
+  <tr>
+    <td><code>long</code></td>
+    <td><code>System.Int64</code></td>
+    <td>A signed 64-bit wide integer.</td>
+  </tr>
+
+  <tr>
+    <td><code>byte</code></td>
+    <td><code>System.Byte</code></td>
+    <td>An unsigned 8-bit wide integer.</td>
+  </tr>
+  
+  <tr>
+    <td><code>ushort</code></td>
+    <td><code>System.UInt16</code></td>
+    <td>An unsigned 16-bit wide integer.</td>
+  </tr>
+  
+  <tr>
+    <td><code>uint</code></td>
+    <td><code>System.UInt32</code></td>
+    <td>An unsigned 32-bit wide integer.</td>
+  </tr>
+
+  <tr>
+    <td><code>ulong</code></td>
+    <td><code>System.UInt64</code></td>
+    <td>An unsigned 64-bit wide integer.</td>
+  </tr>
+
+  <tr>
+    <td><code>string</code></td>
+    <td><code>System.String</code></td>
+    <td>An immutable string of characters.</td>
+  </tr>
+  
+  <tr>
+    <td><code>char</code></td>
+    <td><code>System.Char</code></td>
+    <td>A character, represented internally by a 16-bit integer.</td>
+  </tr>
+  
+  <tr>
+    <td><code>void</code></td>
+    <td><code>System.Void</code></td>
+    <td>A type with exactly one value, named <code>()</code> in Nemerle. 
+        Used when a method doesn't return anything sensible.</td>
+  </tr>
+  
+  <tr>
+    <td><code>float</code></td>
+    <td><code>System.Single</code></td>
+    <td>A 32-bit IEEE floating point number.</td>
+  </tr>
+  
+  <tr>
+    <td><code>double</code></td>
+    <td><code>System.Double</code></td>
+    <td>A 64-bit IEEE floating point number.</td>
+  </tr>
+  
+  <tr>
+    <td><code>decimal</code></td>
+    <td><code>System.Decimal</code></td>
+    <td>A type used for money representation.</td>
+  </tr>
+</table>
+
+During this course you probably won't touch anything beside <code>int</code>,
+<code>string</code>, <code>char</code> and <code>void</code>, so don't bother remembering
+the above :-)
+
+The Full Name is the name used in the Base Class Libraries (BCL), which you 
+can use to lookup information in the ''.NET Framework SDK Documentation'', or 
+similar reference. In code it is easier to use the short name, but the longer 
+one is equally valid. They are interchangeable.
+
+Nemerle is based on Microsoft .NET Framework, or its free implementation,
+Mono. That means that these types are not really just for Nemerle, but
+are common for any language targeting the .NET Framework. You have to adapt 
+to this new platform, because while the syntactical parts of the language 
+come from Nemerle, the practical parts (interaction with the user, 
+communication over a network) come from the BCL. If you come from C#, you 
+very likely know the Base Class Libraries well already. If you are new to 
+.NET, you will need an introduction, so we will start with some working 
+examples.
+
+== Simple Examples ==
+
+For example, if I wanted to ask the user for her/his name and present 
+a greeting, I would write a program something like this:
+```nemerle
+def name = System.Console.ReadLine ();
+System.Console.WriteLine ("Hello " + name);
+```
+You can save these two lines into a file, say <code>greeting.n</code>. Compile it
+using:
+  ncc greeting.n
+and then run it (at the Windows cmd prompt):
+  out
+(or on Linux with mono, in a terminal window):
+  mono out.exe
+
+Nemerle does not require you to provide any classes or methods, you can
+just throw expressions to evaluate into a file and it will run it.
+
+Another way to start a program's execution is to write a static method
+called <code>Main</code> in some class. So here, the example would be:
+```nemerle
+class Greeter {
+  public static Main () : void
+  {
+    def name = System.Console.ReadLine ();
+    System.Console.WriteLine ("Hello " + name);
+  }
+}
+```
+
+You cannot mix these two techniques, or for that matter, place top-level
+code in more than one file. What you can do is define some classes
+before (but not in the middle, or after) the actual code to be executed.
+This is what we will do in this course, as it is more concise.
+
+So the most sophisticated way to write this simple example would be:
+```nemerle
+class Asker {
+  public static Run () : string
+  {
+    System.Console.ReadLine ()
+  }
+}
+
+def name = Asker.Run ();
+System.Console.WriteLine ("Hello " + name);
+```
+
+== Decision Statements ==
+
+One of the main functionalities in every programming language is the
+ability to execute instructions depending on some values or some input
+from the user. If you know some other language, this should be a familiar
+concept.  The relational operators in Nemerle are the ones
+found in C#, C++ and Java:
+
+<table border=1>
+  <tr><td><code>==</code></td><td>Equal to</td></tr>
+  <tr><td><code>!=</code></td><td>Not equal to</td></tr>
+  <tr><td><code>&gt;</code></td><td>Greater than</td></tr>
+  <tr><td><code>&gt;=</code></td><td>Greater or equal than</td></tr>
+  <tr><td><code>&lt;</code></td><td>Less than</td></tr>
+  <tr><td><code>&lt;=</code></td><td>Less or equal than</td></tr>
+</table>
+
+''NOTE:'' other languages, such as Visual Basic or Pascal, use
+<code>=</code> as the logical operator for equal to. This is an assignment
+operator in Nemerle, therefore it is an error to use it as a relational
+operator.
+
+Results from relational operators can be saved in <code>bool</code> values,
+and these values can be used like any other:
+```nemerle
+def number = int.Parse (System.Console.ReadLine ());
+def isEven = (number % 2) == 0;
+System.Console.Write ("The number is even :");
+System.Console.Write (isEven);
+```
+This code will show <code>True</code> or <code>False</code> depending on the
+input from the user.
+
+=== Combining relational operators ===
+
+Sometimes it is necessary to combine more than one condition. This can be
+done using the following operators:
+
+<table border=1>
+  <tr><td><code>! c</code></td>
+  <td>Negation, returns <code>true</code> if <code>c</code> was <code>false</code>, and <code>false</code> if <code>c</code> was <code>true</code>.</td></tr>
+  <tr><td><code>c1 && c2</code></td>
+  <td>And, checks <code>c1</code>, if it is <code>false</code> returns <code>false</code> otherwise returns <code>c2</code>.</td></tr>
+  <tr><td><code>c1 || c2</code></td><td>Or, checks <code>c1</code>, if it is <code>true</code> returns <code>true</code> otherwise returns <code>c2</code>.
+  </td></tr>
+</table>
+
+Both <code>&&</code> and <code>||</code> are evaluated lazily, which means the
+following code:
+
+```nemerle
+when (foo != null && foo.Length > 0)
+  System.Console.WriteLine (foo);
+```
+
+will never yield <code>NullReferenceException</code>, because the 
+<code>foo.Length</code> will not be evaluated if <code>foo != null</code>
+was false.
+
+This is the same behavior as in all C-like languages.
+
+=== Using conditions ===
+
+Once we have learned how to check for conditions, it's time to learn how
+to execute a piece of code depending on them. The three main conditional 
+constructs for this task are:
+```nemerle
+when (condition)
+  code
+```
+'''<code>when</code>''' executes the code only when the condition is <code>true</code>.
+```nemerle
+unless (condition)
+  code
+```
+'''<code>unless</code>''' executes the code only when the condition is <code>false</code>.
+```nemerle
+if (condition)
+  code1
+else
+  code2
+```
+'''<code>if..else</code>''' executes the first block of code when
+the condition is <code>true</code>, or the second if its result is
+<code>false</code>. On the main C-family languages, the notion of ''when''
+or ''unless'' clauses does not exist, so they are managed using ''if''s
+without ''else''. In Nemerle, '''every ''if'' has its ''else''.'''
+
+As you can see:
+```nemerle
+unless (something)
+  DoSomethingElse ()
+```
+is exactly the same as:
+```nemerle
+when (!something)
+  DoSomethingElse ()
+```
+Whether or not you use <code>unless</code> is up to you: use what reads 
+better to you. No styling guidelines here.
+
+In Nemerle, conditional statements are also functions (as in other
+functional languages), so the type of the return value of each branch
+must be the same. However, these constructs are mostly used as they are 
+in C# or Java (the type of both branches is <code>void</code>), so
+there should be no problem if you don't miss your final <code>;</code>. This
+is specially important in ''when''/''unless'', because, as stated in
+[[Secondary_expressions_%28ref%29#When_expression|Language Reference]], 
+they really translate to an ''if...else'' statement, which returns <code>()</code>.
+
+== Code blocks ==
+
+The final word of this week are code blocks. Conditional statements 
+support just a single statement written within their body. However,
+most of the time, you will need to execute more than one statement. This
+is achieved using ''code blocks'': a series of statements written
+inside { and }, that are evaluated sequentially, and whose return type
+is the last value computed (remember, it's a functional language).
+
+== Exercises ==
+
+The homework for this week is very easy to do. The intention is that the 
+hardest part is the Nemerle installation.
+
+=== Install Nemerle ===
+
+Install the latest stable version of Nemerle in Linux, Windows,
+MacOS or whatever operating system you use. If you use Linux or MacOS,
+you will need to install [http://www.mono-project.com Mono] first. If 
+you use Windows, you will need the latest release of .NET Framework
+2.0 (Beta 2 is too old, use at least the August 2005 CTP). 
+
+The [[Step by step guide to get Nemerle compiler running]] on our
+Webpage has all the details, including MS.NET/Mono installation
+instructions.
+
+You can ask any questions on the course mailing list. You can also
+configure some editors (such as SciTE, VIM, XEmacs, Kate, GEdit, mcedit)
+for Nemerle syntax highlighting. You can find [http://nemerle.org/svn/nemerle/trunk/misc/ configuration files]
+in the SVN repository.
+
+Version 0.9.4 works with .NET 3.5 and Visual Studio 2008 using [http://nemerle.org/wiki/images/d/df/NemerleSetup-2008May-8036.zip VS2008 integration]. If you have no VS2008 installed, you should install it from [http://www.microsoft.com/downloads/details.aspx?FamilyID=aca38719-f449-4937-9bac-45a9f8a73822&DisplayLang=en  Visual Studio 2008 Shell (free)]. See additional info at [http://rsdn.ru/article/nemerle/Nemerle.VsIntegration-en.xml VS integration project page] at RSDN.
+See last info about downloads at [http://nemerle.org/Download Nemerle Download Page]
+
+=== Exercise 1 ===
+
+Create a console application that asks the user for two numbers and then
+shows them added, subtracted, multiplied, divided and its modulus. You
+can also build upon it a program that shows the sin, cosine and tangent
+of a specified angle (look in the <code>System.Math</code> class).
+
+=== Exercise 2 ===
+
+Add a menu (a list of possible operations and a prompt for a choice)
+to this program so the user can choose which operation to
+perform. Implements separate methods for reading numbers and displaying
+the menu.
+
+[[Nemerle for OOP Programmers Table of Contents] ToC] | [[Nemerle for OOP Programmers Week 1] Week 1]

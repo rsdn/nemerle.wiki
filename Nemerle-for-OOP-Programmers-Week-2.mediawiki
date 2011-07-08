@@ -1,0 +1,592 @@
+This week we will learn some basics of 
+[http://en.wikipedia.org/wiki/Functional_programming functional programming]. 
+You're not assumed to know anything about this topic, as we will go 
+into much detail here. There is a lot of new material this week -- this
+is where we leave the safe and known OO land.
+
+== Introduction to Functional Programming ==
+
+The basic idea of Functional Programming (FP) is to consider the entire 
+program as an expression to be evaluated, and not to think about computation 
+as being performed step by step and updating memory. So the functional 
+program in general does not update this and that memory location, but rather 
+creates new objects (this is why virtually all functional languages 
+rely on the garbage collector.)
+This is how functions work in math -- they take values and return 
+values, but don't change anything in particular.
+
+There are ''pure'' functional languages, which prohibit any change to 
+existing objects (in other words both fields of objects and variables
+are always immutable.) They are also very often ''lazy'', which means
+parameters passed to a function are not evaluated until the function
+actually needs them (which may seem like an optimization to you, unless
+you've ever tried Haskell :-). 
+
+Nemerle is neither pure nor lazy, but it does support the key FP concept 
+of immutability.
+
+The second key concept is the ability to use functions as data, that 
+is, to pass functions as parameters and store them in data structures. 
+This feature is known as 
+[http://en.wikipedia.org/wiki/First_class_function first class functions]. 
+Nemerle provides this.
+
+There are other related concepts -- for example type inference and
+parametric polymorphism (generics) -- which are very often used in 
+functional languages.  Variant data structures and pattern matching 
+are also notable concepts. We will find out more about these later, 
+but for now we will focus on core features of FP.
+
+To recap, the basic ideas behind FP in Nemerle are that:
+*You can make fields of persistent data structures immutable (this is even the default, last week you saw that to make a field updatable, you need to use the <code>mutable</code> modifier).
+*You can define your temporary local variables to be immutable (<code>def</code> is shorter than <code>mutable</code> isn't it? :-)
+*You can use functions as values, as well as other FP goodies.
+
+OK, I can see this is getting a little boring, so let's proceed 
+with some examples.
+
+=== Local functions ===
+
+In addition to defining methods in classes or modules, one can define some
+small helper functions inside other functions. For example:
+
+```nemerle
+class LocalFunctionExample {
+  public static Main () : void
+  {
+    def say_hello () : void {
+      System.Console.WriteLine ("Hello!");
+    }
+
+    say_hello ();
+    say_hello ();
+  }
+}
+```
+
+It shouldn't come as a big surprise to see "Hello!" written twice by this 
+program. The <code>say_hello</code> local function is defined inside <code>Main</code>, 
+and can only be referenced within <code>Main</code> (it's local to it, right?).
+
+You can also skip <code>Main</code> altogether, as we've seen earlier:
+
+```nemerle
+def say_hello () : void {
+  System.Console.WriteLine ("Hello!");
+}
+
+say_hello ();
+say_hello ();
+```
+
+Moreover, because <code>say_hello</code> is local, type inference is 
+supported, so we can skip the <code>void</code> type annotation:
+
+```nemerle
+def say_hello () {
+  System.Console.WriteLine ("Hello!");
+}
+
+say_hello ();
+say_hello ();
+```
+
+=== Passing functions as parameters ===
+
+Once you have defined a local function, you can pass it to another
+function as a parameter. For example we can have a special function
+that runs the passed function <code>f</code> twice:
+
+```nemerle
+def run_twice (f) {
+  f ();
+  f ();
+}
+```
+
+We didn't specify a type for <code>f</code>, because type inference takes 
+care of this. Nemerle sees that <code>f</code> is used as a function in 
+the body of <code>run_twice</code>.
+
+Now, we can define a function <code>say_hello</code>, and pass it to <code>run_twice</code>:
+
+```nemerle
+def say_hello () {
+  System.Console.WriteLine ("Hello!");
+}
+
+run_twice (say_hello);
+```
+
+=== Lexical scoping ===
+
+Local functions can see all the identifiers defined in their parent
+function. For example:
+
+```nemerle
+def hello = "Hello!";
+def say_hello () {
+  System.Console.WriteLine (hello);
+}
+
+say_hello ();
+say_hello ();
+```
+
+When a local function references an identifier, it sees the nearest one  
+defined before it (in program text). This property is called ''lexical scoping''. 
+So here, when <code>say_hello</code> refers to <code>hello</code>, it gets the 
+closest previous definition: "Hello!". Note that other <code>hello</code> 
+identifiers may be defined in other contexts and used without conflict. 
+The rules of lexical scoping keep them separate.
+
+== Lists ==
+
+Lists are a very important data structure in FP, and are used even 
+more often than arrays in imperative programming. 
+
+Lists are constructed out of list cells. Each cell has a '''head''' 
+(the element held in the cell) and '''tail''' -- a pointer to another 
+cell. There is a special cell called '''nil''' which serves as an 
+empty list. List cells cannot be changed once they are constructed. 
+On the one hand, it means you cannot update the cell number or order 
+of a list once it is constructed, but on the other hand mischief 
+can't be done to a list that you pass to others.
+
+While lists cannot be changed once constructed, they can share the tail.
+For example:
+
+       42
+       |
+       V
+  10-->34-->27-->nil
+
+Here the lists <code>[10, 34, 27]</code> and <code>[42, 34, 27]</code> share
+the list <code>[34, 27]</code>. Because lists are immutable this sharing 
+cannot do any harm. All Nemerle lists share the empty list.
+
+The list constructor is <code>::</code>, while nil is referred to as
+<code>[]</code>. Therefore <code>1 :: []</code> means we want a list cell
+with 1 in the head and the empty list in the tail, which is another
+way of saying we want a single element list with 1. After this object
+is constructed we can make a two element list:
+```nemerle
+def l1 = 1 :: [];
+def l2 = 42 :: l1;
+```
+Here, we chain list <code>l1</code> to <code>l2</code> to make a longer list. 
+Of course, you can define this list in one expression: <code>42 :: 1 :: []</code>. 
+If you don't like all those colons, there is shorter notation: 
+<code>[42, 1]</code>. This short form is convenient to use in 
+''pattern matching''. 
+
+=== Pattern matching ===
+
+The basic idea behind a matching like this:
+
+```nemerle
+match (some_value) {
+  | pattern1 => expr1
+  | pattern2 => expr2
+  ...
+}
+```
+
+is to inspect <code>some_value</code>, check if it looks like 
+<code>pattern1</code>, and if so, evaluate <code>expr1</code> return it as 
+the result. Patterns are checked until a match is found, and the 
+corresponding expression is returned. If all patterns fail to match 
+(which is uncommon, because patterns should be exhaustive, that is, 
+cover all possible values), an exception is thrown.
+
+There are several kinds of patterns, we shall briefly introduce some
+of them here.
+
+==== The wildcard pattern ====
+
+Wildcards are written as <code>_</code> and match any value, including 
+the <code>null</code> pointer (don't confuse this with the <code>nil</code> 
+list cell). It's like the <code>default:</code> case in <code>switch</code> 
+in C-like languages.
+
+==== Literal patterns ====
+
+Each literal (like <code>42</code>, <code>3.1415</code>, <code>"foobar"</code>,
+and <code>null</code>) is a valid pattern. This allows one to implement
+<code>switch</code> functionality with <code>match</code>:
+
+```nemerle
+match (some_number) {
+  | 1 => "one"
+  | 2 => "two"
+  | 3 => "three"
+  | _ => "a lot"
+}
+```
+
+==== List patterns ====
+
+When matching list patterns, both the <code>::</code> constructor and
+the <code>[1, 2]</code> syntax are available:
+
+```nemerle
+match (some_list) {
+  | [42, 42] => "two forty-two"
+  | [42, _] => "forty-two on first position of two-element list"
+  | [_, 42] => "forty-two on second position of two-element list"
+  | 42 :: _ => "forty-two on first position"
+  | _ :: 42 :: _ => "forty-two on second position"
+  | [] => "an empty list!"
+  | _ => "another list"
+}
+```
+
+Note that the ordering of pattern matching clauses matters, because it
+is possible they can overlap (here the first case overlaps the second
+and third, while the second overlaps the fourth, and so on). In the case
+of multiple possible matches, the first match wins.
+
+==== Variable patterns ====
+
+The variable pattern matches any value, just like the wildcard pattern,
+but additionally binds the value matched to a specified identifier.
+The identifiers used ''have to'' start with a lowercase letter (in order
+to avoid conflicts with variant options).
+They are always immutable (there is no <code>mutable</code> modifier 
+allowed here).
+
+For example a function to display all elements of a list would be:
+
+```nemerle
+using System.Console;
+
+def display (l) {
+  match (l) {
+    | head :: tail =>
+      Write ($ "$head, ");
+      display (tail)
+    | [] =>
+      WriteLine ("end")
+  }
+}
+
+display ([1, 2, 3])
+
+// Output: 1, 2, 3, end
+```
+
+The <code>display</code> function takes a list and matches it against
+the list <code>head :: tail</code>. If the match list is not empty, the 
+element of the current cell is bound to <code>head</code> and the rest 
+of the list is bound to <code>tail</code>. The function prints the value 
+of <code>head</code> and recursively calls itself to print out the 
+rest of the list. 
+
+When the function hits the end of the list, nil <code>[]</code> is 
+matched, <code>end</code> is written, and the function terminates.
+
+=== Simple list manipulation ===
+
+We now know the basic tools for list manipulation -- list construction
+and matching. Therefore we can proceed with some example functions.
+
+==== Filter ====
+
+<code>filter</code> is a function that is given a list and a functional 
+value as a parameter. It will return the list of elements from the 
+original list for which the functional value returned true.
+
+For example:
+
+```nemerle
+def is_even (x) { x % 2 == 0 }
+System.Console.WriteLine (filter ([1, 2, 3, 4], is_even));
+```
+
+should print out <code>[2, 4]</code>.
+
+In Nemerle, all basic data structures have the <code>ToString</code> method
+overridden to return contents of the data structure in a human readable
+form, therefore WriteLine does a good job displaying the list.
+
+So we're back to the <code>filter</code> code:
+
+```nemerle
+def filter (l, f) {
+  match (l) {
+    | x :: xs =>
+      def xs' = filter (xs, f);
+      if (f (x)) x :: xs'
+      else xs'
+    | [] => []
+  }
+}
+```
+
+First, the function does a match on the list argument. For the non-
+empty list case the head is bound to <code>x</code> and the tail to <code>xs</code>. 
+It is a common convention to call the head <code>x</code> or <code>y</code> and 
+the rest of the list <code>xs</code> or <code>ys</code>.
+
+Once the head and tail are bound the function calls itself to filter 
+the rest of the list. The result is put in value <code>xs'</code>.
+In Nemerle the apostrophe (<code>'</code>) character is a valid part
+of identifier names. A transform of <code>x</code> is often called <code>x'</code> 
+(say ''x-prime''); this convention comes from mathematics.
+
+Finally, depending on the return value of <code>f (x)</code>, the function 
+adds element <code>x</code> to the result, or skips it. If you're looking 
+for a return statement here, you won't find it! As you will recall from 
+Week 0, Nemerle functions simply return the the last value computed, 
+which in this example is either <code>x :: xs'</code> or <code>xs'</code>.
+
+Of course when the list is empty, filtering it yields an empty list.
+
+==== Side note: anonymous functions ====
+
+While testing the filter example, you might want to use a shorthand 
+that allows you to filter on any arbitrary expression on the fly. 
+To that end, it is possible to rewrite the even filter as:
+
+```nemerle
+System.Console.WriteLine (filter ([1, 2, 3, 4], fun (x) { x % 2 == 0 }));
+```
+
+If we use a local function just once, it is possible to make it 
+anonymous. The expression:
+
+```nemerle
+fun (some_parms) { some_expression }
+```
+
+is equivalent to:
+
+```nemerle
+{
+  def tmp (some_parms) { some_expression }
+  tmp
+}
+```
+
+that is, defining a local function and returning it right away. 
+Anonymous functions allow us to skip the superflous naming of 
+truly one time, 'throw-away' functions. 
+
+==== First N ====
+
+The <code>first_n</code> function returns first N elements of the list passed.
+
+```nemerle
+def first_n (l, n) {
+  if (n == 0)
+    []
+  else
+    match (l) {
+      | x :: xs => x :: first_n (xs, n - 1)
+      | [] => throw System.ArgumentException ("List too short")
+    }
+}
+
+System.Console.WriteLine (first_n (["foo", "bar", "baz"], 2))
+
+// Output: ["foo", "bar"]
+```
+
+Note how both arguments to <code>first_n</code> change as the function 
+executes: it recursively calls itself for the rest of the list with 
+the counter decremented. It is also interesting to see how the 
+function return value includes a call to itself.
+
+Another new thing here is the <code>throw</code> expression. It raises 
+an exception passed as an argument. <code>System.ArgumentException</code>
+is a class from BCL. Handling exceptions will be discussed later
+(next week probably).
+
+== Types and Generics ==
+
+We have used local functions which rely on type inference throughout this 
+lesson. However type inference is not available for global functions; 
+therefore it is good to know the exact way things get typed in Nemerle.
+
+=== Parametric types ===
+
+The list type is parametric (generic), so a list of integers has
+type <code>list [int]</code> and a list of strings has type <code>list
+[string]</code>. Note how square brackets (<code>[]</code>) are used for
+specifying the argument to the type. This is unlike C++, Java and C#,
+where the triangle brackets (<code>&lt;></code>) are used.
+
+There are other generic types provided by the BCL and standard Nemerle
+library. For example <code>Nemerle.Collections.Hashtable [K, V]</code>
+is a mutable collection mapping values of type <code>K</code> to values
+of type <code>V</code> (it inherits from <code>System.Collections.Generic.Dictionary 
+[K, V]</code>).
+
+Another important example of parametric types are arrays. Array is a 
+list-like type, so we felt there is no reason to make a special case of 
+it. The syntax for array types in Nemerle is <code>array [''type'']</code>, 
+where ''type'' is the type of the elements in the array.
+
+=== Function types ===
+
+The type of a function taking a <code>string</code> and returning an
+<code>int</code>, like the <code>int.Parse</code> method, is: <code>string ->
+int</code>. The <code>-></code> symbol is called the ''arrow'', so you 
+can read the previous type as ''string arrow int''. When a function 
+returns nothing, we use the <code>void</code> type. For example the 
+<code>System.Threading.Thread.Sleep</code> method, which sleeps for 
+<code>n</code> milliseconds has the type <code>int -> void</code>. Similarly, 
+when a function takes no arguments, we use the <code>void</code> type 
+before the arrow. So the type of <code>Main</code> is <code>void -> void</code>.
+
+We will talk about types of multi-argument functions next week.
+
+We now know how to write basic function types, so we can now write 
+a fully typed version of <code>filter</code>:
+
+```nemerle
+def filter (l : list [int], f : int -> bool) : list [int] {
+  match (l) {
+    | x :: xs =>
+      def xs' = filter (xs, f);
+      if (f (x)) x :: xs'
+      else xs'
+    | [] => []
+  }
+}
+```
+
+The body is exactly the same as previously, but we have provided
+explicit types for the arguments. 
+
+OK, the question here is: why type the function as <code>int</code>? 
+Because we intend to use it with a list of integers. Fine, you might 
+respond, but why limit our function to just integers? As you correctly 
+observe, the structure of the <code>filter</code> function would work 
+equally well for, say, a list of strings or a list of FooBars, if only 
+there was a way to type it less restrictively. This leads us naturally 
+to the idea of ''generic functions''.
+
+=== Generic functions ===
+
+What we would really like for our <code>filter</code> function is a 
+generic type, one that would allow the function to work on all 
+kinds of data. Unfortunately, because of subtyping and related 
+theoretically difficult problems, the type inferencer in Nemerle 
+cannot infer generic types for you. No worries, you can still 
+have generics, you just have to specify them yourself, using a 
+generic type declaration for your function: 
+
+* <code>def funname[''gentype0''] (parmlist) : funtype {body}</code>
+
+Here, we define a generic type parameter, <code>''gentype0''</code>, to be 
+used in the function. Think of <code>''gentype0''</code> as a placeholder 
+for any type. Substitute <code>''gentype0''</code> any place you would use 
+a single specific type in a function you want to make generic.
+
+With this knowledge, let's make a generic <code>filter</code>:
+
+```nemerle
+using System.Console;
+
+def filter[T] (l : list [T], f : T -> bool) : list [T] {
+  match (l) {
+    | x :: xs =>
+      def xs' = filter (xs, f);
+      if (f (x)) x :: xs'
+      else xs'
+    | [] => []
+  }
+}
+
+WriteLine (filter ([1, 2, 3, 4], fun (x) { x % 2 == 0 }));
+WriteLine (filter (["foo", "bar", "foox"], fun (x) { x.StartsWith ("foo") }));
+
+/* Output:
+[2, 4]
+["foo", "foox"]
+*/
+```
+
+The new, generic definition of <code>filter</code> can be read: for any type
+<code>T</code>, the first parameter has the type <code>list [T]</code>, the
+second <code>T -> bool</code> and the result type is <code>list [T]</code>. This
+allows a list of integers to be filtered as easily as a list of strings.
+However, the function type passed has to match the type of the list (try 
+passing the even lambda expression and a list of strings). This is because 
+we use the same generic type parameter <code>T</code> for list <code>l</code> and 
+function <code>f</code>.
+
+Using the same syntax, you can define generic parameter types for these 
+contexts:
+* <code>class classname[''gentype0''] {body}</code>
+* <code>public methodname[''gentype0''] (parmlist) : methodtype {body}</code>
+* <code>variant varname[''gentype0''] {body}  </code> (you will see more on variants in [[Nemerle_for_OOP_Programmers_Week_3#Variants|Week 3]])
+
+Because generic parameter declarations use the compact list syntax, you 
+can also declare multiple generics:
+* <code>class classname[''gentype0'', ''gentype1'', ... , ''gentypeN''] {body}</code>
+
+The use of generics in FP can bring a level of abstractness and compactness 
+to code that can be hard to match using the object-oriented paradigm by
+itself.
+
+=== Side note: names of generic parameters ===
+
+There is a convention, originating from ML, to call type parameters
+<code>'a</code>, <code>'b</code>, <code>'c</code>... which reads ''alpha'', ''beta'',
+''gamma''... As Nemerle supports apostrophes in identifiers, you're 
+free to follow it.
+
+In C++ there is a convention to call generic type parameters <code>T</code>, 
+while in C# one mostly uses descriptive names (something like 
+<code>ElementType</code>). Nemerle is still new, so perhaps a generic 
+naming convention for it will emerge, and come into common use.
+The standard library uses the ML convention.
+
+== Exercises ==
+
+In the first few exercises you should write a handful of short list
+manipulation functions. This is widely recognized as a good introduction
+to FP and I couldn't come out with anything better.
+
+The functions should throw an exception for invalid data (empty lists, element not
+found and so on). <code>System.ArgumentException</code> will be OK.
+
+Functions should come with one or two example invocations.
+
+=== Exercise 1 ===
+
+* <code>head[T] (l : list [T]) : T</code> returning first element of <code>l</code>
+* <code>tail[T] (l : list [T]) : list [T]</code> returning <code>l</code> without the first element
+* <code>length[T] (l : list [T]) : int</code> computing the length of <code>l</code>
+* <code>max (l : list [int]) : int</code> returning maximal element of given list of integers
+* <code>last[T] (l : list [T]) : T</code> returning the last element of a list
+* <code>last_n[T] (l : list [T], n : int) : list [T]</code> returning last <code>n</code> elements
+* <code>nth[T] (l : list [T], n : int) : T</code> returning <code>n</code>th element of <code>l</code>
+* <code>append[T] (l1 : list [T], l2 : list [T]) : list [T]</code> returning concatenation of <code>l1</code> and <code>l2</code> (please don't use the overloaded <code>+</code> operator that does exactly that ;-)
+* <code>range (l: list[int], from : int, to : int) : list [int]</code> returning list of all integers between <code>from</code> and <code>to</code> inclusive
+
+=== Exercise 2: iterators ===
+
+* <code>iter[T] (l : list [T], f : T -> void) : void </code> which should apply given function <code>f</code> to each element of <code>l</code> and ignore the results (as there are none)
+* <code>map[A, B] (l : list [A], f : A -> B) : list [B] </code> applying specified function <code>f</code> to each element of the list <code>l</code> and returning lists of results of applications
+* <code>forall[T] (l : list [T], p : T -> bool) : bool</code> returning true if given predicate <code>p</code> is true for all elements of the list <code>l</code> of <code>l</code>
+* <code>find[T] (l : list [T], p : T -> bool) : T</code> returning first element of <code>l</code> for which the condition <code>p</code> is true
+
+=== Exercise 3: flatten ===
+
+Write the function: <code>flatten[T] (l : list [list [T]]) : list [T]</code>
+concatenating given lists together. For example:
+```nemerle
+System.Console.WriteLine (flatten ([[1, 2], [3, 4], [5]]))
+```
+should output <code>[1, 2, 3, 4, 5]</code>.
+
+=== Exercise 4: SW again ===
+
+Take the [http://nemerle.org/~malekith/temp/chasing.n Star Wars example] from
+the previous week, possibly enriched with your Imperial Trooper and modify
+it to hold a lists of persons instead of 3 persons.
+
+[[Nemerle for OOP Programmers Table of Contents] ToC] | [[Nemerle for OOP Programmers Week 3] Week 3]

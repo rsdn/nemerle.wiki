@@ -1,0 +1,87 @@
+[[Category:Grokking Nemerle]]
+This page is a part of the [[Grokking Nemerle]] tutorial.
+
+== Tuples ==
+
+Tuples are forms of nameless data structures. They are usable when you
+need to return two or three values from a function.
+
+A tuple is constructed with:
+
+```nemerle
+(expr1, expr2, ..., exprN)
+```
+
+and deconstructed with:
+
+```nemerle
+def (id1, id2, ..., idN) = expr;
+```
+
+This def thing defines values called <code>id1</code> through <code>idN</code>
+and puts respective tuple members into them.
+
+Tuple types are written using the <code>*</code> operator. For example, pair
+of integers <code>(42, 314)</code> has the type <code>int * int</code>, while
+<code>("Zephod", 42.0, 42)</code> has the type <code>string * double * int</code>.
+
+An example follows:
+
+```nemerle
+/** Parses time in HH:MM format. */
+parse_time (time : string) : int * int
+{
+  def arr = time.Split (array [':']);
+  (System.Int32.Parse (arr[0]), System.Int32.Parse (arr[1]))
+}
+
+seconds_since_midnight (time : string) : int
+{
+  def (hours, minutes) = parse_time (time);
+  (hours * 60 + minutes) * 60
+}
+
+foo () : void
+{
+  def secs = seconds_since_midnight ("17:42");
+  ...
+}
+```
+
+Another example could be:
+
+```nemerle
+// split (3.7) => (3, 0.7)
+split (x : double) : int * double
+{
+  def floor = System.Math.Floor (x);
+  (System.Convert.ToInt32 (floor), x - floor)
+}
+```
+
+== List literals ==
+
+List literals are special forms of writing lists. Lists are data
+structures that are used very often in Nemerle - often enough to get
+their own syntax. Lists in Nemerle are somewhat different than the
+<code>ArrayList</code> type in .NET.
+
+* the lists in Nemerle are immutable (cannot be changed once created)
+* items can be appended at the beginning only (constructing new lists) 
+
+Of course you are free to use the .NET <code>ArrayList</code>.
+
+Anyway, to construct a list consisting of a given <code>head</code> (first
+element) and a <code>tail</code> (rest of elements, also a list), write:
+
+```nemerle
+head :: tail
+```
+
+To construct a list with specified elements write:
+
+```nemerle
+[ element_1, element_2, ..., element_n ]
+```
+
+This way you can also construct an empty list (<code>[]</code>).

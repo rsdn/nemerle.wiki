@@ -1,0 +1,201 @@
+[[Category:Main Page]]
+<table>
+<tr><td width="65%" valign="top">
+<br>
+== Nemerle == 
+<b>Nemerle</b> is a high-level statically-typed programming language for
+the .NET platform. It offers functional, object-oriented and imperative
+features. It has a simple C#-like syntax and a powerful meta-programming
+system. [[what is Nemerle|more...]]
+
+The language implementation and this documentation is licensed under free-for-any-use [[license|BSD-like license]].
+
+== Activity ==
+If you're here to check activity of the Nemerle project, please be sure to check [http://groups.google.com/group/nemerle-en the forum], [http://code.google.com/p/nemerle/issues/list issue tracker changes] and of course [http://code.google.com/p/nemerle/source/checkout the SVN].
+
+== First steps ==
+*What new can I expect there? See the brief summary of [[Features|language features]].
+*To experiment with Nemerle you need first to install the [[requirements]], then [[Download|download]] the latest release or get the fresh source code directly from the [[Hacking#Fetching_Nemerle|repository]].
+*Find out how to [[Documentation#Learning_Nemerle|learn Nemerle]].
+*[[Authors_and_Contact|Let us know]] about any questions or suggestions, for example by subscribing [http://groups.google.com/group/nemerle-en Google group] with forum-like and maillist-like interfaces.
+*Help us improve by submitting [[Issues|bug reports and feature requests]] or extending our [[Examples|examples page]].
+*Take one of the [[open projects]] if you're not afraid :-)
+
+
+</td>
+<td valign="top">
+<div style="text-align: right; color: green;">
+<i>But magic, true magic, is worked only by those beings
+who speak the Hardic tongue of Earthsea, or the Old Speech
+from which it grew.</i><br>
+from [http://en.wikipedia.org/wiki/A_Wizard_of_Earthsea A Wizard of Earthsea] by [http://en.wikipedia.org/wiki/Ursula_K._Le_Guin U.K.&nbsp;Le&nbsp;Guin]
+</div>
+
+</td>
+</tr>
+</table>
+
+<table width="100%" style="margin-top: 2.5em">
+<tr>
+<td width="50%" valign="top" style="border: 1px solid #f5f60c; color: #000; background-color: #fbfdcb">
+<div style="margin-left: 0.5em; margin-right: 1em;">
+== News ==
+
+News archive can be found in our [http://nemerle.org/oldblog old code blog].
+
+New version of Nemerle compiler and VS Integration you can get here:
+http://code.google.com/p/nemerle/downloads/list
+
+<b>May 17 2011</b><br/>
+[http://groups.google.com/group/nemerle-en/browse_thread/thread/e347cbc22e993c32?tvc=2 Nemerle 1.0] has been released !
+
+
+<b>Sep 24 2010</b><br/>
+[http://code.google.com/p/nemerle/downloads/list Nemerle 1.0 Beta 2 Update] has been released !
+
+<b>Jul 23 2010</b><br/>
+[http://code.google.com/p/nemerle/downloads/list Nemerle 1.0 Beta 2] has been released!
+
+<b>Mar 12 2010</b><br/>
+Nemerle 1.0 Beta 1 has been released!
+
+<b>Mar 02 2008</b><br/>
+[http://nemerle.org/wiki/images/d/d2/NemerleSetup-2008Mar-7912.zip 2008 March CTP (v. 0.9.4.7912)] is available.
+
+<b>Feb 25 2008</b><br/>
+[http://nemerle.org/wiki/images/c/ca/NemerleSetup-2008Feb-0.9.4.7900.zip 2008 February CTP (v. 0.9.4.7900)] is available.
+
+<b>Oct 22 2007</b><br/>
+[http://nemerle.org/wiki/images/4/44/NemerleSetup-2007Sep.zip 2007 September CTP (v. 0.9.3.7800)] is available.
+
+<b>Dec 2 2006</b><br/>
+New tool for Nemerle, [[NemerleUnit]].
+
+<b>May 16 2006</b><br/>
+Version '''0.9.3''' of the Nemerle compiler has been released.  More details in the [http://nemerle.org/blog/archive/2006/May-16.html blog post].
+
+<b>Jan 24 2006</b><br/>
+Version '''0.9.2''' of the Nemerle compiler has been released.  More details in the [http://nemerle.org/blog/archive/2006/Jan-24.html blog post].
+
+<b>Nov 4 2005</b><br/>
+Version '''0.9.1''' of the Nemerle compiler has been released.  More details in the [http://nemerle.org/blog/archive/2005/Nov-04.html blog post].
+
+<b>Oct 30 2005</b><br/>
+A [[System.Windows.Forms tutorial|new tutorial]] is available.
+
+<b>Oct 11 2005</b><br/>
+Fixed versions of Unix binary installer and RPM package of Nemerle 0.9.0 were 
+uploaded. They should work  with mono 1.1.9.2.
+
+<b>Sep 14 2005</b><br/>
+Version '''0.9.0''' of the Nemerle compiler has been released.  More details in the [http://nemerle.org/blog/archive/2005/Sep-14.html blog post].
+
+<b>Sep 3 2005</b><br/>
+We have started a [http://nemerle.org/forum/ web forum] for things
+related to Nemerle.  We'll be also starting 
+an [http://nemerle.org/forum/viewtopic.php?t=9 online Nemerle course].
+You're welcome to join both the course and the forum!
+
+<b>Aug 10 2005</b><br/>
+The svn version of Nemerle now defaults to .NET 2.0 with full generics support. Due to many bugs in Mono and MS.NET you will need mono svn or MS.NET 2.0 July CTP to build the library and compiler with tests. 
+
+<b>Jul 18 2005</b><br/>
+[[Reference|Reference Manual]] was finally moved to the wiki. Feel free to extend it ;-)
+
+<b>Jun 5 2005</b><br/>
+[[Open projects]] announced.
+
+<b>Jun 1 2005</b><br/>
+Version '''0.3.2''' of the Nemerle compiler has been released.  More details in the [http://nemerle.org/blog/archive/2005/Jun-01.html blog post].
+
+<b>May 29 2005</b><br/>
+A small page about compiler [[error messages]] has been added.
+
+<b>May 11 2005</b><br/>
+A quick summary of recent wiki updates:
+Macro information page have been extended with a simple tutorial about
+[[defining types from inside macros]]. The [[Gtk text editor]] page
+now have a screen shot. [[User:Kali|Kali]] has contributed vim indentation
+mode available at the [[editors]] page.
+
+<b>May 2 2005</b><br />
+Version 0.3.1 of the Nemerle compiler has been released.  More details in the [http://nemerle.org/blog/archive/2005/May-02.html blog post] and in the [http://nemerle.org/mailman/pipermail/devel-en/2005-May/001114.html release email].
+
+<b>Apr 29 2005</b><br />
+Version 0.3.0 of the Nemerle compiler
+has been released.  More details in the [http://nemerle.org/blog/archive/2005/Apr-29.html blog post] and in the [http://nemerle.org/mailman/pipermail/devel-en/2005-April/001105.html release email].
+
+<b>Apr 28 2005</b><br>
+The [[Second poll results|poll results page]] has been extended,
+especially with detailed talk about [[generic specifier]]. A small
+tutorial about [[PInvoke (tutorial)|PInvoke]] was made available.
+
+<b>Apr 27 2005</b><br>
+The second language poll [[Second poll results|is over]]. Thank you for participating!
+
+<b>Apr 21 2005</b><br>
+We have setup a [http://nemerle.org/phpESP/public/survey.php?name=poll2 Second Language Poll]. 
+Please take a minute to fill it. Later you can have a look at [http://nemerle.org/poll-results.html the results]
+(updated hourly). We have also summarized [[First poll results|the results of the first poll]] (yeah, this should have been done a long time ago...).
+
+<b>Apr 9 2005</b><br>
+The page has been somewhat reorganized, [[class library]] now lists macro
+packages, [[tutorials and examples]] list all the tutorials,
+and there is a separate page for [[macros]] & Co. The [[Static Copy]] page
+is now also somehow more useful.
+
+<b>Apr 8 2005</b><br>
+New reading materials -- [[Second Tutorial]] and [[Logging macros]]. 
+
+<b>Apr 4 2005</b><br>
+We have migrated the whole web site to MediaWiki. Feel free to extend it with new materials by yourself.
+
+<b>Mar 31 2005</b><br>
+Matthijs ter Woord [http://nemerle.org/mailman/pipermail/devel-en/2005-March/000455.html contributed]
+the [[Compiling programs|NAnt task]]
+for Nemerle. We have converted it to Nemerle and included in our
+distribution. <br> 
+Also the page about 
+[[ASP.NET|using ASP.NET]] have been
+set up. You can now inline functional language inside the web
+application. <br>
+Finally, at the end of the day we have [http://nemerle.org/blog/archive/2005/Mar-31.html released 0.2.10] version of Nemerle.
+
+<b>Mar 23 2005</b><br>
+Version 0.2.9 of the Nemerle compiler
+has been released.  More details in the [http://nemerle.org/blog/archive/2005/Mar-22.html blog post] and in the [http://nemerle.org/mailman/pipermail/devel-en/2005-March/000451.html release email]
+
+You can also have a look at the [[NewsArchive|older news]].
+</div>
+</td>
+<td valign="top" style="border: 1px solid #c6c9ff; color: #000; background-color: #f0f0ff">
+<div style="margin-left: 0.5em; margin-right: 1em;">
+
+== Documentation ==
+* [[Documentation]] in general, including hints on [[Documentation#Learning_Nemerle|learning the language]],
+* [[Tutorials and examples]],
+* [[Macros]] description and related materials,
+* Standard [[class library]] and included macro packages,
+* [[Static Copy]] as HTML and PDF for offline browsing.
+
+== Compiler and tools ==
+*[[Download|Downloading]] Nemerle.
+*[[Editors|Editor modes]] for editing Nemerle code.
+*[[Compiling programs|Compiling]] Nemerle programs and Nemerle projects.
+*[[Release schedule]] of the Nemerle compiler and the language.
+*Notes concerning our [[cs2n|C# to Nemerle converter]] (can be found at the [http://nemerle.org/svn/nemerle/trunk/tools/cs2n cs2n] directory)
+*[[Nemerlish]] - a Nemerle interactive shell.
+*[[NemerleUnit]] - a testing framework.
+*[[Hacking]] - Notes about compiler development.
+
+== Other stuff ==
+*[[Comments|User feedback]].
+*Summary of [[Runtime issues|issues]] in runtime engines that we have encountered during development.
+
+== Contact ==
+*[[Authors and Contact]] including mailing list information, [http://groups.google.com/group/nemerle-en Google group] might also be interesting.
+
+</div>
+</td>
+</tr>
+</table> __NOTOC__ __NOEDITSECTION__

@@ -1,0 +1,39 @@
+[[Category:CsharpDiff]]
+=== lack of ambiguity error in C#, when several attributes can be choosen:===
+
+```nemerle
+ namespace B { 
+   class A : System.Attribute {}
+ }
+ namespace H {
+   using B;
+
+   class A : System.Attribute {}
+
+   [A] class F {}
+ }
+```
+
+C# compilers choose H.A and if its definition is commented out, B.A. Nemerle compiler scream about ambiguous attribute type, which is clearly the case here.
+We are more restrictive here.
+
+
+=== overriden methods are not excluded when choosing overload ===
+
+```nemerle
+ class BaseClass
+ {
+   public virtual AddItem (val : string) :  void { }
+ }
+	
+ class TestClass : BaseClass
+ {
+   public AddItem (val : object) :  void { }
+   public override AddItem (val : string) :  void { }
+ }
+ ...
+   TestClass().AddItem ("a");  // C# will choose TestClass.AddItem (object)
+                               // while Nemerle, TestClass.AddItem (string)
+```
+
+This is related to "exclude override" [http://www.csharpfriends.com/Spec/index.aspx?specID=14.3.htm rule], which we found plainly wrong. Nemerle compiler always chooses the best matching member, which is [http://msdn.microsoft.com/library/default.asp?url=/library/en-us/vbls7/html/vblrfVBSpec9_3.asp closer] to Visual Basic .NET than C#.

@@ -1,0 +1,39 @@
+[[Category:Reference Manual]]
+[[reference|<< Back to Reference Manual.]]
+
+The semantics of attributes is the same as in C#, except for the
+<code>mutable</code> attribute, meaning lack of <code>readonly</code> on fields.
+
+```bnf
+attributes =
+{ attribute }
+
+attribute =
+  'new'
+| 'volatile'
+| 'public'
+| 'protected'
+| 'internal'
+| 'private'
+| 'abstract'
+| 'sealed'
+| 'override'
+| 'static'
+| 'mutable' 
+| 'extern' 
+| custom_attribute
+
+custom_attribute =
+'[' [ attribute_target ':' ] Expressions_(ref):expr { ',' expr } ']'
+
+attribute_target =
+  'assembly'
+| 'field'
+| 'event'
+| 'method'
+| 'module'
+| 'param'
+| 'property'
+| 'return'
+| 'type'
+```

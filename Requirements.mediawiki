@@ -1,0 +1,55 @@
+[[Category:Download]]
+== Nemerle 0.9 and SVN trunk/snapshots ==
+
+Note that the current compiler version in trunk
+repository is a very hot software with support for .NET 2.0
+generics. 
+
+=== Windows ===
+
+You can now use the released version of .NET 2.0 with Nemerle.
+
+You need runtime and optionally SDK. Installing SDK is a good idea if you
+want Framework documentation and development tools. It is a necessity if you're
+going to compile from sources.
+
+*x86: [http://www.microsoft.com/downloads/details.aspx?familyid=0856EACB-4362-4B0D-8EDD-AAB15C5E04F5&displaylang=en runtime] and [http://www.microsoft.com/downloads/details.aspx?FamilyID=fe6f2099-b7b4-4f47-a244-c96d69c35dec&DisplayLang=en SDK]
+*x64 (AMD64 and Intel em64t): [http://www.microsoft.com/downloads/details.aspx?familyid=B44A0000-ACF8-4FA1-AFFB-40E78D788B00&displaylang=en runtime] and [http://www.microsoft.com/downloads/details.aspx?FamilyID=1aef6fce-6e06-4b66-afe4-9aad3c835d3d&DisplayLang=en SDK]
+*ia64 (we didn't test it!): [http://www.microsoft.com/downloads/details.aspx?familyid=53C2548B-BEC7-4AB4-8CBE-33E07CFC83A7&displaylang=en runtime] and [http://www.microsoft.com/downloads/details.aspx?familyid=F4DD601B-1B88-47A3-BDC1-79AFA79F6FB0&displaylang=en SDK]
+
+==== Problems ====
+
+Because of a [http://lab.msdn.microsoft.com/productfeedback/viewfeedback.aspx?feedbackid=FDBK34037 MS. NET Bug]
+we cannot correctly emit IL for the following code:
+
+```nemerle
+interface IMap ['a] {
+   Remove (x : 'a) : IMap ['a];
+}
+
+class Map ['a] : IMap ['a]
+{
+   // note that this method returns a subtype of IMap['a]
+   public Remove (x : 'a) : Map ['a] {
+      ...
+   }
+}
+```
+
+You can still use Mono to generate code. It will run fine on MS .NET.
+
+=== Unix ===
+
+[http://mono-project.com/ Mono] 1.1.11+ or SVN trunk.
+
+== Nemerle 0.3 ==
+
+=== Windows ===
+* [http://www.microsoft.com/downloads/details.aspx?FamilyId=262D25E3-F589-4842-8157-034D1E7CF3A3&displaylang=en Microsoft .NET Framework Version 1.1 Redistributable Package] is required to compile and run Nemerle programs.
+* [http://www.microsoft.com/downloads/details.aspx?familyid=9B3A2CA6-3647-4070-9F41-A333C6B9181D&displaylang=en Microsoft .NET Framework SDK Version 1.1] is recommended for programmers willing to use Nemerle, as it contains documentation for the class library. 
+
+You can check if you already have both of them installed in Add/Remove Software in Control Panel.
+
+=== Unix ===
+
+A reasonably new version of [http://mono-project.com/ Mono].

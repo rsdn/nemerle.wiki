@@ -1,0 +1,18 @@
+[[Category:Editing this wiki]]
+== Call for documentation ==
+
+You're welcome to edit pages of this wiki to make it better. Especially
+sharing your comments about documentation is very much encouraged.
+
+There are many example applications in our
+[http://nemerle.org/svn/nemerle/trunk/snippets/ snippets repository],
+but they are just plain code... We encourage you to try them out and
+convert one of those to the tutorial held in the [[examples]] page.
+
+Any other tutorials are also very welcome.
+
+
+
+== Only registered users can edit ==
+
+Unfortunately due to high volume of spam, we had to disable anonymous edits. Please create yourself an account, it just takes one minute.

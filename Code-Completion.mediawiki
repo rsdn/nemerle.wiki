@@ -1,0 +1,217 @@
+[[Category:Contributing]]
+'''This page needs to be updated, and it will be when the Code Completion Engine gets a more mature stage.'''
+
+== What is all about? ==
+The Code Completion project for Nemerle aims to create an easy but powerful platform so development environment and tools could use the same lexer, parser, typer, etcetera... that the compiler uses. This has two great advantages:
+
+1. Environments do not need to create their own parser, but use the compiler, so this is a work they don't have to do.
+
+2. Creating an entire parser and typer is not an easy task, much more in Nemerle which has type inference as one of its main features.
+
+3. If the compiler changes, the environments do not have to update anything, just link to the new Nemerle.Compiler DLL.
+=== Areas of the project ===
+This project has been subdivided in two main areas
+
+1. '''Type Tree''': you can obtain a tree representing all your types and members of the current code, fast enough for an IDE, and with a bunch of information about all of them. This tree also has information regarding the errors that may be found in the code.
+
+2. '''Code Completion''': in any point, you can ask the compiler to tell you which members/types/... are allowed in this scope, so you can put them in a drop-down list and show it to the user.
+
+== Building the Type Tree ==
+If you want to build a type tree using the compiler features, you need to follow this easy steps:
+
+1. You must add a reference to the Nemerle.Compiler.dll. You should also open the namespace <code>Nemerle.Completion</code>. All types that are refenced here live in that namespace.
+
+2. Create a new <code>Engine</code> instance. '''You must create a new instance each time you are going to use the engine, or errors may arise.'''
+
+ <span style="color: #0600FF;">mutable</span> engine = Engine(); <small>(Nemerle)</small>
+
+ Engine engine = <span style="color: #0600FF;">new</span> Engine(); <small>(C#)</small>
+
+3. Add references for the libraries you need. Your program must take care about knowing which to add. There are 2 ways to add a reference: via its name (for absolute paths or assemblies in the GAC), or loading yourself the assembly using <code>System.Reflection.Assembly.Load</code>. Anyway, then you have to call the <code>AddReferencedAssembly</code> method.
+*''Loads the assembly from the GAC. This is specially recommended for assemblies that come with the Framework (<code>System.Xml</code>, <code>System.Data</code>...):''
+
+ engine.References.Add("System.Windows.Forms"); <small>(both Nemerle and C#)</small>
+
+*''Loads an assembly and then passes it as argument. You can catch the exceptions while loading the assemblies, which is much better than relying in the Code Completion engine:''
+
+ <span style="color: #0600FF;">def</span> assembly = System.Reflection.Assembly.Load (<span style="color: #808080;">"System.Windows.Forms"</span>);
+ engine.References.Add(assembly); <small>(Nemerle)</small>
+
+ System.Reflection.Assembly assembly = System.Reflection.Assembly.Load (<span style="color: #808080;">"System.Windows.Forms"</span>);
+ engine.References.Add(assembly); <small>(C#)</small>
+
+4. Add any define for the preprocessor. As stated before, you should take care of the defines in your programs and add them at this point:
+
+ engine.AddDefine (<span style="color: #808080;">"DEBUG"</span>); <small>(both Nemerle and C#)</small>
+
+5. By default, compiler messages goes to the console. However, you can change it by modifying the <code>Output</code> property. If you don't want to output the messages automatically (you can always check them later), you must tell the compiler to redirect it to a <code>MemoryStream</code> this way:
+
+ engine.Output = System.IO.StreamWriter (System.IO.MemoryStream ()); <small>(Nemerle)</small>
+
+ engine.Output = <span style="color: #0600FF;">new</span> System.IO.StreamWriter (<span style="color: #0600FF;">new</span> System.IO.MemoryStream ()); <small>(C#)</small>
+
+6. You need to tell the engine from which code it must generate the tree. The method <code>AddCode</code> takes two parameters: the first one is the code itself, the second one is the filename (for example <code>'Main.n'</code>, or things like that). This filename will be used in information and messages, so it should be the same as the keys you use to open files in your application, for example.
+
+ engine.AddCode (TheCodeITookFromTheEditor, <span style="color: #808080;">"filename.n"</span>); <small>(both Nemerle and C#)</small>
+
+7. And finally you call <code>GetTypeTree</code>, which returns a <code>TypeTree</code> with all the information. Errors in the code may create a bad tree, or with some members missing. However, this is not a problem of the engine, but from the code. Errors that the engine find more difficult to recover from are missing '}' (closing brackets).
+
+ <span style="color: #0600FF;">def</span> tree = engine.GetTypeTree();  <small>(Nemerle)</small>
+ TypeTree tree = engine.GetTypeTree(); <small>(C#)</small>
+
+=== Using the Type Tree ===
+
+Type Tree is made from a bunch of interconnected classes, that are shown in the graph below (this may not be totally correct UML, but the idea is clear).
+
+[[Image:TypeTreeNew.png]]
+
+As you can see, there are four different classes for type information:
+
+*'''DeclaredTypeInfo''': represents a type that has been written in your code.
+*'''ReferencedTypeInfo''': represents a type declared outside (in a DLL, in the class library). Contains a reference to the type in terms of <code>System.Type</code> in its field <code>Type</code>.
+*'''NemerleTypeInfo''': the base class for this two.
+*'''ConstructedTypeInfo''': this is the base class for the 6 types that live nested on it. Represents information about a type, but not as a definition. Maybe an example will make it clear:
+
+<code>Example</code> is a <code>DeclaredTypeInfo</code>
+ <span style="color: #0600FF;">public class</span> Example['a] {...}
+<code>Example[int]</code> is a <code>ConstructedTypeInfo</code>, because it is being used in a bigger expression, in that case the return type of a method.
+ <span style="color: #0600FF;">public</span> ExampleMethod() : Example[int] {...}
+
+==== ConstructedTypeInfo ====
+
+So the 6 subclasses of <code>ConstructedTypeInfo</code> are:
+*'''Class''': contains a reference to a type (<code>NemerleTypeInfo</code>), and its type parameters, if it has any. Be careful because the Type Parameter maybe another Class or a Generic Specifier.
+*'''GenericSpecifier''': this subclass is used when the type is open, that is, when the type parameter has not been substituted for anything yet. It may contain additional information about the constraints, both type ones and special ones, that are taken from the <code>Constraint</code> enum.
+
+ ExampleClass[GenericClass[int], 'a] <span style="color: #0600FF;">where</span> 'a : IComparable, <span style="color: #0600FF;">struct</span>
+
+maps to:
+
+<pre>Class
+|--> Type = ExampleClass as a NemerleTypeInfo
+|--> SubstitutedArguments
+     |--> Class
+     |    |--> Type = GenericClass as a NemerleTypeInfo
+     |    |--> SubstitutedArguments
+     |         |--> Class
+     |              |--> Type = int as a NemerleTypeInfo (int is always a ReferencedTypeInfo)
+     |              |--> SubstitutedArguments = empty array
+     |--> GenericSpecifier
+          |--> Name = 'a
+          |--> TypeConstraints
+          |    |--> Class
+          |         |--> Type = IComparable
+          |         |--> SubstitutedArguments = empty array
+          |--> SpecialConstraints = Constraint.Struct (value 0x02 from the enum)
+</pre>
+
+*'''Tuple''': a tuple. Its <code>Types</code> property has the information from it. This is again a <code>ConstructedTypeInfo</code>, so thing like <code>(IDictionary[int, 'a], 'b)</code> could be represented.
+*'''Function''': a function as an argument (<code>int->void</code>...). More than an argument in either the arguments or the return types are represented as tuples.
+
+ int*string->void
+
+maps to
+
+<pre>Function
+|--> From
+|    |--> Tuple
+|         |--> Types
+|              |--> Class
+|              |    |--> Type = int
+|              |--> Class
+|                   |--> Type = string
+|--> To
+     |--> Void
+</pre>
+
+*'''Array''': its name is self-describing. Just a <code>Type</code> property and a <code>Rank</code> one. Ranks are also called dimensions, so a bidimensional <code>array[int]</code> is:
+
+<pre>Array
+|--> Type
+|    |--> Class
+|         |--> Type = int
+|--> Rank = 2
+</pre>
+
+*'''Void''': just nothing. Only used as return types from methods and functions.
+
+And for all of you, people who just want a way to get a string with the type from a <code>ConstructedTypeInfo</code>, and have read all this long, annoying writing, here's the code for it (in C#). It suposses you have opened the <code>Nemerle.Compiler.CodeCompletion</code> namespace:
+
+ <span style="color: #0600FF;">public static string</span> get_type_name (ConstructedTypeInfo t)
+ {
+    ConstructedTypeInfo.Array ar = t <span style="color: #0600FF;">as</span> ConstructedTypeInfo.Array;
+    ConstructedTypeInfo.Class cl = t <span style="color: #0600FF;">as</span> ConstructedTypeInfo.Class;
+    ConstructedTypeInfo.Function fu = t <span style="color: #0600FF;">as</span> ConstructedTypeInfo.Function;
+    ConstructedTypeInfo.GenericSpecifier gs = t <span style="color: #0600FF;">as</span> ConstructedTypeInfo.GenericSpecifier;
+    ConstructedTypeInfo.Tuple tu = t <span style="color: #0600FF;">as</span> ConstructedTypeInfo.Tuple;
+ 
+    <span style="color: #0600FF;">if</span> (ar != <span style="color: #0600FF;">null</span>)
+    {
+        <span style="color: #0600FF;">return</span> <span style="color: #808080;">"array["</span> + get_type_name(ar.Type) + <span style="color: #808080;">"]"</span>;
+    }
+    <span style="color: #0600FF;">else if</span> (cl != <span style="color: #0600FF;">null</span>)
+    {
+         DeclaredTypeInfo dti = cl.Type <span style="color: #0600FF;">as</span> DeclaredTypeInfo;
+         ReferencedTypeInfo rti = cl.Type <span style="color: #0600FF;">as</span> ReferencedTypeInfo;
+         <span style="color: #0600FF;">string</span> nameByNow = "";
+         <span style="color: #0600FF;">if</span> (dti != <span style="color: #0600FF;">null</span>)
+         {
+             <span style="color: #0600FF;">if</span> (!dti.IsNested)
+                 nameByNow = dti.Namespace + <span style="color: #808080;">"."</span> + dti.Name;
+             <span style="color: #0600FF;">else</span>
+                 <span style="color: #007F00;">// Nested classes follow the convention Namespace.DeclaringType+NestedType</span>
+                 nameByNow = dti.DeclaringType.Namespace + <span style="color: #808080;">"."</span> + dti.DeclaringType.Name + 
+                             <span style="color: #808080;">"+"</span> + dti.Name;
+         }
+         <span style="color: #0600FF;">else if</span> (rti != <span style="color: #0600FF;">null</span>)
+         {
+             nameByNow = rti.Type.FullName;
+         }
+         <span style="color: #0600FF;">if</span> (cl.SubstitutedArguments.Length > 0)
+         {
+             nameByNow += <span style="color: #808080;">"["</span>;
+             <span style="color: #0600FF;">foreach</span> (ConstructedTypeInfo cdt <span style="color: #0600FF;">in</span> cl.SubstitutedArguments)
+                 nameByNow += get_type_name(cdt) + <span style="color: #0600FF;">", "</span>;
+             nameByNow = nameByNow.TrimEnd(<span style="color: #0600FF;">','</span>, <span style="color: #0600FF;">' '</span>);
+             nameByNow += <span style="color: #0600FF;">"]"</span>;
+         }
+         <span style="color: #0600FF;">return</span> nameByNow;
+     }
+     <span style="color: #0600FF;">else if</span> (fu != <span style="color: #0600FF;">null</span>)
+     {
+         <span style="color: #0600FF;">return</span> get_type_name (fu.From) + <span style="color: #808080;">"->"</span> + get_type_name(fu.To);
+     }
+     <span style="color: #0600FF;">else if</span> (gs != <span style="color: #0600FF;">null</span>)
+     {
+         <span style="color: #0600FF;">return</span> gs.Name; <span style="color: #007F00;">// It only shows the name, no constraints</span>
+     }
+     <span style="color: #0600FF;">else if</span> (tu != <span style="color: #0600FF;">null</span>)
+     {
+         <span style="color: #0600FF;">string</span> nameByNow = <span style="color: #808080;">""</span>;
+         <span style="color: #0600FF;">foreach</span> (ConstructedTypeInfo cdt <span style="color: #0600FF;">in</span> tu.Types)
+             nameByNow += get_type_name(cdt) + <span style="color: #808080;">"*"</span>;
+         <span style="color: #0600FF;">return</span> nameByNow.Trim(<span style="color: #808080;">'*'</span>);
+     }
+     <span style="color: #0600FF;">else</span>
+         <span style="color: #0600FF;">return</span> <span style="color: #808080;">"void"</span>;
+ }
+
+==== DeclaredTypeInfo and NemerleMemberInfo ====
+
+Most of the properties of this classses are self-describing, but some of them need a little explanation:
+*'''Nested Types''': nested types are the ones declared inside another type. They can be accessed via <code>NestedTypes</code> (for pure nested types) or via <code>VariantOptions</code> which are nested types with an special meaning. In that case, <code>Namespace</code> contains the namespace of its declaring type, which is saved at <code>DeclaringType</code>. For any other type, <code>DeclaringType = <span style="color: #0600FF;">null</span></code>.
+*'''Constructors''': constructors are included inside the <code>Methods</code> collection, but its <code>IsConstructor</code> or <code>IsStaticConstructor</code> is set to <code>true</code>. Its return type is always <code>Void</code> for the engine, but it doesn't make much sense to show it in an IDE.
+*'''BaseType''': contains the direct superclass for the type.
+*'''Interfaces''': contains the interfaces that the developer needs to implement in the class. That is, if you subclass <code>List[T]</code>, which implements <code>IList</code>, you also implement <code>IList</code>, but it is not shown here because it has already been implemented in <code>List[T]</code>.
+*And finally, be careful with things that may or not be present. In Nemerle <code>option['a]</code> is used, but this does not exist in the Framework, so we assign <code><span style="color: #0600FF;">null</span></code> in cases like a property without setter, <code>IndexerParameters</code> if the property is not a indexer..., and can throw a <code>NullReferenceException</code>, of course.
+
+=== Compiler Messages ===
+
+Messages thrown by the lexer, parser, scanner and typer are picked up and put inside the <code>CompilerMessages</code> property in the engine object. A compiler messages consist of just 3 properties:
+*'''Message''': the message itself ("there no type called foo", "you are not using the variable bla", and so on). Sometimes you may receive a message telling about an "unbound type 'int'", but this is not a problem. <code>int</code>, <code>char</code>, an all the primitive types are inside <code>Nemerle.Core</code>: this namespace is opened automagically by the compiler, and everything works OK, but it complains. The solution is very simple: add <code><span style="color: #0600FF;">using</span> Nemerle.Core;</code> at the start of yor code.
+*'''Location''': for the start of a method, a variable...
+*<code>'''match (MessageKind) {'''</code><br>
+<code>&nbsp;&nbsp;&nbsp;&nbsp;| Error =></code> an error that will make the compiler to refuse to compile the code (missing brackets, non-existing keywords...)<br>
+<code>&nbsp;&nbsp;&nbsp;&nbsp;| Warning =></code> something that has some severity, but which will work fine<br>
+<code>&nbsp;&nbsp;&nbsp;&nbsp;| Hint =></code> an advice given for free to you<br>
+<code>}</code>

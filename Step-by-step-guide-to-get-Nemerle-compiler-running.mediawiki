@@ -1,0 +1,70 @@
+[[Category:Download]]
+== Requirements ==
+
+Nemerle 0.9.2 is top notch technology, so it requires fairly recent .NET 2.0 platforms. You will need either MS .NET August CTP or Mono 1.1.11+.
+
+== Windows ==
+
+=== Getting .NET SDK 2.0 ===
+You can now use the released version of .NET 2.0 with Nemerle.
+
+You need runtime and optionally SDK. Installing SDK is a good idea if you
+want Framework documentation and development tools. 
+
+*x86: [http://www.microsoft.com/downloads/details.aspx?familyid=0856EACB-4362-4B0D-8EDD-AAB15C5E04F5&displaylang=en runtime] and [http://www.microsoft.com/downloads/details.aspx?FamilyID=fe6f2099-b7b4-4f47-a244-c96d69c35dec&DisplayLang=en SDK]
+*x64 (AMD64 and Intel em64t): [http://www.microsoft.com/downloads/details.aspx?familyid=B44A0000-ACF8-4FA1-AFFB-40E78D788B00&displaylang=en runtime] and [http://www.microsoft.com/downloads/details.aspx?FamilyID=1aef6fce-6e06-4b66-afe4-9aad3c835d3d&DisplayLang=en SDK]
+*ia64 (we didn't test it!): [http://www.microsoft.com/downloads/details.aspx?familyid=53C2548B-BEC7-4AB4-8CBE-33E07CFC83A7&displaylang=en runtime] and [http://www.microsoft.com/downloads/details.aspx?familyid=F4DD601B-1B88-47A3-BDC1-79AFA79F6FB0&displaylang=en SDK]
+
+=== Installing Nemerle ===
+
+Download the [http://nemerle.org/download/msi/nemerle-0.9.3.msi Nemerle MSI package] and double click on it.
+
+== Linux ==
+
+The instructions in this section should also work in other Unix-like OS-es as long as they have a working Mono implementation.
+
+You will need mono 1.1.13 or later. You can get it from [http://mono-project.com/Downloads mono project downloads page]. Use RPM if you can.
+
+=== RPM based systems ===
+
+If you a running a RPM base Linux distro (like Mandriva, Fedora, Novell/Suse Linux or PLD) '''and''' have Mono installed in <code>/usr</code> (which is likely the case if you installed it from the RPM, but it is '''not''' the case if you used the binary installer) you can use our RPM. Otherwise go to the Generic Setup section.
+
+Just [http://nemerle.org/download/rpm/nemerle-0.9.3-1.noarch.rpm download the RPM package] and issue
+
+  rpm -Uvh nemerle-0.9.3-1.noarch.rpm
+
+as root. Your browser may ask you if you want to install the package -- say yes and don't issue the above command.
+
+=== DEB based systems ===
+
+This applies to Debian and Ubuntu. You need to have the mono package installed from a DEB.
+
+Simply add these lines to your <code>/etc/apt/sources.list</code>
+
+<pre>
+deb http://nemerle.org/download/deb/ ./
+deb-src http://nemerle.org/download/deb/ ./
+</pre>
+
+and issue
+
+  apt-get update  
+  apt-get install nemerle
+
+=== Generic Setup ===
+
+We have a binary installer for Unix systems. It contains precompiled
+compiler binaries and all accompanying tools. It comes with an installation
+script, that also allows easy removal of the package later (with the 
+<code>uninstall-nemerle.sh</code> script).
+
+Just download [http://nemerle.org/download/unix-binary/nemerle-bin-0.9.3-1.tgz this tarball], execute:
+
+  tar zxf nemerle-bin-0.9.3-1.tgz
+  cd nemerle-bin-0.9.3-1
+  ./install-nemerle.sh
+
+and follow the on-screen prompts.
+
+You can also compile the source code release, if you don't like binary
+installers. The [[download]] page has all the details.

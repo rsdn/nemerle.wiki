@@ -1,0 +1,5 @@
+[[Category:Macro packages]]
+
+Namespace: Nemerle.Peg
+
+The PegGrammar macro described [http://rsdn.ru/article/nemerle/PegGrammar-en.xml here]

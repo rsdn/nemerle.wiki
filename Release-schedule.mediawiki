@@ -1,0 +1,48 @@
+[[Category:Main Page]]
+== Release roadmap ==
+
+The following milestones are expected to be completed for the upcoming
+major releases.
+
+You can also have a look at more details list of [[new features]] with each
+release.
+
+Schedule:
+*Bring to the world Nemerle 1.0 Release.
+*Continue development towards Nemerle 2.0
+
+==== Nemerle 2 ====
+
+1. Move Nemerle from System.Reflection.Emit to CCI Metadata.<br>
+2. New generation of syntax macros using PEG.<br>
+3. Remove internal modules dependencies. Introduce interfaces and following components:<br>
+* Core. AST and imported types from external assemblies.
+* Parser. With new macros generation, this allows almost any syntax.
+* Typer. Type inference, overload resolution and so on.
+* Post-compilation. What is called now Type2, Type3, Type4 and optimiziation.
+* Code generation.
+4. Support other run-times (requires 1).<br>
+5. Implement a new parser using new macros generation. The new parser is going to support almost any language extensions and better support for complicated DSLs.<br>
+6. [Arguable] Optimize type inference. Possibly in the next version.
+
+== Release history ==
+
+*0.1 released in Feb 17 2004 - [http://nemerle.org/mailman/pipermail/devel-en/2004-February/000002.html Initial release] introducing the language. It produces IL bytecode, supports type-inference, macros, pattern matching etc.
+
+*0.1.1 is out in Feb 24 2004 - [http://nemerle.org/mailman/pipermail/devel-en/2004-February/000010.html Bugfix release]
+*0.1.2 made public in Apr 28 2004 - [http://nemerle.org/mailman/pipermail/devel-en/2004-April/000033.html New release] brings huge pill of bugfixes and a few new features, particulary in macro subsystem (hygiene).
+*0.1.3 released in Jun 3 2004 - [http://nemerle.org/mailman/pipermail/devel-en/2004-May/000054.html It] brings a huge pile of features on the way to the 0.2 release and full CLS extensibility. 
+*0.1.4 out there in Jun 30 2004 - [http://nemerle.org/mailman/pipermail/devel-en/2004-June/000094.html This release] brings a few more features missing from CLS-extensibility.
+*0.2.0 released in Sep 12 2004 - [http://nemerle.org/mailman/pipermail/devel-en/2004-September/000213.html This version] is a full CLS consumer and extender.
+*0.2.1 saw the world in Sep 18 2004 - [http://nemerle.org/mailman/pipermail/devel-en/2004-September/000232.html 0.2.1] comes with a few bugfixes.
+*0.2.9 released in Mar 23 2005 - [http://nemerle.org/mailman/pipermail/devel-en/2005-March/000451.html Long awaited release] have new, much more powerful type-inference engine and a new parser. Countless bugs were fixed.
+*0.2.10 out in Mar 31 2005 - [http://nemerle.org/blog/archive/2005/Mar-31.html It] brings some quick bugfixes.
+*0.3.0 released in Apr 29 2005 - [http://nemerle.org/mailman/pipermail/devel-en/2005-April/001105.html New version] contains full support for implicit conversions (quite hard task in presence of type inference and overloading), some bugfixes, a more stable version of C# to Nemerle converter, Nemerle interactive shell and many bugfixes.
+*0.3.1, May 2 2005 [http://nemerle.org/blog/archive/2005/May-02.html blog]
+*0.3.2, Jun 1 2005 [http://nemerle.org/blog/archive/2005/Jun-01.html blog]
+*0.9.0, Sep 14 2005 [http://nemerle.org/blog/archive/2005/Sep-14.html blog]
+*0.9.4, Feb 22 2008 - It's fully bootstrapping version with native support for .NET>=2.0 generics. Includes Visual Studio Integration create by RSDN folks. Unfortunately it's not packaged for *nix (Mono), just released as CTPs for Windows. You can build Mono package himself.
+*1.0.0 Beta1, Mar 12 2010 [http://code.google.com/p/nemerle/downloads/list Installer and Release notes]
+*1.0.0 Beta1 updated, Jun 01 2010 [http://code.google.com/p/nemerle/downloads/list Installer and Release notes]
+*1.0.0 Beta2, Jun 23 2010 [http://code.google.com/p/nemerle/downloads/list Installer and Release notes]
+*1.0.0 Beta2 updated, Sep 24 2010 [http://code.google.com/p/nemerle/downloads/list Installer and Release notes]

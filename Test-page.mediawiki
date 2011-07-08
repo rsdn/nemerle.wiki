@@ -1,0 +1,18 @@
+[[Category:Editing this wiki]]
+This is a test page for testing the wiki. Feel free to use it ;-)
+
+Testing. Testing2
+Hello world.
+
+<div style="display: none">hidden stuff</div>
+
+Some ble
+```nemerle
+def x = 33;
+```
+
+```bnf
+number = sign digit *
+sign = '+' | '-'
+digit = '0' | '1'
+```

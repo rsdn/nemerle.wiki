@@ -1,0 +1,259 @@
+[[Category:Main Page]]
+<div style="text-align: right; color: green;">
+<i>To light a candle is to cast a shadow.</i><br>
+from [http://en.wikipedia.org/wiki/A_Wizard_of_Earthsea A Wizard of Earthsea] by 
+[http://en.wikipedia.org/wiki/Ursula_K._Le_Guin Ursula K. Le Guin]
+</div>
+
+== Introduction ==
+
+We'll try here to answer some of controversial thoughts you might 
+have after looking on Nemerle feature set.
+
+== Why? ==
+
+=== Platform ===
+
+Q: Why use CLI/.NET?
+
+Mainly for interop reasons. There are number of CLI libraries
+and bindings out there already. There is going to be more and
+more.
+
+Surely we'll loose WRT to compiled OCaml in terms of
+performance, at least until JIT's are made perfect, but it is
+easily possible to write a Gtk, GNOME, Windows GUI or even KDE
+application, we can embed Nemerle into ASP.NET web pages and
+there are more and more applications and libraries supporting
+.NET now.  It is also possible to write libraries for other
+.NET languages, like C# or VB.NET.
+
+We have also avoided significant development costs, because
+of this decision (no need for low-level compiler, JIT, the runtime
+library).
+
+=== Comparing to C#... ===
+
+Q: Why use Nemerle and not C#?
+
+Nemerle is probably going to be used in some applications,
+where C# would be otherwise chosen. Why one would use Nemerle
+and not established, well described C#?
+
+In Nemerle you can do mostly everything you would have done in C#.
+''mostly'' refers to unsafe code and maybe some C-interfacing
+tricks. But of course you can do more:
+
+*Program in a functional style.  It is sometimes very handy, once you get used to it.  Functions are first class values so you can pass them to other functions easily (this is much like delegates but with better syntax and used more widely).
+*Variants with pattern matching. This feature is very useful when describing tree-like structures like arithmetic expressions or XML. This tends to be much shorter and clearer than in C#, and thanks to the warning about non-exhaustive matching -- much safer.
+*Syntax extensions. This feature allows programmers to customize Nemerle to their needs. If they want to have special type of loop or some notational shortcut, they just add it to the language.
+*Macros allow you to add compile-time executed code to your program. This gives wide range of possibilities to verify Domain-specific languages (like SQL, regular expressions) employed by the project. Using Aspects-oriented programming (being implemented with macros) allows skilled programmers to write programs operating on classes and saves everyone typing the same methods for the Nth time for the Nth class.
+*Type inference allows much easier prototyping and makes code shorter (less to read and type):
+
+```csharp
+Foo.Bar_long_name <Baz.Qux> x = 
+  new Foo.Bar_long_name <Baz.Qux> (10)
+```
+
+you write:
+
+```nemerle
+def x = Foo.Bar_long_name (10)
+```
+
+=== Comparing to F# and SML.NET... ===
+
+Q: Why use Nemerle and not F# or SML.NET?
+
+[http://research.microsoft.com/projects/ilx/fsharp.aspx F#]
+is a .NET port of subset of [http://caml.inria.fr OCaml].
+[http://www.cl.cam.ac.uk/Research/TSG/SMLNET/ SML.NET]
+is [http://en.wikipedia.org/wiki/SML Standard ML] '97 implementation for the
+.NET.  Both are languages from the
+[http://en.wikipedia.org/wiki/ML_programming_language ML] family.
+
+We believe Nemerle is far easier to grasp for programmer
+who has not been exposed to ML-like languages before (due to more
+bracy syntax and a few other design choices). At the
+same time the functional capabilities provided by the three
+languages are mostly the same.
+
+Nemerle is a new language. We had CLS interop in mind since
+the very beginning. OTOH both SML.NET and F# are ports of existing
+languages, with a retrofitted CLS layer. In our opinion
+this does not play that well together.
+
+=== Dynamic types ===
+
+Q: Why dynamic types? Don't they impact performance?
+
+By dynamic types we understand the fact that all values carry
+runtime types. These types can be queried during runtime, and
+dynamic casts can be performed, raising exceptions in case
+of type mismatch.
+
+Probably yes. But dynamic types are inherent part of CLI so
+there is no <b>performance</b> reason to ban them (we would
+have to pay performance cost anyway). Additionally, dynamic
+types are useful in some contexts, like dynamic loading of
+classes (or rather dynamic construction of objects).
+
+For example what static type would you give to polymorphic
+de-serialization function? In OCaml it has type <code>in_channel -> 'a</code> which is obviously wrong.
+
+Of course there are several 
+[http://www.catb.org/~esr/jargon/html/R/religious-issues.html religious issues]
+about dynamic typing. Our answer is very simple: 
+you don't need dynamic types -- don't use them.
+
+=== Macros and syntax extensions ===
+
+Q: What syntax extensions are good for? Programmers are writing 
+<i>in languages</i> not <i>writing languages</i>.
+
+Not so! :-) Programmers in every language have their own ideas about how to fix one annoying "feature" or another of their language. Macros give the programmer a way to make up for the shortcomings and oversights of the designers of their language.
+
+Of course, not everybody will use them, but we intend to provide a library of useful language extensions along with Nemerle. See some [[MacroUse|interesting examples]].
+
+Macros give you a powerful tool for research in programming languages 
+design and implementation of new ideas like 
+[http://research.microsoft.com/~nick/polyphony/ Join Calculus].
+You need not create an entire compiler from scratch, but simply write
+a function transforming code and include a <code>using My.NewLanguageFeature;</code>
+directive in the final program.
+
+It is possible to define functions that we're unable to encode in our type-system. Ordinary example is C-like, but type-safe <code>printf</code> function.
+
+Nemerle also allows extending language syntax to some degree, though probably not in the [http://catb.org/~esr/jargon/html/R/Right-Thing.html Right Way]. It allows introducing keyword patterns and deferring parsing of parts of the token stream.
+
+== Syntax questions ==
+
+This section will try to answer a few questions about the Nemerle syntax,
+and sometimes semantics behind it.
+
+=== Function call requires <code>()</code> ===
+
+ Q: Why does function call require <code>()</code>? <code>f x</code> looks
+    much better than <code>f(x)</code>, and in ML you can use both forms.
+
+Function call requires <code>()</code>. It looks like this:
+
+```nemerle
+f (x, y, z);
+f (x);
+f ();
+```
+
+Form without <code>()</code> (i.e. <code>f x</code>) is not allowed.
+
+There are some good reasons for that. The main one is that it 
+allows for better overloading resolution (simply when looking
+at <code>f (x, y)</code> you know you need a function with 2 parameters,
+and it's not a partial application). Overloading is likely
+to occur quite frequently in CLI. Another reason is that following code
+will give you a parse error, not a weird typing error:
+
+```nemerle
+f (x)  /* forgot ';' here */
+g (x)
+```
+
+Using this syntax it is not possible to do partial application,
+but see [[Why_did_you...#Partial_application|below]].
+
+=== <code>null</code> value ===
+
+ Q: There is a special <code>'a option</code> type in ML, which can be
+    <code>Some x</code> or <code>None</code> and is used where a pointer, that
+can be null, would have been used in C-like languages.  So what
+    is <code>null</code> value good for? You can have <code>option</code>
+type in Nemerle too.
+
+Of course you can, you even have it in standard library.
+It's the suggested way of handling this matter. 
+
+<b>But</b> think about external functions that can
+return references.  By CLI standards they can also
+return <code>null</code>. Thus it would require to have
+all functions returning <code>foo</code> in CLI to return
+<code>option (foo)</code> in Nemerle, and you would end up using
+<code>val_of</code> function over and over again, resulting in
+<code>None_value</code> (or something) exceptions instead of
+<code>System.NullReferenceException</code>.
+
+This is why we have <code>null</code> in the language. In fact it
+is quite common in Nemerle to have a feature just for interop
+reasons.
+
+=== Sequence in <code>{}</code> ===
+
+ Q: Why a sequence needs to be enclosed in <code>{}</code>? Wouldn't it
+    be possible to assign some priority to the <code>;</code> operator
+and treat this as an expression?
+
+It would be possible, but it's quite error-prone and misleading.
+In simple examples it's OK:
+
+```nemerle
+let x = 3 in g x; h x /* Caml */
+{ def x = 3; g (x); h (x) }     /* Nemerle */
+```
+
+But consider the following snippet of Caml:
+
+```nemerle
+/* Correct */
+if x > y then
+  let x = 3 in
+  f x;
+  g x
+else
+  h ()
+
+/* Parse error */
+if x > y then
+  f 3;
+  g 3
+else 
+  h ()
+```
+
+Thanks to <code>;</code> being used only in clear context it is not
+possible in Nemerle.
+
+This issue is resolved in similar manner in OCaml Revised Syntax.
+
+=== <code>if</code> requires <code>else</code> ===
+ 
+ Q: Why does <code>if</code> require <code>else</code>? In OCaml one doesn't
+    need to write <code>else ()</code>.
+
+To avoid confusing grammar ambiguities. Besides, this
+is a <b>functional</b> language, what is <code>if</code>
+<b>expression</b> without <code>else</code>?
+
+You can also use <code>when</code> and <code>unless</code> macros for
+<code>if</code> without <code>else</code> or <code>else</code> without
+<code>if</code>.
+
+== Where did '''X''' go? ==
+
+A few explanations about how to do various things in Nemerle.
+
+=== Partial application ===
+
+Q: How to make a partial function application?
+
+You simply need to use the so called eta-long form:
+
+```nemerle
+def f (x, y) { ... };
+def g (x) { fun (y) { f (x, y) } };
+
+def plus5 (x) { fun (x) { 5 + x } };
+```
+
+This prevents partial application bugs, which would be common
+in presence of overloading.
+
+We have however a [[New_features#Partial_application_on_steroids|powerful _-notion]] that subsumes partial application.

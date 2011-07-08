@@ -1,0 +1,25 @@
+[[Category:Grokking Nemerle]]
+<div style="text-align: right">
+<i>"This is as rock; tolk in the True Speech."</i><br>
+from [http://en.wikipedia.org/wiki/A_Wizard_of_Earthsea A Wizard of Earthsea] by 
+[http://en.wikipedia.org/wiki/Ursula_K._Le_Guin Ursula K. Le Guin]
+</div>
+
+== Don't Panic! ==
+
+This document contains materials used to teach Nemerle during the "Nemerle Programming Language" course taught at our institute. It should make a good tutorial. 
+
+There are references to various languages throughout this document. If you don't know much about these languages -- just ignore these remarks. As for remarks for the C language -- unless otherwise stated they also apply to C# and Java.
+
+Some links: [http://en.wikipedia.org/wiki/Grok grokking?!], [http://en.wikipedia.org/wiki/The_Hitchhiker's_Guide_to_the_Galaxy don't panic].
+
+# [[Grok Base structure of programs]]
+# [[Grok Namespaces]]
+# [[Grok Functionals]]
+# [[Grok Various data structures]]
+# [[Grok Variants and matching]]
+# [[Grok The rest]]
+# [[Grok Object oriented programming]]
+# [[Grok Parametric polymorphism]]
+# [[Grok Exceptions]]
+# [[Grok Properties, indexers, delegates and events]]

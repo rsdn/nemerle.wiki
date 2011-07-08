@@ -1,0 +1,94 @@
+[[Category:Main Page]]
+<b>Sep 25 2004</b><br>
+Nemerle language has been added to [http://spoj.sphere.pl Sphere Online Judge]. You can now make some stress performance tests of programs compiled
+using <code>ncc</code>.
+
+<b>Sep 18 2004</b><br />
+Version 0.2.1 of the Nemerle compiler
+has been released.  More details in the [http://nemerle.org/blog/archive/2004/Sep-18.html blog post] and in the [http://nemerle.org/mailman/pipermail/devel-en/2004-September/000232.html release email].
+
+<b>Sep 12 2004</b><br>
+Version 0.2.0 of the Nemerle compiler
+has been released.  More details in the [http://nemerle.org/blog/archive/2004/Sep-12.html blog post] and in the [http://nemerle.org/mailman/pipermail/devel-en/2004-September/000213.html release email].
+
+<b>Jun 30 2004</b><br>
+Version 0.1.4 of the Nemerle compiler has been released.  More details in the [http://nemerle.org/mailman/pipermail/devel-en/2004-June/000094.html release email].
+
+<b>Jun 3 2004</b><br>
+The 0.1.3 release is out. It brings a huge pile of features on the way to the 0.2 release and full CLS extensibility. More details in the [http://nemerle.org/mailman/pipermail/devel-en/2004-May/000054.html release email].
+
+<b>May 22 2004</b><br>
+Official list of projects awarded in Microsoft Research ROTOR2 is now publicly avaliable [http://research.microsoft.com/Collaboration/University/Europe/RFP/Rotor/2004Projects.aspx here] (Note "The Nemerle Project" entry :-)
+
+<b>Apr 28 2004</b><br>
+The 0.1.2 release release is out. It brings huge pill of bugfixes and a few new features, particulary in macro subsystem. More details in [http://nemerle.org/mailman/pipermail/devel-en/2004-April/000033.html release email].
+
+<b>Apr 6 2004</b><br>
+We have prepared special banners for Nemerle developers and coders.  More info is [http://nemerle.org/download.html#banners here] and banners are stored [http://nemerle.org/download/banners/ there].
+
+<b>Apr 2 2004</b><br>
+We have implemented hygienic macros and lexical scoping of global symbols used in quotations. For detailed description of these features see announcement [http://nemerle.org/mailman/pipermail/devel-en/2004-April/000030.html email] and [http://nemerle.org/metaprogramming.pdf paper] about macros.
+
+<b>Mar 24 2004</b><br>
+We have set up a [http://nemerle.org/poll1.html little poll] about some design choices we need to make now. You are welcomed to submit your votes and comments.
+
+<b>Mar 10 2004</b><br>
+Seems that we have received a ROTOR2 grant from [http://research.microsoft.com Microsoft Research].  More details soon.
+
+<b>Mar 09 2004</b><br>
+Ewa Dacko has joined our team as a Technical Writer. Evva, herzlich wilkommen :)
+
+<b>Feb 29 2004</b><br>
+We have launched a [http://nemerle.org/wiki/ wiki] page.  It doesn't contain much content yet though.
+
+<b>Feb 25 2004</b><br>
+The text of the lecture as well as the exercises for first Nemerle lecture
+are [http://nemerle.org/lecture.html available].
+
+<b>Feb 24 2004</b><br>
+The 0.1.1 bugfix release is out. Details can be found in [http://nemerle.org/mailman/pipermail/devel-en/2004-February/000010.html release email].
+
+<b>Feb 17 2004</b><br>
+The 0.1.0 version of Nemerle has been released. You can find details in a [http://nemerle.org/mailman/pipermail/devel-en/2004-February/000002.html release email].
+
+<b>Feb 1 2004</b><br>
+The Subversion activity statistics has been made [http://cia.navi.cx/stats/project/Nemerle available] thanks to [http://cia.navi.cx/ CIA]. There are also
+some other statistic available there.
+
+<b>Jan 26 2004</b><br>
+We're heading for the 0.1 release around Feb 15. IL code
+generator is now fully operational, we also can export and
+import Nemerle types in DLLs. Macros has undergone much
+redesign.
+
+<b>Jan 4 2004</b><br>
+Pawe&#x142; Olszta works on IL code generation using
+<code>System.Reflection.Emit</code> to replace our current approach
+with C# compiler in the middle.  He was also working on Nemerle
+type export/import using extended attributes.  Michal Moskal
+has implemented tail recursion elimination, some limited type
+inference and rewritten parser in Nemerle.  Kamil Skalski has
+been working on macros -- several macros are fully functional
+now (<code>printf</code>, <code>for</code>, <code>using</code>).  He also
+rewrite lexer in Nemerle. Compiler contains no C# sources
+any more. Dawid Duda has written few standard library modules.
+
+<b>Nov 26 2003</b><br>
+Cleanups in documentation. Progress is being made in the
+compiler, particularly in CLS connectivity section (Pawel Olszta)
+and macros (Kamil Skalski).
+
+<b>Nov 17 2003</b><br>
+Bugtracking system has been set up at http://nemerle.org/bugs/
+Activity is monitored in new mailing list <code>bugs/at/nemerle.org</code>.
+
+<b>Oct 29 2003</b><br>
+Jacek &#x15A;liwerski has updated [[Hacking]] file to list
+build requirements. He also updated our build system by adding
+custom configure script.
+
+<b>Oct 26 2003</b><br>
+<code>ncc</code> can finally bootstrap itself.
+
+<b>Oct 23 2003</b><br>
+Some preliminary development info in [[Hacking]].

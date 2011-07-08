@@ -1,0 +1,40 @@
+[[Category:Main Page]]
+It is possible to compile C# source files using Nemerle compiler.
+
+Follow these steps:
+
+1. Add this in the beginning of .csproj file:
+<pre>
+<PropertyGroup>
+  <NoStdLib>true</NoStdLib>
+  <Nemerle Condition=" '$(Nemerle)' == '' ">$(ProgramFiles)\Nemerle</Nemerle>
+  <Name>ClassLibrary1</Name>
+</PropertyGroup>
+</pre>
+
+2. Add references to the Nemerle.dll and the Nemerle.Linq.dll:
+<pre>
+<Reference Include="mscorlib" />
+<Reference Include="System" />
+<Reference Include="System.Core">
+  <RequiredTargetFramework>3.5</RequiredTargetFramework>
+</Reference>
+<Reference Include="Nemerle">
+  <SpecificVersion>False</SpecificVersion>
+  <HintPath>$(Nemerle)\Nemerle.dll</HintPath>
+  <Private>True</Private>
+</Reference>
+<MacroReference Include="Nemerle.Linq">
+  <HintPath>$(Nemerle)\Nemerle.Linq.dll</HintPath>
+</MacroReference>
+</pre>
+
+3. Replace this:
+<pre><Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" /></pre>
+
+With this:
+<pre><Import Project="$(Nemerle)\Nemerle.MSBuild.targets" /></pre>
+
+4. That's all !
+
+<b>Attention:</b> C# files will be compiled using Nemerle semantics. It may affect on behavior in some cases.

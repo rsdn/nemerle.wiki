@@ -1,0 +1,24 @@
+[[Category:Reference Manual]]
+[[reference|<< Back to Reference Manual.]]
+
+== ENBF ==
+
+We often use EBNF notation of our own.
+```bnf
+answers =
+  { '42' }
+```
+means that answers are a '42' repeated at least once.
+```bnf
+name = 'Douglas' [ 'Noel' ] 'Adams'
+```
+means that name is either <code>Douglas Adams</code> or <code>Douglas Noel Adams</code>. 
+So the middle name is optional.
+```bnf
+character =
+    arthur
+  | ford
+  | trillian
+  | zephod
+```
+means that character is '''any''' of the specified characters.

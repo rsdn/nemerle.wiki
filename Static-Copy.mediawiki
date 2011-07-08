@@ -1,0 +1,15 @@
+[[Category:Language]]
+== Introduction ==
+
+We are providing static copies of certain tutorials for offline
+browsing and/or printing. The documents are updated daily. If you
+want your tutorial to be included in the static copies, please email
+<code>malekith@nemerle.org</code>.
+
+== Multipage tutorials ==
+
+* [[Grokking Nemerle]] as [http://nemerle.org/static/Grokking_Nemerle.pdf PDF] and [http://nemerle.org/static/Grokking_Nemerle.html HTML]
+* Stuff about [[macros]] as [http://nemerle.org/static/Macros.pdf PDF] and [http://nemerle.org/static/Macros.html HTML]
+* [[Tutorials and examples|Other tutorials]] as [http://nemerle.org/static/Tutorials_and_examples.pdf PDF] and [http://nemerle.org/static/Tutorials_and_examples.html HTML]
+
+More to come!

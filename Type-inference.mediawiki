@@ -1,0 +1,204 @@
+[[Category:Features]]
+== MSc thesis ==
+
+The theoretical model of Nemerle is described in my
+[http://nemerle.org/~malekith/msc.pdf MSc thesis]. This page explains this
+from a more practical standpoint, though reading at least the first chapters
+of the thesis wouldn't hurt.
+
+
+== Bottom up type inference ==
+
+Most languages, even plain good ol' C, support a form of bottom up type
+inference. It happens when you have an expression, let's say a function
+call <code>f()</code> and f's return type is <code>int</code>, then we
+know the type of <code>f()</code> is <code>int</code>. A more involved example
+would be <code>Singleton</code> of type <code>T -> Set[T]</code> (that is
+<code>Singleton</code> is a function taking element of type <code>T</code>
+and returning <code>Set[T]</code>). Then <code>Singleton(f())</code>
+clearly has type <code>Set[int]</code>. This example is more interesting
+as the type of function call depends on types of arguments.
+
+From this kind of reasoning there is only a single little step to
+allowing:
+```nemerle
+def s = Singleton (f ());
+```
+instead of:
+```csharp
+Set<T> s = Singleton (f ());
+```
+That is omitting types of local variable declaration.
+
+You can even do this in GCC compiling C++ (or C, but as it lacks
+templates it doesn't make much sense):
+<c>#define DEF(v,e) __typeof(e) v = e
+int main (void)
+{
+  DEF(x, 21 + 21);
+  return x;
+}
+</c>
+
+
+== Free type variables ==
+
+The situation becomes more involved when there are type parameters
+that are used in return type but not in type of function parameters.
+For example consider <code>MakeSet</code> function returning <code>Set[T]</code>
+and taking no arguments.
+```nemerle
+def s = MakeSet ();
+```
+
+And what type does <code>s</code> have? It is <code>Set[T]</code> for '''some'''
+<code>T</code>.  We do not yet know what kind of set will it be. But after
+adding next line with <code>s</code> usage:
+```nemerle
+def s = MakeSet ();
+s.Add (42);
+```
+we know that <code>T</code> is <code>int</code>, because we have added
+element of type <code>int</code> to it. In fact we know this because
+<code>Set[T].Add</code> has type <code>T -> void</code>.
+
+Such yet unknown types are called '''free type variables'''. They are
+'''free''', that is yet-unbound, they are '''type variables''' so real
+types can be put in place of them later.
+
+Nemerle type inference engine very often produces such type variables
+just to kill them a moment later by replacing them with a real type.
+
+Note that type variables
+are not exactly type parameters used in method definition. The difference
+is that we need a fresh copy of all type parameters upon each call.
+And this copy is called free type variable. Otherwise we couldn't say:
+```nemerle
+def s1 = MakeSet ();
+def s2 = MakeSet ();
+s1.Add (42);
+s2.Add ("42");
+```
+But with fresh copies used each time we have <code>s1 : Set[T1]</code>
+and <code>s2 : Set[T2]</code> and everything is OK.
+
+
+=== Constraints ===
+
+Let's have a look at the following classes:
+```nemerle
+class BaseClass {}
+class Derived1 : BaseClass {}
+class Derived2 : BaseClass {}
+```
+
+Now we create a set and add an element:
+```nemerle
+def s = MakeSet ();
+s.Add (Derived1 ()); // add a new Derived1 instance
+```
+
+After this we should know, like in the int-example above, that
+<code>s</code> has type <code>Set[Derived1]</code>. But such conclusion
+would be premature, because we may want to:
+```nemerle
+s.Add (Derived2 ());
+```
+
+This is all OK, as long as we consider <code>s</code> to be of
+type <code>Set[BaseClass]</code>. Clearly if programmer adds
+<code>Derived1</code> and later <code>Derived2</code> then the intention
+was to have a set of <code>BaseClass</code>.
+
+Therefore we cannot eagerly replace <code>T</code> with <code>Derived1</code>
+upon first usage. Instead of this we just place a constrain that
+<code>T</code> have to be a supertype of <code>Derived1</code>.
+Next we place additional constrain that <code>T</code> is supertype
+of <code>Derived2</code>. Now because all
+supertypes of '''both''' <code>Derived1</code> and <code>Derived2</code>
+are also supertypes of <code>BaseClass</code> we can simplify these
+two constraints to a single one stating that <code>T</code>
+is a supertype of <code>BaseClass</code>.
+
+=== Other sources of free type variables ===
+
+There are other places where free type variables can be introduced.
+For example the <code>null</code> literal does it (in fact it additionally
+adds anti-value-type constraint), but probably the most interesting
+of such places are function parameters.
+
+Nemerle supports type inference for parameters of local functions (that
+is functions defined and visible only inside some other function). We
+plan to extend this to private class members, there are no conceptual
+problems here, only implementation will be hard.
+
+For example:
+```nemerle
+def foo (x) {
+  x + 3
+}
+```
+
+We first assign a free type variable as the type of <code>x</code>, and later
+infer, probably a bit too eagerly, that <code>x</code> has type <code>int</code>,
+because it is added to <code>3</code>.
+
+
+== Deferral ==
+
+There are some more problems with free type variables. For example:
+```nemerle
+def foo (x) {
+  x + x
+}
+```
+
+After seeing such a definition we do not know what type should <code>x</code>
+have. Would it be an <code>int</code>? A <code>double</code>? A <code>string</code>?
+This is because the addition operator is overloaded, it has more than 
+one signature.
+
+So we cannot type such a definition '''alone'''. But hey, who defines
+a function not to use it at all [1]? If we have this definition and
+usage like <code>foo ("42")</code> we know that <code>x</code> is <code>string</code>,
+therefore the <code>+</code> overload to be chosen is 
+<code>string * string -> string</code> and therefore the return type
+of <code>foo</code> is also <code>string</code>.
+
+Now, because we can assign only one type to <code>x</code> in the
+generated code, if after <code>foo ("42")</code> user writes
+<code>foo (42.0)</code>, then we report an error. This is however not
+a problem in most circumstances.
+
+Similar reasoning can be applied to:
+```nemerle
+def get_length (x) {
+  x.Length
+}
+```
+
+We cannot know what type does <code>x.Length</code> have, or even if it's valid
+at all until we know the type <code>x</code>. But we can tell it again
+by looking at the function usage <code>get_length (array [1,2])</code>.
+
+
+=== What exactly compiler does? ===
+
+Of course it is easy to say ''we look at'', ''we can deduce'', but the
+compiler requires somehow stricter algorithm. The basic idea here is
+that the compiler proceeds with type inference in the top-down, left-right
+order, until it sees something it cannot handle. Examples of such things
+include:
+*a member reference on an expression with yet unknown type
+*overloaded call, that still has more than one maximally specific solution
+*call to operator on operands with unknown types (because resolution rules for operators depend on  types of operands)
+*a indexer reference on expression with unknown type
+*a situation when a macro decides that it doesn't yet have enough information (this is macro-specific, for example the <code>foreach</code> macro needs to known the type of the collection it is iterating over)
+
+When such a situation is found, a special place-holder is put into the resulting tree and appropriate action is put into FIFO queue of delayed typings. This placeholder has a yet-unknown type, which can lead to more delayed typings, when it is used.
+
+Once the entire typing process for a method is over, we look into our FIFO queue. We try to ask each action in it, to resolve itself. When it succeeds, it is removed from the queue, otherwise it is added again. When we process each of the elements initially in the queue, we check if the queue is empty. If it is, we have succeeded.
+
+Otherwise, we check if we did resolve something, and if so, we start the queue iteration process again (because resolution of an expression can make resolution of some other expression possible). 
+
+If we didn't resolve anything, we ask the first element in the queue to explain to the user why did it fail. This also happens to be the first failed expression in the source program order, so the error reported is the top-most one.

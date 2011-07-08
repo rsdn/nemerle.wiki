@@ -1,0 +1,115 @@
+[[Category:Reference Manual]]
+[[reference|<< Back to Reference Manual.]]
+
+== Type header ==
+```bnf
+type_header =  
+Lexical_structure_(ref):IDENTIFIER [ type_parameters ] 
+[ ':' Type_expressions_(ref):type  { ',' type } ] where_constraints  
+```
+Type header is similar to .NET. The main difference is the optional
+type_parameters list, defined below.
+
+```bnf
+type_attributes = Attributes_(ref):attributes
+```
+
+== Type parameters ==
+```bnf
+type_parameters =
+'[' Lexical_structure_(ref):IDENTIFIER { ',' IDENTIFIER } ']'
+
+where_constraints =
+{ 'where' Lexical_structure_(ref):IDENTIFIER ':' Type_expressions_(ref):type { ',' type } } 
+```
+
+When defining polymorphic type one has to specify list of type variables
+in declaration. It can have following form:
+
+```nemerle
+class Foo [a, b]
+```
+
+An optional list of <code>where</code> parameters can be used to add constraints to
+the type variables.
+
+```nemerle
+where a : Nemerle.Collections.IEnumerable, IComparable
+where b : Nemerle.Collections.IDictionary
+```
+
+== Declarations ==
+```bnf
+type_declaration =
+   type_alias
+|  interface_declaration
+|  class_like_declaration
+|  variant_declaration
+|  enum_declaration
+|  delegate_declaration
+```
+
+=== Type alias ===
+```bnf
+type_alias =
+   type_attributes 'type'  type_header  '='   Type_expressions_(ref):type ';'
+```
+
+Much like <code>typedef</code> in C.
+
+=== Interface ===
+```bnf
+interface_declaration =
+   type_attributes  'interface'  type_header  '{'  {  interface_member  }  '}'
+```
+
+=== Class like ===
+```bnf
+class_like_declaration =
+   type_attributes  'class'  type_header  '{' {  type_member  }  '}'
+|  type_attributes  'struct'  type_header  '{' {  type_member  }  '}'
+|  type_attributes  'module'  type_header  '{' {  type_member  }  '}'
+```
+
+A module is much like a class, but all module members are static. There
+is no need to place static attributes on module members. It is also not
+possible to create instances of module types.
+
+Struct types are like classes, but they are passed by value and cannot
+inherit from other types.
+
+=== Variants ===
+```bnf
+variant_declaration =
+  type_attributes  'variant'  type_header  '{' {  variant_option  }  '}'
+
+variant_option =
+  '|' Lexical_structure_(ref):IDENTIFIER [ '{' { 
+  Type_members_(ref):field_definition } '}' ] 
+| Type_members_(ref):type_member
+```
+
+A variant declaration consists of a type name and a list of bar-separated
+''variant options'' enclosed in brackets.
+
+The variant option describes the constructor associated with this variant
+type. An option may take an argument. Option name must be capitalized.
+
+Variants (unlike variant options) can also have other members (methods
+and fields). These fields and methods are inherited by all the options.
+
+=== Enums ===
+```bnf
+enum_declaration =
+   type_attributes  'enum'  type_header  '{'  {  
+   '|'  Lexical_structure_(ref):IDENTIFIER  [  '='  Lexical_structure_(ref):literal  ]  }  '}'
+```
+
+Enums are like variants, but cannot take arguments. They are passed by 
+value and can be used with bitwise operations.
+
+=== Delegates ===
+```bnf
+delegate_declaration =
+  type_attributes  'delegate'  Type_members_(ref):method_header  
+```

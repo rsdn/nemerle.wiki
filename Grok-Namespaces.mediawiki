@@ -1,0 +1,98 @@
+[[Category:Grokking Nemerle]]
+This page is a part of the [[Grokking Nemerle]] tutorial.
+
+== Namespaces ==
+
+Classes and modules can be put in namespaces. Namespaces at the conceptual
+level prepend a string to names of objects defined within them.
+
+```nemerle
+ namespace Deep.Thought
+ {
+   class Answer
+   {
+     public static Get () : int
+     {
+       42
+     }
+   }
+ }
+
+ namespace Loonquawl
+ {
+   class Brain
+   {
+     public static Run () : void
+     {
+       System.Console.WriteLine ("The answer {0}",
+                                 Deep.Thought.Answer.Get ())
+     }
+   }
+ }
+```
+
+As you can see, the name of the <code>Get</code> function is first
+prepended with the name of the module (<code>Answer</code>) and then with
+the current namespace (<code>Deep.Thought</code>), forming its full name:
+<code>Deep.Thought.Answer.Get</code>.
+
+Another example is the <code>WriteLine</code> method of the <code>Console</code>
+module, defined in the <code>System</code> namespace.
+
+== Making long names short ==
+
+In order not to write <code>System.Console.WriteLine</code> or
+<code>Deep.Thought.Answer.Get</code> all the time you can import all
+declarations from the specified namespace into the current scope with
+the <code>using</code> directive.
+
+Thus the <code>Loonquawl.Brain</code> module from the example above could be:
+
+```nemerle
+ namespace LoonquawlUsing
+ {
+   using System.Console;
+   using Deep.Thought.Answer;
+
+   class Brain
+   {
+     public static Run () : void
+     {
+       WriteLine ("The answer is {0}", Get ())
+     }
+   }
+ }
+```
+
+While we see not much gain from the using directive in this example,
+it can be handy when you use the <code>WriteLine</code> method 100 times,
+and/or your classes are in <code>Some.Very.Long.Namespaces</code>.
+
+Note that unlike in C# all methods of a class can be imported into the
+current namespace. Thus, <code>using</code> is not limited to namespaces, but it
+also works for classes. The new thing is also the fact, that currently
+opened namespaces are used as prefix in all type lookups - for example
+if there is <code>using System;</code>, then you can write 
+<code>Xml.XmlDocument ()</code>, or with an additional <code>using System.Xml;</code>
+you can write <code>XmlDocument ()</code>. Neither of these is possible in C#.
+
+It is also possible to create (shorter) aliases for namespaces and
+types. It is sometimes useful in case when two namespaces share several
+types, so they cannot be imported with <code>using</code> simultaneously. This
+works in similar way to C#.
+
+```nemerle
+ namespace LoonquawlAlias
+ {
+   using SC = System.Console;
+   using DTA = Deep.Thought.Answer;
+
+   class Brain
+   {
+     public static Run () : void
+     {
+       SC.WriteLine ("The answer is {0}", DTA.Get ())
+     }
+   }
+ }
+```

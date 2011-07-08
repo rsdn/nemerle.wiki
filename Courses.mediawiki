@@ -1,0 +1,19 @@
+[[Category:Language]]
+This page is used for preparing the online Nemerle courses that will be held beginning with October 1st.
+Since that is a collaborative wiki, feel free to add any information you find useful, or discuss it on the forums. '''Please don't ask any question here about the course itself, this is just for creating the texts that will be used.''' Course attendants will get a mailing list and a teacher to check the exercises and answer questions.
+
+== Beginners Course ==
+This course is intended for people who don't have any expertise or knowledge on application development. So it introduces terms such as variable, method, wanting to become a reference for a starting student.
+
+== Nemerle for OOP Programmers ==
+This course is the first one that will be held, and it's intended for people who already have expertise in some OOP language, such as C#, C++, VB.NET or Java. This course aims to make students get in touch with Nemerle syntax and functional constructs. They will also get some information on .NET Framework development and macros.
+* [[Nemerle for OOP Programmers Introduction]]
+* [[Nemerle for OOP Programmers Week 0]]
+* [[Nemerle for OOP Programmers Week 1]]
+* [[Nemerle for OOP Programmers Week 2]]
+* [[Nemerle for OOP Programmers Week 3]]
+* [[Nemerle for OOP Programmers Week 4]] 
+* [[Nemerle for OOP Programmers Week 5]]
+
+== Developing with Nemerle ==
+While the other two courses aim to provide a good understanding on the language, this course is rather about how to use Nemerle to develop real applications. Some of the subjects that will be talked about are GTK#, Windows Forms, ADO.NET...

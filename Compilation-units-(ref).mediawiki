@@ -1,0 +1,32 @@
+[[Category:Reference Manual]]
+[[reference|<< Back to Reference Manual.]]
+
+```bnf
+compilation_unit = { toplevel_declaration }
+```
+
+A Nemerle program consists of one or more compilation units. Compilation
+units are text files (conventionally with the <code>.n</code> extension). A
+compilation unit consists of namespace-related declarations and types
+within them.
+
+```bnf
+toplevel_declaration =
+  'using' Expressions_(ref):qualified_identifier ';'
+| 'using' Lexical_structure_(ref):IDENTIFIER '=' qualified_identifier ';'
+| 'namespace' qualified_identifier '{' { toplevel_declaration } '}'
+| Type_declarations_(ref):type_declaration
+```
+
+The first form adds the specified namespace (which, unlike in C#,
+can also be a type name) to the symbol search path. Every symbol till
+end of current namespace or compilation unit (if not within namespace)
+will be searched also in location specified by this path.
+
+The second form defines an alias for a namespace or type. After
+<code>using Foo = Bar.Baz;</code> any reference to <code>Foo.bar</code> will be
+expanded to <code>Bar.Baz.bar</code>.
+
+The namespace declarations puts entities defined inside it within
+the specified namespace. Namespaces can be nested, creating a tree
+of namespaces.

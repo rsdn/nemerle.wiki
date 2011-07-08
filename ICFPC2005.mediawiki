@@ -1,0 +1,46 @@
+[[Category:Main Page]]
+== ICFPC 2005 ==
+
+[http://icfpc.plt-scheme.org/ Homepage] of this year's contest.
+
+Our current approximation of what the task will be is - cops and robbers. We should assume there will be two programs to be written, which will be fighting against each other.
+
+What we will need with very high probablility:
+*cop program
+*robber program
+*engine for simulating the fight arena, which will be running those two programs as external processes (probably communicating by stdio)
+*visualisation for what is happenning on arena
+*others? tournament scripts, arena generators?
+
+== Team ==
+
+Our team will be composed mostly of students from [http://www.ii.uni.wroc.pl Computer Science Institute]
+of the [http://www.uni.wroc.pl/ Uniwersytet Wrocławski]. 
+
+The first meeting is planned at 16.00 local time at II - we will read the task, organize who is writing which tool, try to create some first strategies and algorithms.
+
+=== Svn repository ===
+
+Of course it is private. If you don't have access and you would like to join the team email us.
+
+<pre>svn co http://nemerle.org/svn.icfpc</pre>
+
+We will hold all materials and sources here. You can also use http://nemerle.org/svn.icfpc for web browser access.
+
+=== IRC ===
+
+The channel is invite only - email us your nick.
+
+'''#ii-cops&robbers''' at '''irc.freenode.org'''
+
+Archive (the nick and password is the same as for svn access):
+
+<code>http://nemerle.org/~malekith/icfpc2005/</code>
+
+=== Contact ===
+
+```nemerle
+malekith at nemerle org
+
+nazgul at nemerle org
+```
