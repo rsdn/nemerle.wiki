@@ -57,7 +57,7 @@ tutorials above for offline browsing.
 == Compiler and tools ==
 
 *Information about [[hacking]] compiler, formatting guidelines, etc.
-*Description of [[Compiler_internals|compiler's internal architecture]]
+*Description of [[Compiler-internals|compiler's internal architecture]]
 *Notes about [[Cs2n|C# to Nemerle converter]]
 *Notes about compiler [[error messages]]
 *[[Warnings]] which are possible to disable from ncc command line

@@ -129,7 +129,7 @@ knowledge and/or ability to learn about Nemerle macros.
 
 === Design by contract and assertion macros ===
 
-We have implemented some basic support for [[Design_by_contract_macros|design by contract in Nemerle]].
+We have implemented some basic support for [[Design-by-contract-macros|design by contract in Nemerle]].
 It is based on macros modifying methods' and classes' contents to perform runtime checks of assertions specified by programmer.
 
 There are still many features missing in the implementation - the

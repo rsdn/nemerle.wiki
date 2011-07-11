@@ -66,7 +66,7 @@ should be a short list of differences), so we just give some links.
 * [[Grok Various data structures|List literals]] -- shortcut syntax for lists.
 * [[Grok The rest|The void literal]] -- strange thing.
 * [[Grok The rest|Named parameters]] -- naming parameters in method calls.
-* [[Grok Base structure of programs#Local_functions|Local functions]] -- defining functions within other functions.
+* [[Grok Base structure of programs#Local-functions|Local functions]] -- defining functions within other functions.
 * [[Grok Functionals|Functional values]] -- passing functions as parameters and returning them from other functions.
 * [[Grok Functionals|Lambda expression]] -- defining nameless functions.
 * [[Grok Variants and matching|Variants and matching]] -- a big topic about special Nemerle data structure.
@@ -94,7 +94,7 @@ def y = "foo";
 def fbq = make_fbq ();
 ```
 </td><td>
-The values of x, y and fbq cannot be changed once defined. [[Grok_Base_structure_of_programs#Imperative_loops_and_value_definitions|Immutable values]] have no direct equivalent in C# or Java.
+The values of x, y and fbq cannot be changed once defined. [[Grok_Base-structure-of-programs#Imperative-loops-and-value-definitions|Immutable values]] have no direct equivalent in C# or Java.
 </td>
 </tr>
 
@@ -111,7 +111,7 @@ mutable y = "foo";
 mutable fbq = make_fbq();
 ```
 </td><td>
-The values of x, y and fbq can be changed. [[Grok_Base_structure_of_programs#Imperative_loops_and_value_definitions|Mutable values]] behave like variables do in imperative languages.
+The values of x, y and fbq can be changed. [[Grok_Base-structure-of-programs#Imperative-loops-and-value-definitions|Mutable values]] behave like variables do in imperative languages.
 </td>
 </tr>
 
@@ -334,7 +334,7 @@ def x = SWF.Form ();
 def doc = Xml.XmlDocument ();
 ```
 </td><td>
-In Nemerle, you can apply the <code>using</code> directive to classes as well as namespaces. Opened namespaces allow you to cut the prefix of other namespaces, like <code>System</code> in <code>System.Xml</code>. [[Grok_Namespaces#Making_long_names_short|More info]].
+In Nemerle, you can apply the <code>using</code> directive to classes as well as namespaces. Opened namespaces allow you to cut the prefix of other namespaces, like <code>System</code> in <code>System.Xml</code>. [[Grok-Namespaces#Making-long-names-short|More info]].
 </td>
 </tr>
 

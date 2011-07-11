@@ -63,7 +63,7 @@ Oh well, at least it allows for polymorphic recursion :-)
 In Nemerle you cannot supply 2 parameters to 3 parameter function and
 get a single parameter function back. What you can do instead, is to
 use partial application operator <code>_</code>, there is some decription
-on the [[new features#Partial_application_on_steroids|new features]] page.
+on the [[new features#Partial-application-on-steroids|new features]] page.
 
 Also note that OCaml's <code>(+)</code> (or SML's <code>op+</code>) translates to 
 <code>_ + _</code>.

@@ -68,7 +68,7 @@ action = sequence
 guarded_pattern = pattern [ 'when' expr ] 
 ```
 
-See: [[Patterns_%28ref%29|pattern]]
+See: [[Patterns-%28ref%29|pattern]]
 
 expr is matched sequentially to the patterns in given match cases. If
 one of the patterns is consistent with the value of expr, then the

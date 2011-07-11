@@ -1,7 +1,7 @@
 
 == Intro ==
 
-This is one of [[CSharp_3.0_Features|C# 3.0 features]], that we've been
+This is one of [[CSharp-3.0-Features|C# 3.0 features]], that we've been
 thinking about since a year or so. The basic idea is to allow users to
 extend existing classes with methods. One example where it is useful is
 a list class extending array class with ToList() method.

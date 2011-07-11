@@ -521,7 +521,7 @@ Using the same syntax, you can define generic parameter types for these
 contexts:
 * <code>class classname[''gentype0''] {body}</code>
 * <code>public methodname[''gentype0''] (parmlist) : methodtype {body}</code>
-* <code>variant varname[''gentype0''] {body}  </code> (you will see more on variants in [[Nemerle_for_OOP_Programmers_Week_3#Variants|Week 3]])
+* <code>variant varname[''gentype0''] {body}  </code> (you will see more on variants in [[Nemerle-for-OOP-Programmers-Week-3#Variants|Week 3]])
 
 Because generic parameter declarations use the compact list syntax, you 
 can also declare multiple generics:

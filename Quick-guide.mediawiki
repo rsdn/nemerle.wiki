@@ -469,7 +469,7 @@ public Property : string {
 * <code>[Accessor (Sum, flags=WantSetter)] mutable sum : int;</code>: generate both getter and setter
 * <code>[Accessor] mutable sum_of_sam : int;</code>: property name used, capitalized and underscores removed : SumOfSam
 
-[[Accessor_macros|more...]]
+[[Accessor-macros|more...]]
 
 === Flag Accessors ===
 

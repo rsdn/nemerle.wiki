@@ -288,7 +288,7 @@ bar.Fire (1);
 _ = bar.Gene (1);
 ```
 
-You can use ''Include'' and ''Exclude'' parameters to generate proxies only for some set of members (see [[Record_macro#Filtering_fields|record macro]] for more detailed specification)
+You can use ''Include'' and ''Exclude'' parameters to generate proxies only for some set of members (see [[Record-macro#Filtering-fields|record macro]] for more detailed specification)
 
 == Singleton design pattern ==
 [http://www.dofactory.com/Patterns/PatternSingleton.aspx Singleton Design Pattern] ensures a class has only one instance and provide a global point of access to it. It lets you encapsulate and control the creation process by making sure that certain prerequisites are fulfilled or by creating the object lazily on demand.

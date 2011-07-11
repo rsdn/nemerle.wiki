@@ -159,7 +159,7 @@ g (x)
 ```
 
 Using this syntax it is not possible to do partial application,
-but see [[Why_did_you...#Partial_application|below]].
+but see [[Why-did-you...#Partial-application|below]].
 
 === <code>null</code> value ===
 
@@ -256,4 +256,4 @@ def plus5 (x) { fun (x) { 5 + x } };
 This prevents partial application bugs, which would be common
 in presence of overloading.
 
-We have however a [[New_features#Partial_application_on_steroids|powerful _-notion]] that subsumes partial application.
+We have however a [[New-features#Partial-application-on-steroids|powerful --notion]] that subsumes partial application.

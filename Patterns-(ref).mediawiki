@@ -114,7 +114,7 @@ variable_pattern = IDENTIFIER
 ```
 
 This pattern matches any value and bind it with varable (new local immutable variable). 
-The scope of this variable is [[Core_expressions_%28ref%29#action|action]].
+The scope of this variable is [[Core-expressions-%28ref%29#action|action]].
 
 Example:
 ```nemerle

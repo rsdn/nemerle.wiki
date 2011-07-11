@@ -30,7 +30,7 @@ All other operators are introduced by macros.
 
 === See also ===
 
-[[Accessor_macros|Macro packages]]
+[[Accessor-macros|Macro packages]]
 
 [[Core expressions (ref)]]
 

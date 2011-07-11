@@ -226,7 +226,7 @@ There is also a similar scheme for splicing and matching
 variables of a given name. <code>$(v : name)</code> denotes a
 variable, whose name is contained by object <code>v</code> 
 (of special type <code>Name</code>). There are some good 
-[[Macros#Problem_with_names_capture|reasons]] for encapsulating a real identifier
+[[Macros#Problem-with-names-capture|reasons]] for encapsulating a real identifier
 within this object.
 
 === Constructs with variable number of elements ===
@@ -417,7 +417,7 @@ macro Serializable (t : TypeBuilder)
 First we have to add interface, which given type is about to
 implement. But more important thing is the phase modifier 
 <code>BeforeInheritance</code> in macro's custom attribute. In general, 
-we separate three [[Macros_tutorial#Execution_stages|stages of execution]] for attribute macros.
+we separate three [[Macros-tutorial#Execution-stages|stages of execution]] for attribute macros.
 <code>BeforeInheritance</code> specifies that the macro will be able to change 
 subtyping information of the class it operates on.
 

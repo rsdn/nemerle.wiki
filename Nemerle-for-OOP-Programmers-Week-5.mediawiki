@@ -200,7 +200,7 @@ default behavior.
 There is also a similar <code>out</code> modifier. It means that the function
 is not going to read what's in the parameter, it is just going to return
 some value through it. In C# this is handy when you want to return more
-than one value from a function. In Nemerle, [[Nemerle_for_OOP_Programmers_Week_3#Tuples|tuples]] 
+than one value from a function. In Nemerle, [[Nemerle-for-OOP-Programmers-Week-3#Tuples|tuples]] 
 are used for the same purpose, so the use of out parameters is much less 
 common. Anyway, the usage is:
 

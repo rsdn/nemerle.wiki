@@ -6,11 +6,11 @@ to mix object oriented and functional programming styles. The top-level
 program structure is object oriented, while in the body of methods
 one can (but is not forced to) use functional style.
 In some programming problems this is very handy. The feature set
-here includes [[Grok_Functionals|functional values]], [[Grok_Variants_and_matching#Variants|variants]] and [[Grok_Variants_and_matching#Matching|pattern matching]].
+here includes [[Grok-Functionals|functional values]], [[Grok-Variants-and-matching#Variants|variants]] and [[Grok-Variants-and-matching#Matching|pattern matching]].
 
 The other very important feature is taking a high level approach in
 all aspects of the language - we try to lift as much of the burden from 
-the programmer as possible. Features like [[Macros|macros]] and [[Grok_Base_structure_of_programs#Type_inference|type inference]]
+the programmer as possible. Features like [[Macros|macros]] and [[Grok-Base-structure-of-programs#Type-inference|type inference]]
 fit here.
 
 Last but not least - the usage of more mundane library stuff from the

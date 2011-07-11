@@ -595,7 +595,7 @@ set can't store elements of different types.
 
 Here, the generic parameter <code>'a</code> is used to define the type of the 
 <code>storage</code> list and method parameters. We talked about generic 
-parameters in [[Nemerle_for_OOP_Programmers_Week_2#Generic_functions|Week 2]], 
+parameters in [[Nemerle-for-OOP-Programmers-Week-2#Generic-functions|Week 2]], 
 refer to it for more details. 
 
 We can add elements to the set and check if a given element is already 

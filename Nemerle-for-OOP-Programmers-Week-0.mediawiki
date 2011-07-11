@@ -371,7 +371,7 @@ must be the same. However, these constructs are mostly used as they are
 in C# or Java (the type of both branches is <code>void</code>), so
 there should be no problem if you don't miss your final <code>;</code>. This
 is specially important in ''when''/''unless'', because, as stated in
-[[Secondary_expressions_%28ref%29#When_expression|Language Reference]], 
+[[Secondary-expressions-%28ref%29#When-expression|Language Reference]], 
 they really translate to an ''if...else'' statement, which returns <code>()</code>.
 
 == Code blocks ==

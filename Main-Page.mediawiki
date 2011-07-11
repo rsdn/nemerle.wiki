@@ -15,9 +15,9 @@ If you're here to check activity of the Nemerle project, please be sure to check
 
 == First steps ==
 *What new can I expect there? See the brief summary of [[Features|language features]].
-*To experiment with Nemerle you need first to install the [[requirements]], then [[Download|download]] the latest release or get the fresh source code directly from the [[Hacking#Fetching_Nemerle|repository]].
-*Find out how to [[Documentation#Learning_Nemerle|learn Nemerle]].
-*[[Authors_and_Contact|Let us know]] about any questions or suggestions, for example by subscribing [http://groups.google.com/group/nemerle-en Google group] with forum-like and maillist-like interfaces.
+*To experiment with Nemerle you need first to install the [[requirements]], then [[Download|download]] the latest release or get the fresh source code directly from the [[Hacking#Fetching-Nemerle|repository]].
+*Find out how to [[Documentation#Learning-Nemerle|learn Nemerle]].
+*[[Authors-and-Contact|Let us know]] about any questions or suggestions, for example by subscribing [http://groups.google.com/group/nemerle-en Google group] with forum-like and maillist-like interfaces.
 *Help us improve by submitting [[Issues|bug reports and feature requests]] or extending our [[Examples|examples page]].
 *Take one of the [[open projects]] if you're not afraid :-)
 
@@ -172,7 +172,7 @@ You can also have a look at the [[NewsArchive|older news]].
 <div style="margin-left: 0.5em; margin-right: 1em;">
 
 == Documentation ==
-* [[Documentation]] in general, including hints on [[Documentation#Learning_Nemerle|learning the language]],
+* [[Documentation]] in general, including hints on [[Documentation#Learning-Nemerle|learning the language]],
 * [[Tutorials and examples]],
 * [[Macros]] description and related materials,
 * Standard [[class library]] and included macro packages,

@@ -129,4 +129,4 @@ Proposals include:
 * :
 
 == Final solution ==
-As of Nemerle v0.9 the dot notation [[Second_poll_results#Generic_specifier|won]] and it seems that the language will stick with that. If you cannot understand what is this dot notation then look at some [[New_features#Generic_specifier|examples]].
+As of Nemerle v0.9 the dot notation [[Second-poll-results#Generic-specifier|won]] and it seems that the language will stick with that. If you cannot understand what is this dot notation then look at some [[New-features#Generic-specifier|examples]].

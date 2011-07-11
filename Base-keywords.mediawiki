@@ -18,4 +18,4 @@ All other keywords are introduced by macros.
 
 === See also ===
 
-[[Accessor_macros|Macro packages]]
+[[Accessor-macros|Macro packages]]
