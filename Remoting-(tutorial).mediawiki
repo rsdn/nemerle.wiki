@@ -1,4 +1,4 @@
-[[Category:Tutorials]]
+
 This is a simple example that shows how to realize remoting in Nemerle. Essentially this is translation of the example presented in the [http://monohandbook.monoforge.com/monkeyguide/remoting/introduction.html MonoHandbook].
 
 

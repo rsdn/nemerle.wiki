@@ -1,4 +1,4 @@
-[[Category:Language]] [[Category:Main Page]]
+
 '''Interop with .Net: Is it possible to use Nemerle compiled Assemblies in C# code?'''
 
 Yes, it is possible. From version 0.2, Nemerle is practically a full CLS consumer and extender. Thus one can extend in Nemerle any CLS compliant class created from other language and vice versa. There are of course issues with mapping of purely Nemerle features (like variants), but as long as you do not use them in public interfaces there should be no problems. You can also reference .NET generics between Nemerle and C# 2.0 freely.

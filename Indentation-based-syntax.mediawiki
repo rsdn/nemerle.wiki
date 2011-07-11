@@ -1,4 +1,4 @@
-[[Category:Features]]
+
 This was one of the [[open projects]].
 
 == Enabling ==

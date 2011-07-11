@@ -1,4 +1,4 @@
-[[Category:Reference Manual]]
+
 [[reference|<< Back to Reference Manual.]]
 
 == Core expressions ==

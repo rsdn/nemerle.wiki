@@ -1,4 +1,4 @@
-[[Category:Tools]]
+
 == Nemerlish ==
 === What is nemerlish ? ===
 Nemerlish a.k.a. nemish.exe is an interactive Nemerle interpreter. It uses the regular compiler to evaluate subsequent input and provides various features to ease its interactive use.

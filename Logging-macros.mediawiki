@@ -1,4 +1,4 @@
-[[Category:Macro packages]]
+
 == Example usage ==
 
 This package sits in the <code>Nemerle.Logging</code> namespace. It is a mental shortcut for the following:

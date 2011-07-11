@@ -1,4 +1,4 @@
-[[Category:Language]]
+
 We list new language features for each release.
 
 

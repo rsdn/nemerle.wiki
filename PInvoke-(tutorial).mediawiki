@@ -1,4 +1,4 @@
-[[Category:Tutorials]]
+
 You can take advantage of native platform libraries from within Nemerle programs. The syntax is very similar to C#'s and other .NET languages. Here is the simplest examlple:
 
 ```nemerle

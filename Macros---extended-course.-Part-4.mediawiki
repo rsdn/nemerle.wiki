@@ -1163,4 +1163,3 @@ It looks like that this is all I can tell you about Nemerle types, their inferen
 * http://nemerle.org/svn/nemerle/trunk/macros – Source code for the macros included in the standard library.
 * http://nemerle.org/svn/nemerle/trunk/Linq – LINQ implementation based on Nemerle macros.
 
-[[Category:Macros]]

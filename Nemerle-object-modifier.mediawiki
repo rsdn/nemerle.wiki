@@ -1,4 +1,4 @@
-[[Category:Macro packages]]
+
 
 When writing code that interfaces with .NET libraries (or writing imperative code in general), one often needs to edit multiple object properties at once, like this:
 

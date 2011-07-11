@@ -1,4 +1,4 @@
-[[Category:Download]]
+
 == Requirements ==
 
 Nemerle 0.9.2 is top notch technology, so it requires fairly recent .NET 2.0 platforms. You will need either MS .NET August CTP or Mono 1.1.11+.

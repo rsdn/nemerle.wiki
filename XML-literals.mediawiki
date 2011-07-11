@@ -1,4 +1,4 @@
-[[Category:Macro packages]]
+
 == Introduction ==
 
 Nemerle has support for XML literals.

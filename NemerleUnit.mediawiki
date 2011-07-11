@@ -1,4 +1,4 @@
-[[Category:Tools]]
+
 NemerleUnit is a domain specific language for writing NUnit tests. Tests  are transformed to NUnit equivalent on compilation. Use NUnit runner to run them. 
 
 NemerleUnit does not work with version 0.9.3 of Nemerle. You need nemerle compiler from at least 7071th revision. That means you need to build yourself a compiler from the sources.

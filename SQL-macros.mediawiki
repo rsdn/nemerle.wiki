@@ -1,4 +1,4 @@
-[[Category:Macro packages]]
+
 == Checking SQL queries ==
 
 Our library provides special functions (macros) for executing SQL queries. They

@@ -1,4 +1,4 @@
-[[Category:Runtime issues]]
+
 There is quite severe problem when generating code for a language with
 type inference using System.Reflection.Emit API.
 

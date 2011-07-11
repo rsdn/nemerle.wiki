@@ -1,4 +1,4 @@
-[[Category:Macro packages]]
+
 
 == Operators implemented as macros ==
 

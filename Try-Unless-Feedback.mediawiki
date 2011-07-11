@@ -1,4 +1,4 @@
-[[Category:Comments]]
+
 This page is for user feedback about try/unless syntax, and maybe some other comments. It is kinda old :-)
 
 With the def/unless syntax it's not clear where the unless part will jump out. Maybe something along the lines of:

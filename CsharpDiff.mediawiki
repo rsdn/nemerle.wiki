@@ -1,4 +1,4 @@
-[[Category:CsharpDiff]]
+
 == Introduction ==
 
 This document lists basic differences between Nemerle and C# in a terse

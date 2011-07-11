@@ -1,4 +1,4 @@
-[[Category:Macros]]
+
 == Partial evaluation through meta-programming ==
 
 We will discuss one of the possible applications of Nemerle meta-programming system in [http://en.wikipedia.org/wiki/Partial_evaluation partial evaluation]. This process is based on specializing given algorithm with some of its inputs, which are known statically (at compile time). 

@@ -1,4 +1,4 @@
-[[Category:Features]]
+
 == Looking from 10km height ==
 
 Probably the most important feature of Nemerle is the ability 

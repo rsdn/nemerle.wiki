@@ -1,4 +1,4 @@
-[[Category:Contributing]]
+
 == The repository ==
 
 All the project files are stored in the subversion repository, at

@@ -1,4 +1,4 @@
-[[Category:Grokking Nemerle]]
+
 <div style="text-align: right">
 <i>"This is as rock; tolk in the True Speech."</i><br>
 from [http://en.wikipedia.org/wiki/A_Wizard_of_Earthsea A Wizard of Earthsea] by 

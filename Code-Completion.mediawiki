@@ -1,4 +1,4 @@
-[[Category:Contributing]]
+
 '''This page needs to be updated, and it will be when the Code Completion Engine gets a more mature stage.'''
 
 == What is all about? ==

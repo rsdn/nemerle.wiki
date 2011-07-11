@@ -1,4 +1,4 @@
-[[Category:Language]]
+
 This page is used for preparing the online Nemerle courses that will be held beginning with October 1st.
 Since that is a collaborative wiki, feel free to add any information you find useful, or discuss it on the forums. '''Please don't ask any question here about the course itself, this is just for creating the texts that will be used.''' Course attendants will get a mailing list and a teacher to check the exercises and answer questions.
 

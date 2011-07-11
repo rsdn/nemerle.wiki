@@ -1,4 +1,4 @@
-[[Category:Main Page]]
+
 It is possible to compile C# source files using Nemerle compiler.
 
 Follow these steps:

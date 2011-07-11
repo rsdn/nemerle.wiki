@@ -1,4 +1,4 @@
-[[Category:Runtime issues]]
+
 This page is a summary of issues we have found in .NET runtime engines, which we are using for Nemerle development. Some of them are already resolved in newer versions of runtime, some other are still open and forces us to make workarounds. 
 
 Every time we encounter a bug in runtime or BCL we try to make a small testcase in C# or IL triggerring it and send it to the authors.

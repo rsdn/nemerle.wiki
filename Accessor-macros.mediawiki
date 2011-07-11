@@ -1,4 +1,4 @@
-[[Category:Macro packages]]
+
 == Field accessors ==
 
 When writing classes, you very often need to write code like:

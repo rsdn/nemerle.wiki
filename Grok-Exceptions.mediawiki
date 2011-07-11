@@ -1,4 +1,4 @@
-[[Category:Grokking Nemerle]]
+
 This page is a part of the [[Grokking Nemerle]] tutorial.
 
 In Nemerle you can use exceptions in a similar way you would use them

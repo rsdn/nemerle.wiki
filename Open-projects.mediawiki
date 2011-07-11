@@ -1,4 +1,4 @@
-[[Category:Contributing]]
+
 == Intro ==
 
 This page is a list of subprojects inside the Nemerle project we would

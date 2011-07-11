@@ -1,4 +1,4 @@
-[[Category:Macros]]
+
 Nemerle has builtin syntax extension capabilities. They are limited to some fixed elements of language grammar, but their ability to defer parsing of entire fragments of token stream makes them quite powerful and usable.
 
 '''Note:''' Remember that in order '''to compile''' anything that has a macro in it, you must use <code>ncc -r Nemerle.Compiler.dll ''foo.n''</code> or similar.

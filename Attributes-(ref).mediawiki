@@ -1,4 +1,4 @@
-[[Category:Reference Manual]]
+
 [[reference|<< Back to Reference Manual.]]
 
 The semantics of attributes is the same as in C#, except for the

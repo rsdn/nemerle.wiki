@@ -107,4 +107,3 @@ In the above example TestClass.Method(3,1,2) was called on MS.NET.
 
 * Operators are not made dynamic, so using them on late bound methods will probably yield error from compiler about using operator on object types. We are still considering feasibility of searching the proper ''op_Addition'' - like methods in given types for execution.
 
-[[Category:Macro_packages]]

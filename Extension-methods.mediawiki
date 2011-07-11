@@ -1,4 +1,4 @@
-[[Category:Features]]
+
 == Intro ==
 
 This is one of [[CSharp_3.0_Features|C# 3.0 features]], that we've been

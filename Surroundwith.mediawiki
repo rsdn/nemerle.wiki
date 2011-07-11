@@ -1,4 +1,4 @@
-[[Category:Macro packages]]
+
 
 The '''surroundwith''' macro is macro which can help you to emulate "using"-like behavior.
 

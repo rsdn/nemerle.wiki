@@ -1,4 +1,4 @@
-[[Category:Contributing]]
+
 == Introduction ==
 We track issues in [http://nemerle.org/bugs/ Mantis bug tracker]. This page explains what, when and why should be reported there.
 

@@ -1,4 +1,4 @@
-[[Category:Macros]]
+
 == Intro ==
 
 You can think about macros as of a system of compile-time transformations 

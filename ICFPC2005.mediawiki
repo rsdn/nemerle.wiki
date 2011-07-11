@@ -1,4 +1,4 @@
-[[Category:Main Page]]
+
 == ICFPC 2005 ==
 
 [http://icfpc.plt-scheme.org/ Homepage] of this year's contest.

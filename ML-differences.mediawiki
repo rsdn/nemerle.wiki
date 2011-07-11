@@ -1,4 +1,4 @@
-[[Category:Language]]
+
 This page explains how to do things common in ML-like languages in
 Nemerle. It's just a set of hints.
 

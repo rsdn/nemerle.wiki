@@ -1,4 +1,4 @@
-[[Category:Class library]]
+
 The Nemerle standard and compiler library auto-generated documentation provides detailed information on core classes. 
 
 '''Note:''' This is a preliminary version. Until we configure the NDoc tool correctly, the definitive reference can be found directly in the [http://nemerle.org/svn/nemerle/trunk/lib/ source code].

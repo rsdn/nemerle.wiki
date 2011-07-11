@@ -1,4 +1,4 @@
-[[Category:Download]]
+
 == Nemerle 0.9 and SVN trunk/snapshots ==
 
 Note that the current compiler version in trunk

@@ -1,4 +1,4 @@
-[[Category:Grokking Nemerle]]
+
 This page is a part of the [[Grokking Nemerle]] tutorial.
 
 [http://en.wikipedia.org/wiki/Polymorphism_(computer_science)#Parametric_polymorphism Parametric polymorphism] is a wise way to say that function can operate on

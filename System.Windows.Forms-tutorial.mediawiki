@@ -1,4 +1,4 @@
-[[Category:Tutorials]]
+
 <b>Graphical User Interface (GUI) with Windows.Forms</b>
 
 Windows.Forms is the standard GUI toolkit for the .NET Framework. It is 

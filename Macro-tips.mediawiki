@@ -1,4 +1,4 @@
-[[Category:Macros]]
+
 Some quick notes about using macros and quotations. This should really be merged with 
 [http://nemerle.org/macros.html macros' documentation page], but it will wait, because our parsetree structure is going to be changed soon and this will also impact quotations (simplyfiy them) a lot.
 

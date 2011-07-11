@@ -1,4 +1,4 @@
-[[Category:Tutorials]]
+
 == Introduction ==
 
 This tutorial describes the basics of programming in Nemerle. It is also a 

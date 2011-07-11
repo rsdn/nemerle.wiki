@@ -1,4 +1,4 @@
-[[Category:Main Page]]
+
 <b>Sep 25 2004</b><br>
 Nemerle language has been added to [http://spoj.sphere.pl Sphere Online Judge]. You can now make some stress performance tests of programs compiled
 using <code>ncc</code>.

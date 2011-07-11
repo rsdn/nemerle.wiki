@@ -1,4 +1,4 @@
-[[Category:Tutorials]]
+
 == Introduction ==
 
 This page lists some snippets of Nemerle code you may want to

@@ -1,4 +1,4 @@
-[[Category:Macro packages]]
+
 == Intro ==
 
 [http://www.dofactory.com/Patterns/Patterns.aspx Design patterns] are meant to ease a programmers work by distinguishing the various common schemas of creating software and solving the most frequently occuring problems. Most of them involve some special interaction between objects in a program, which can be easily identified and named.

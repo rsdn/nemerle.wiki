@@ -1,4 +1,4 @@
-[[Category:Reference Manual]]
+
 *[[Conventions (ref)]] used in this reference
 *[[Base keywords]]
 *[[Base operators]]

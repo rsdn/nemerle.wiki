@@ -1,4 +1,4 @@
-[[Category:Tutorials]]
+
 We will write some example code, so you can see some common code patterns when writing programs in Nemerle.
 
 == Small app with array and Hashtable ==

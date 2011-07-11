@@ -1,4 +1,4 @@
-[[Category:Macros]]
+
 '''The most interesting features we implemented using macros'''
 
 == Introduction ==

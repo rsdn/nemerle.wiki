@@ -1,4 +1,4 @@
-[[Category:CsharpDiff]]
+
 === lack of ambiguity error in C#, when several attributes can be choosen:===
 
 ```nemerle

@@ -1,4 +1,4 @@
-[[Category:Macros]]
+
 == Basics ==
 
 Macros can define new types, as well as add members to existing types.

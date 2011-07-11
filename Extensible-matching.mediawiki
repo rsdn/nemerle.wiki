@@ -1,4 +1,4 @@
-[[Category:Features]]
+
 TODO:
 
 *syntax extension (now [ExtensionPattern (N (l, e, r) = Node (l, e, r, _))] variant Tree...)

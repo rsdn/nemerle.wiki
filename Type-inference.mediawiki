@@ -1,4 +1,4 @@
-[[Category:Features]]
+
 == MSc thesis ==
 
 The theoretical model of Nemerle is described in my

@@ -1,4 +1,4 @@
-[[Category:Contributing]]
+
 == Introduction ==
 
 This page is to help anyone get into the code base of Nemerle compiler. It is already a quite large project and many explanations are required.

@@ -1,4 +1,4 @@
-[[Category:Macros]]
+
 The macro source code, macro.n:
 
 ```nemerle

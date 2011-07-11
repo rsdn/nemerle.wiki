@@ -1,4 +1,4 @@
-[[Category:Features]]
+
 == Description ==
 
 The <code>yield</code> statement is used to implement enumerators. It works

@@ -1,4 +1,4 @@
-[[Category:Macros]]
+
 '''Nemerle type-safe macros'''
 
 == What exactly is a macro? ==

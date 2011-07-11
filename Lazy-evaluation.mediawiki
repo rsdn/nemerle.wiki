@@ -1,4 +1,4 @@
-[[Category:Macro packages]]
+
 == Introduction ==
 
 Sometimes we know that a given expression will be evaluated only on some (maybe rare) computation paths. When it is just a simple operation 

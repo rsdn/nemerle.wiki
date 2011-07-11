@@ -1,4 +1,4 @@
-[[Category:Main Page]]
+
 <b>Nemerle</b> is a high-level statically-typed programming language for
 the .NET platform. It offers functional, object-oriented and imperative
 features. It has a simple C#-like syntax and a powerful meta-programming

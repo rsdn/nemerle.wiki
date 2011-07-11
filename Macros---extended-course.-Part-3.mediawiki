@@ -648,4 +648,3 @@ In the next part of this article I will tell you how to work with types.
 
 This text is based on an article from [http://rsdn.ru/mag/main.htm RSDN Magazine #3-2007] by [http://rsdn.ru/Users/Profile.aspx?uid=73 Vlad Chistiakov (VladD2)].
 
-[[Category:Macros]]

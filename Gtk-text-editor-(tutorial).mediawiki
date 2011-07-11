@@ -1,4 +1,4 @@
-[[Category:Tutorials]]
+
 == Simple text editor in GTK# ==
 
 In this tutorial you will see step-by-step how to build a simple text editor 

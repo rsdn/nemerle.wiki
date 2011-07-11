@@ -1,4 +1,4 @@
-[[Category:NCC]]
+
 Nemerle has the concept of warning levels (specified by -warn:levelnumber). The default warning level is 4, which is quite conservative. 
 
 Some warnings are numbered. These warnings can be disabled using -nowarn:num option of ncc:

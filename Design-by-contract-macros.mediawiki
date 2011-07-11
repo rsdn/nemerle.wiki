@@ -1,4 +1,4 @@
-[[Category:Macro packages]]
+
 == Introduction ==
 
 Languages like [http://en.wikipedia.org/wiki/Eiffel_programming_language Eiffel], [http://www.chromesville.com/ Chrome],

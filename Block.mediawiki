@@ -1,4 +1,4 @@
-[[Category:Features]]
+
 == Intro ==
 
 This page discusses proposed block construct. Please feel free to add any comments.

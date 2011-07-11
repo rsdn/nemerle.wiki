@@ -1,4 +1,4 @@
-[[Category:Macro packages]]
+
 
 Namespace: Nemerle.Peg
 

@@ -1,4 +1,4 @@
-[[Category:Main Page]]
+
 == Release roadmap ==
 
 The following milestones are expected to be completed for the upcoming

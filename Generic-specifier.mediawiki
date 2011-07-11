@@ -1,4 +1,4 @@
-[[Category:Comments]]
+
 == Why not &lt;&gt;? ==
 
 There were some other proposals for the syntax. As for the reasons

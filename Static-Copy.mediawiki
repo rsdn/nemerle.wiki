@@ -1,4 +1,4 @@
-[[Category:Language]]
+
 == Introduction ==
 
 We are providing static copies of certain tutorials for offline
