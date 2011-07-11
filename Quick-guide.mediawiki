@@ -578,10 +578,13 @@ namespace ExtensionExample {
 using ExtensionExample;
 
 def n = 3;
-def m = n.PlusOne (); // that will call the extension method```
+def m = n.PlusOne (); // that will call the extension method
+```
 
 == Design by contract ==
+
 All types needed are included in the <code>Nemerle.Assertions</code> namespace. By default, if contract is violated a <code>Nemerle.AssertionException</code> is thrown. You can change it by means of <code>otherwise</code>
+
 ```nemerle
 getfoo (i : int) : int
 requires i >= 0 && i < 5 otherwise throw
@@ -632,7 +635,7 @@ expose (this) {
 }
 ```
 
-[[Design_by_contract_macros|more...]]
+[[Design by contract macros|more...]]
 
 == Lazy evaluation ==
 
@@ -652,7 +655,7 @@ class InfList {
 }
 ```
 
-[[Lazy_evaluation|more...]]
+[[Lazy evaluation|more...]]
 
 == Late Binding ==
 
@@ -662,7 +665,7 @@ Late expressions are executed dynamically at runtime, which makes it perfect for
 * <code>late obj.Length</code>: the <code>Length</code> property or field is retrieved at runtime, so you could use it over strings, lists, arrays... without worrying of the type. Of course, if the object does not contain a <code>Length</code> member, an exception will be thrown.
 * <code>late o.Name.[1]</code>: calls the default indexer on o.Name. You must be aware that calling <code>o.Name.Chars[1]</code> calls the indexer named <code>Chars</code> on <code>o.Name</code>.
 
-[[Late_Binding_Macro|more...]]
+[[Late Binding Macro|more...]]
 
 == Aliases ==
 
