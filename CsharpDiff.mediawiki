@@ -1,4 +1,3 @@
-
 == Introduction ==
 
 This document lists basic differences between Nemerle and C# in a terse
@@ -17,14 +16,13 @@ this table.
 == New stuff ==
 
 This section talks about the stuff more or less absent in C#.
- 
+
 <table cellspacing="15">
- <tr>
-  <th>C#</th>
-  <th>Nemerle</th>
-  <th>Remarks</th>
- </tr>
- 
+<tr>
+ <th>C#</th>
+ <th>Nemerle</th>
+ <th>Remarks</th>
+</tr>
 <tr><td>
 ```csharp
 void m(int _unused1, string _unused2) 
@@ -38,7 +36,6 @@ m (_ : int, _ : string) : void
 </td><td> Upon each use the _ keyword generates a new name.
 </td>
 </tr>
- 
 <tr><td>
 ```csharp
 class Foo { 
@@ -46,18 +43,18 @@ class Foo {
   static int m () { ... } 
 }
 ```
-</td><td>
+</td>
+<td>
 ```nemerle
 module Foo { 
   x : int; 
   m () : int { ... } 
 }
 ```
-</td><td>module is a class that has all members static. 
 </td>
+<td>module is a class that has all members static.</td>
 </tr>
 </table>
-
 
 There are other things, that don't fit here very well (this document
 should be a short list of differences), so we just give some links.
@@ -195,11 +192,11 @@ array [expr_0,
 
 <tr><td>
 ```csharp
-new { Property1 = 1; Property2 = "string" }
+new {Prop1 = 1; Prop2 = "string"}
 ```
 </td><td>
 ```nemerle
-new ( Property1 = 1; Property2 = "string" )
+new (Prop1 = 1; Prop2 = "string")
 ```
 </td><td> [[Nemerle anonymous types]] are more flexible (e. g. can be generic or returned from a method), but have somewhat different syntax.
 </td>
@@ -207,11 +204,17 @@ new ( Property1 = 1; Property2 = "string" )
 
 <tr><td>
 ```csharp
-new Class { Property1 = 1; Property2 = "string" }
+new Class {
+  Property1 = 1; 
+  Property2 = "string"
+}
 ```
 </td><td>
 ```nemerle
-Class() <- { Property1 = 1; Property2 = "string" }
+Class() <- {
+  Property1 = 1; 
+  Property2 = "string"
+}
 ```
 </td><td> [[Nemerle object modifier]] macro is more powerful.
 </td>
