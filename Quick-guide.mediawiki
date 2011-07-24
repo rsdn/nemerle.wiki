@@ -48,10 +48,11 @@ Most of the BCL collection types have extended counterparts in Nemerle library, 
 * <code>def a = array(3);</code>: specifies the number of elements
 * <code>def b = array[1, 2, 3]</code>: specifies the elements
 
+
 You can also specify array type:
 ```nemerle
 def a = array(3) : array[byte];
-def b = array[1 : byte, 2, 3]
+def b = array[1 : byte, 2, 3];
 ```
 
 == Tuples ==
