@@ -38,7 +38,7 @@ students to seasoned developers.
 
 === Getting Started ===
 
-To run the examples in this tutorial, you will need to [[Step_by-step-guide-to-get-Nemerle-compiler-running|install Nemerle]]. Hacker types will want to [[Download|download]] the source.
+To run the examples in this tutorial, you will need to [[Step-by-step-guide-to-get-Nemerle-compiler-running|install Nemerle]]. Hacker types will want to [[Download|download]] the source.
 
 == Simple Examples == 
 

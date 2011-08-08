@@ -114,7 +114,7 @@ A small page about compiler [[error messages]] has been added.
 <b>May 11 2005</b><br/>
 A quick summary of recent wiki updates:
 Macro information page have been extended with a simple tutorial about
-[[defining types from inside macros]]. The [[Gtk text editor]] page
+[[defining types from inside macros]]. The [[Gtk text editor (tutorial)]] page
 now have a screen shot. [[User:Kali|Kali]] has contributed vim indentation
 mode available at the [[editors]] page.
 
@@ -145,7 +145,7 @@ and there is a separate page for [[macros]] & Co. The [[Static Copy]] page
 is now also somehow more useful.
 
 <b>Apr 8 2005</b><br>
-New reading materials -- [[Second Tutorial]] and [[Logging macros]]. 
+New reading materials -- [[Common code patterns (tutorial)]] and [[Logging macros]]. 
 
 <b>Apr 4 2005</b><br>
 We have migrated the whole web site to MediaWiki. Feel free to extend it with new materials by yourself.

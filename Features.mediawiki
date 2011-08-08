@@ -42,7 +42,7 @@ All the type information in the C# example is redundant and
 compiler can easily figure it out, without forcing the programmer
 to type it.
 
-Some [[Second Tutorial|larger example]] shows how type inference is used together with overloading and generics.
+Some [[Common code patterns (tutorial)|larger example]] shows how type inference is used together with overloading and generics.
 
 == Cute examples of macros ==
 

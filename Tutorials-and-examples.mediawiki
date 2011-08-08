@@ -11,8 +11,8 @@ The tutorials gathered here are meant to be used as an easy introduction to the
 the language, by stepping through the process of writing small applications.
 
 <div id="allow-pattern" style="display: none">[tT]utorial</div>
-*[[First Tutorial|Don't Panic! - Nemerle Basics Explained]] -- a simple tutorial covering basic concepts of the Nemerle language.
-*[[Second Tutorial|Hashtables and foreach]] -- presentation of how type inference makes code cleaner.
+*[[The basics (tutorial)|Don't Panic! - Nemerle Basics Explained]] -- a simple tutorial covering basic concepts of the Nemerle language.
+*[[Common code patterns (tutorial)|Hashtables and foreach]] -- presentation of how type inference makes code cleaner.
 *Building a [[Gtk text editor (tutorial)|text editor using GTK#]].
 *[[System.Windows.Forms tutorial]]
 *[[Macros]] -- the basics of meta-programming in Nemerle.

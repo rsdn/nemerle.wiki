@@ -10,8 +10,8 @@ from [http://en.wikipedia.org/wiki/A_Wizard_of_Earthsea A Wizard of Earthsea] by
 == Learning Nemerle ==
 
 If you already know C#, Java or C++, but haven't had much exposure to
-functional programming before, we suggest you try the [[First Tutorial]]. Also, it's nice to see a little example 
-of how [[Second Tutorial|type inference can help]] write clean code quickly.
+functional programming before, we suggest you try the [[The basics (tutorial)]]. Also, it's nice to see a little example 
+of how [[Common code patterns (tutorial)|type inference can help]] write clean code quickly.
 
 OTOH people with ML (OCaml, SML, Haskell) background may want to check [[ML differences]] page.
 
