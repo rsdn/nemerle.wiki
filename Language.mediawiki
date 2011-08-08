@@ -15,12 +15,12 @@ of how [[Second Tutorial|type inference can help]] write clean code quickly.
 
 OTOH people with ML (OCaml, SML, Haskell) background may want to check [[ML differences]] page.
 
-For wider insight into the structure of the language, see [[Gtk text editor]], 
-later have a look at the [[CsharpDiff|C# vs Nemerle differences table]], 
+For wider insight into the structure of the language, see [[Gtk text editor (tutorial)]], 
+later have a look at the [[CSharp similarities and differences|C# vs Nemerle differences table]], 
 and finally get through [[Grokking Nemerle]].
 
 People who had previous ML contacts should probably go straight
-to [[Grokking Nemerle]], and having a look at the [[Gtk text editor]]
+to [[Grokking Nemerle]], and having a look at the [[Gtk text editor (tutorial)]]
 later won't hurt.
 
 The next step for anybody learning the language should be looking
@@ -35,7 +35,7 @@ tutorials above for offline browsing.
 *[[Tutorials and examples]] -- you will definitely want to have a look at these
 *[[Grokking Nemerle]] -- is a "book" touching most core features of the language
 *[[New features]] -- this page will list all new major features coming into each Nemerle version, it's good to check it after Grokking
-*Quick summary of differences between [[CsharpDiff|C# and Nemerle]]
+*Quick summary of differences between [[CSharp similarities and differences|C# and Nemerle]]
 *[[Class library]] and macro packages documentation
 *[[Reference|Reference Manual]] -- work in progress. The grammar is mostly complete (if not, please report [http://nemerle.org/bugs/ a bug]), but the descriptions are rather terse and imprecise
 *[[Macros]] -- tutorial for basics of meta-programming in Nemerle

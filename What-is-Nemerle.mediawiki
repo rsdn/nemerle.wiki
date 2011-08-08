@@ -26,7 +26,7 @@ macros in C. They are more akin to the Lisp macros.
 
 == Nemerle and C# ==
 
-Nemerle is not far away from [[CsharpDiff|C#]].
+Nemerle is not far away from [[CSharp similarities and differences|C#]].
 
 Semantically Nemerle is mostly a C# superset.
 

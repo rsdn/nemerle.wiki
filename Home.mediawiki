@@ -7,8 +7,7 @@
 == Documentation ==
 
 * [[Quick guide]]
-* [[CsharpDiff]]
-** [[Cs-minor-diff]]
+* [[CSharp similarities and differences]]
 * [[Tutorials and examples]]
 ** [[First Tutorial]]
 ** [[Second Tutorial]]
