@@ -349,7 +349,7 @@ public Greet (people : list[string]) : void {
 * <code>def s = $"$x + $y = $(x+y)";</code>: $(...) can be used to make calculations or access members
 
 === print Functions ===
-
+These functions require opening the Nemerle.IO namespace:
 * <code>print (value), sprint, fprint</code>: substitutes variable names with $ notation in the string and returns it to Console, string or TextReader, respectively
 * <code>printf (value), sprintf, fprintf</code>: as above, but with formatting
 * <code>scanf (format), sscanf, fscanf</code>: returns a string extracted from console, string or TextReader that keeps the specified format
