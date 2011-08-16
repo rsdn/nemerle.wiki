@@ -10,7 +10,7 @@
 * [[CSharp similarities and differences]]
 * [[Tutorials and examples]]
 ** [[The basics (tutorial)|The basics]]
-** [[Common code patterns (tutorial)|Common code patterns]]
+** [[Common code patterns - tutorial|Common code patterns]]
 ** [[Gtk text editor (tutorial)|Gtk text editor]]
 ** [[ASP.NET (tutorial)|ASP.NET]]
 * Courses
