@@ -4,7 +4,7 @@ Some quick notes about using macros and quotations. This should really be merged
 
 == Quotations ==
 
-For best reference of how to write quotations, take a look at algorithm used to translate them in [http://nemerle.org/svn/nemerle/trunk/ncc/typing/Macros.n the sources]. This code is quite self explaining (at least if you just need to know how to write quotations).
+For best reference of how to write quotations, take a look at algorithm used to translate them in [https://github.com/rsdn/nemerle/tree/master/ncc/typing/Macros.n the sources]. This code is quite self explaining (at least if you just need to know how to write quotations).
 
 === Match cases ===
 

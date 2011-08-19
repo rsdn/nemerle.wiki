@@ -200,4 +200,4 @@ whenlogging (FOO) {
 
 == Source ==
 
-Source is available at http://nemerle.org/svn/nemerle/trunk/macros/Logging.n
+Source is available at https://github.com/rsdn/nemerle/tree/master/macros/Logging.n

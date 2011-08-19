@@ -231,7 +231,7 @@ x = 1; lst = 0x1; 0x2; 0x3; 0x34;
 .1;
 lst = '1, 2, 3, 52';
 </pre>
-See more examples in http://nemerle.org/svn/nemerle/trunk/ncc/testsuite/positive/printf.n
+See more examples in https://github.com/rsdn/nemerle/tree/master/ncc/testsuite/positive/printf.n
 
 === Character literals ===
 

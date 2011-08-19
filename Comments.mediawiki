@@ -6,7 +6,7 @@ Notes about the proposed [[Try Unless Feedback|try .. unless]] construction.
 Please enter your comment at the top of comments list.
 
 == Vim indentation file ==
-I got bored by correcting those few cases, when cindent fails to indent code as I like (pretty the same as coding style mentioned on [[Hacking]]...). So I wrote that [http://nemerle.org/svn/nemerle/trunk/misc/nemerle.indent.vim little script] which put under ~/.vim/indent as nemerle.vim seems to do the job. However, I've never before done such thing, so it is likely to appear as quite primitive and buggy. Any improvements are welcome ;-) BTW: Vim syntax file misses partial keyword and double, long, ulong, uint types.<br>
+I got bored by correcting those few cases, when cindent fails to indent code as I like (pretty the same as coding style mentioned on [[Hacking]]...). So I wrote that [https://github.com/rsdn/nemerle/tree/master/misc/nemerle.indent.vim little script] which put under ~/.vim/indent as nemerle.vim seems to do the job. However, I've never before done such thing, so it is likely to appear as quite primitive and buggy. Any improvements are welcome ;-) BTW: Vim syntax file misses partial keyword and double, long, ulong, uint types.<br>
 --[[User:Kali|kali]] 23:48, 3 May 2005 (CEST)
 
 I have just fixed the syntax file according to your suggestions. Maybe you would like to maintain

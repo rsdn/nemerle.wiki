@@ -91,7 +91,7 @@ class ReadWriteUtil {
 }
 ```
 
-(see the [http://nemerle.org/svn/nemerle/trunk/snippets/designpatt/aggregate.n full example])
+(see the [https://github.com/rsdn/nemerle/tree/master/snippets/designpatt/aggregate.n full example])
 
 and is transformed to 
 

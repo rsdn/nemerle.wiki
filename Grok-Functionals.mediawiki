@@ -154,7 +154,7 @@ parm => parm * parm
 ```
 
 It syntax provide by "=>" macro. Yuo can see it implementation here:
-http://nemerle.org/svn/nemerle/trunk/macros/operators.n (search "@=>"... in this file)
+https://github.com/rsdn/nemerle/tree/master/macros/operators.n (search "@=>"... in this file)
 
 == Exercises ==
 

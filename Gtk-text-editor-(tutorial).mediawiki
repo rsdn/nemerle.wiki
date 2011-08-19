@@ -233,7 +233,7 @@ menu.Append(mi);
 
 === Result ===
 
-The result of these steps can be accessed [http://nemerle.org/svn/nemerle/trunk/snippets/gtk/vsedit/vsedit.n here] and it looks like this:
+The result of these steps can be accessed [https://github.com/rsdn/nemerle/tree/master/snippets/gtk/vsedit/vsedit.n here] and it looks like this:
 
 ```nemerle
 using System;

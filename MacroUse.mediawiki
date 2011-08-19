@@ -107,7 +107,7 @@ features for safer multithreading application, by simply importing
 Nemerle.Concurrency namespace.  
 
 Currently you can see some
-[http://nemerle.org/svn/nemerle/trunk/snippets/concurrency/ examples].        
+[https://github.com/rsdn/nemerle/tree/master/snippets/concurrency/ examples].        
 
 == Design patterns ==
 
@@ -117,7 +117,7 @@ by commonly used copy & paste method.
 == Aspects-Oriented programming ==
 
 As for now see 
-[http://nemerle.org/svn/nemerle/trunk/ncc/testsuite/positive/trace.n this].
+[https://github.com/rsdn/nemerle/tree/master/ncc/testsuite/positive/trace.n this].
 
 == More ==
 

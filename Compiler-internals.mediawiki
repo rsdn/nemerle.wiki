@@ -5,7 +5,7 @@ This page is to help anyone get into the code base of Nemerle compiler. It is al
 
 == Compiler passes ==
 
-The compiling process is divided into a few more or less separate phases. Most of them transform some representation of compiled program and when connected together they yield the binary executable. This gluing of compiler passes is done in [http://nemerle.org/svn/nemerle/trunk/ncc/passes.n passes.n] and can be customized to some degree by changing [http://nemerle.org/svn/nemerle/trunk/ncc/CompilationOptions.n compilation options]
+The compiling process is divided into a few more or less separate phases. Most of them transform some representation of compiled program and when connected together they yield the binary executable. This gluing of compiler passes is done in [https://github.com/rsdn/nemerle/tree/master/ncc/passes.n passes.n] and can be customized to some degree by changing [https://github.com/rsdn/nemerle/tree/master/ncc/CompilationOptions.n compilation options]
 
 We now describe each pass in order in which it appears in compilation of common program.
 
@@ -13,13 +13,13 @@ We now describe each pass in order in which it appears in compilation of common 
 
 Before we actually load and analyse some source code, we take a look at options and library references specified from command line. We need to load every class present in libraries specified by user (like ''-ref:bla.dll'') and needed by compiler (like ''mscorlib.dll'').
 
-All the code devoted to loading external metadata is gathered in [http://nemerle.org/svn/nemerle/trunk/ncc/external/ ncc/external/]. Here for every assembly we load classes and place them in global namespace tree (described in [[#Object hierarchy building|hierarchy building]]). We analyze the contents of classes lazily, when they are referenced somewhere in program. When this occurs for some class ''Foo'' we build a special subclass of [http://nemerle.org/doc/Nemerle.Compiler.TypeInfo.html Nemerle.Compiler.TypeInfo], which contains information about external type.
+All the code devoted to loading external metadata is gathered in [https://github.com/rsdn/nemerle/tree/master/ncc/external/ ncc/external/]. Here for every assembly we load classes and place them in global namespace tree (described in [[#Object hierarchy building|hierarchy building]]). We analyze the contents of classes lazily, when they are referenced somewhere in program. When this occurs for some class ''Foo'' we build a special subclass of [http://nemerle.org/doc/Nemerle.Compiler.TypeInfo.html Nemerle.Compiler.TypeInfo], which contains information about external type.
 
 In this stage also macros are loaded and placed in namespace tree. This is important, because macros introduce new syntax, so when we begin parsing also syntax extensions associated with macros are loaded. The nice thing is that you can tell compiler to load macros from different library than default <code>Nemerle.Macros.dll</code> and this way you can change quite much of Nemerle's syntax.
 
 === Lexical analysis ===
 
-Lexer transforms text from compiled files into so called ''tokens'', which simply represent stuff like identifiers, numbers, operators, etc. Lexing is done inside [http://nemerle.org/svn/nemerle/trunk/ncc/parsing/Lexer.n lexer classes] and consists of loading a file from disk, going through every characted in file, ignoring whitespaces (but counting them to create correct locations information) and returning tokens one by one when requested.
+Lexer transforms text from compiled files into so called ''tokens'', which simply represent stuff like identifiers, numbers, operators, etc. Lexing is done inside [https://github.com/rsdn/nemerle/tree/master/ncc/parsing/Lexer.n lexer classes] and consists of loading a file from disk, going through every characted in file, ignoring whitespaces (but counting them to create correct locations information) and returning tokens one by one when requested.
 
 One thing to note here is that lexer can be requested to add a new keyword for recognition - it is because our macros allow loading new syntax with new keywords during parsing of file (by <code>using Name.Space;</code> directive).
 
@@ -35,10 +35,10 @@ This pass is quite simple, it modifies the ''Next'' field in ''Token'' to point 
 
 === Object hierarchy building ===
 
-The first thing, which compiler does with parsed program is analyse its general structure; it notes the presence of all classes which are defined, build the inheritance relation between them, add members and check the overrides and interface implementation. Between some of them, attribute macros are expanded. These operations are gathered inside [http://nemerle.org/svn/nemerle/trunk/ncc/hierarchy/ ncc/hierarchy/] directory.
+The first thing, which compiler does with parsed program is analyse its general structure; it notes the presence of all classes which are defined, build the inheritance relation between them, add members and check the overrides and interface implementation. Between some of them, attribute macros are expanded. These operations are gathered inside [https://github.com/rsdn/nemerle/tree/master/ncc/hierarchy/ ncc/hierarchy/] directory.
 Here is the exact list of tasks performed with short explanation:
 
-*Walk parsed types in all files, for every type create its [http://nemerle.org/doc/Nemerle.Compiler.TypeBuilder.html TypeBuilder] and add them to global namespace tree. Add nested types to their enclosing types' special list. Here we also expand macros and delegates into their underlying classes. It all happens in [http://nemerle.org/svn/nemerle/trunk/ncc/hierarchy/ScanTypeHierarchy.n ScanTypeHierarchy.n].
+*Walk parsed types in all files, for every type create its [http://nemerle.org/doc/Nemerle.Compiler.TypeBuilder.html TypeBuilder] and add them to global namespace tree. Add nested types to their enclosing types' special list. Here we also expand macros and delegates into their underlying classes. It all happens in [https://github.com/rsdn/nemerle/tree/master/ncc/hierarchy/ScanTypeHierarchy.n ScanTypeHierarchy.n].
 *We need to build generic environment for every class with special care to nested types and merging of partial classes (which are gathered in previous step). It happens in ''make_tyenvs'' function of ''TypeBuilder''.
 *Now we expand macros marked as ''BeforeInheritance''.
 *Now we build inheritance relation for classes. Every class (''TypeBuilder'') is set up with information about all its parents and interfaces, together with substitution information (for example class implements some interface under some generic instantiation, like  <code>class Int32 : IComparable [Int32]</code>). We also analyse here which class is interface, struct, etc. and make them inherit some faked types (like classes are subtypes of ''object'' and structs of ''System.ValueType'').
@@ -49,7 +49,7 @@ Here is the exact list of tasks performed with short explanation:
 
 ==== Data structures ====
 
-*''NamespaceTree'' holds the whole hierarchy of objects present in compilation (both loaded from external libraries and from current compilation) according to their names and nesting inside namespaces and classes. Each class or macro can be found there by its full qualified name (like ''System.Collections.ArrayList'' is a leaf on path through ''System'', ''Console'' and ''ArrayList''). This data structure is organised into tree, where each node might have some childs (nested objects) and value. The value may be one of the variant options, like ''Cached'' for single, created ''TypeInfo'' object or ''MacroCall'' holding ''IMacro'' instance, etc. Code is located in [http://nemerle.org/svn/nemerle/trunk/ncc/hierarchy/NamespaceTree.n ncc/hierarchy/NamespaceTree.n]
+*''NamespaceTree'' holds the whole hierarchy of objects present in compilation (both loaded from external libraries and from current compilation) according to their names and nesting inside namespaces and classes. Each class or macro can be found there by its full qualified name (like ''System.Collections.ArrayList'' is a leaf on path through ''System'', ''Console'' and ''ArrayList''). This data structure is organised into tree, where each node might have some childs (nested objects) and value. The value may be one of the variant options, like ''Cached'' for single, created ''TypeInfo'' object or ''MacroCall'' holding ''IMacro'' instance, etc. Code is located in [https://github.com/rsdn/nemerle/tree/master/ncc/hierarchy/NamespaceTree.n ncc/hierarchy/NamespaceTree.n]
 
 *''GlobalEnv'' represents the set of imported namespaces (by <code>using Name.Space;</code> contruct), declared using aliases and current namespace. It is ment as global context in which the given program fragment resides. Every identifier generated by parser contains the reference to its context (it is especially useful for macros). This way when we see for example ''WriteLine'' and the current global env contains <code>using System.Console;</code> then we can interpret it as ''System.Console.WriteLine''.
 

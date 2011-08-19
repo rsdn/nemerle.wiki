@@ -127,7 +127,7 @@ To write a macro, it is not necessary to know all the internals of the compiler,
 
 In listing 1, I give source code for the function ManagerClass.Run(), which calls other functions, responsible for the different compilation stages:
 
-http://nemerle.org/svn/nemerle/trunk/ncc/passes.n
+https://github.com/rsdn/nemerle/tree/master/ncc/passes.n
 
 Listing 1. ManagerClass.Run() method – compiler's main method.
 ```nemerle
@@ -209,7 +209,7 @@ public Run() : void
 }
 ```
 
-First, internal data structures are initialized (InitCompiler). At this step, in particular, the so-called namespace tree is created. It provides fast access to descriptions of namespaces, types, and macros. Types from the current project are placed into this tree, as well as macros from assemblies that are referenced by the project. The type tree is described by the Node class, which is nested in the class NamespaceTree, which, in turn, is located in the namespace Nemerle.Compiler. The implementation of these classes can be found in the file http://nemerle.org/svn/nemerle/trunk/ncc/hierarchy/NamespaceTree.n.
+First, internal data structures are initialized (InitCompiler). At this step, in particular, the so-called namespace tree is created. It provides fast access to descriptions of namespaces, types, and macros. Types from the current project are placed into this tree, as well as macros from assemblies that are referenced by the project. The type tree is described by the Node class, which is nested in the class NamespaceTree, which, in turn, is located in the namespace Nemerle.Compiler. The implementation of these classes can be found in the file https://github.com/rsdn/nemerle/tree/master/ncc/hierarchy/NamespaceTree.n.
 
 While creating complex macros needing information about the project types, you have to use this class, so we have to go into it in more detail. To avoid going on a tangent, I will give the description of this class a bit later (see section "NamespaceTree")).
 
@@ -221,7 +221,7 @@ After this step, the compiler is ready for the main work. In fact, any compiler 
 
 In order to support macros and syntax extensions (as well as to support a Python-like syntax without brackets), the Nemerle compiler adds the unusual compilation stage PreParse and a fairly unusual code representation.
 
-So, lets go in order. First, lexing is performed. A reference to a lexical analyzer is handed to the parser, which actually use it. You can see in file http://nemerle.org/svn/nemerle/trunk/ncc/parsing/Lexer.n the code for the lexical analyzer, class LexerBase, from the Nemerle.Compiler tree and its descendants: LexerFile, lexing files, LexerString, capable of lexing code from a string, LexerCompletion, which is used for syntax highlighting in the IDE.
+So, lets go in order. First, lexing is performed. A reference to a lexical analyzer is handed to the parser, which actually use it. You can see in file https://github.com/rsdn/nemerle/tree/master/ncc/parsing/Lexer.n the code for the lexical analyzer, class LexerBase, from the Nemerle.Compiler tree and its descendants: LexerFile, lexing files, LexerString, capable of lexing code from a string, LexerCompletion, which is used for syntax highlighting in the IDE.
 
 The lexical analyzer is written by hand (without using lexer or parser generators). This is motivated by:
 * (main) That we can dynamically extend (and limit) the list of keywords recognized by lexer.

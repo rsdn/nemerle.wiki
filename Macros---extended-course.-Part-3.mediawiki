@@ -443,7 +443,7 @@ As it is, the macro is production-ready. That is, it can already be used in real
 {| style="color:#506580;background-color:#F5F9FF;text-align:left;"
 ! NOTE
 |-
-| Moreover, a similar macro already exists in the standard Nemerle library. This is Nemerle.Assertions.NotNull, the code for which is located in the file http://nemerle.org/svn/nemerle/trunk/macros/ssertions.n (along with numerous other useful macros intended for programming in ''Design by contract'' style). Descriptions of these macros can be found at http://nemerle.org/Design_by_contract_macros.
+| Moreover, a similar macro already exists in the standard Nemerle library. This is Nemerle.Assertions.NotNull, the code for which is located in the file https://github.com/rsdn/nemerle/tree/master/macros/ssertions.n (along with numerous other useful macros intended for programming in ''Design by contract'' style). Descriptions of these macros can be found at http://nemerle.org/Design_by_contract_macros.
 |}
 
 However, there is a small issue with the macro, which is, really, nothing, but allows us to demonstrate how to get type information.

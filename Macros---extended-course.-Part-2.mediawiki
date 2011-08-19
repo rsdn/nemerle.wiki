@@ -125,7 +125,7 @@ macro PrintTime()
 
 Macros that modify syntax are expression level macros extended with a construct defining syntax.
 
-To avoid frightening you with the complexities, lets begin with simple examples located in the file http://nemerle.org/svn/nemerle/trunk/macros/core.n. Macro "if" is one of the simplest:
+To avoid frightening you with the complexities, lets begin with simple examples located in the file https://github.com/rsdn/nemerle/tree/master/macros/core.n. Macro "if" is one of the simplest:
 
 ```nemerle
 macro @if (cond, e1, e2)
@@ -481,7 +481,7 @@ If you need to access other types in the project, you can use the property Env o
 | Type information can be used for generation of various generic methods, for including cross-cutting concerns (like AOP), and various other things.
 |}
 
-Modification of existing types and addition of new ones allows us to create types and helper functions, as well as automate implementation of some patterns, such as the [[design patterns]]. Design pattern automation examples can be found in the file http://nemerle.org/svn/nemerle/trunk/macros/DesignPatterns.n.
+Modification of existing types and addition of new ones allows us to create types and helper functions, as well as automate implementation of some patterns, such as the [[design patterns]]. Design pattern automation examples can be found in the file https://github.com/rsdn/nemerle/tree/master/macros/DesignPatterns.n.
 
 Using information about the project's types will be described in detail in the [[Macros - extended course. Part 3|next part]] of this article. Right now I will only say that this information is similar to reflection in .NET.
 

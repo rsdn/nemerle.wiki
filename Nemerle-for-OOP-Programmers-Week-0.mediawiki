@@ -402,7 +402,7 @@ instructions.
 
 You can ask any questions on the course mailing list. You can also
 configure some editors (such as SciTE, VIM, XEmacs, Kate, GEdit, mcedit)
-for Nemerle syntax highlighting. You can find [http://nemerle.org/svn/nemerle/trunk/misc/ configuration files]
+for Nemerle syntax highlighting. You can find [https://github.com/rsdn/nemerle/tree/master/misc/ configuration files]
 in the SVN repository.
 
 Version 0.9.4 works with .NET 3.5 and Visual Studio 2008 using [http://nemerle.org/wiki/images/d/df/NemerleSetup-2008May-8036.zip VS2008 integration]. If you have no VS2008 installed, you should install it from [http://www.microsoft.com/downloads/details.aspx?FamilyID=aca38719-f449-4937-9bac-45a9f8a73822&DisplayLang=en  Visual Studio 2008 Shell (free)]. See additional info at [http://rsdn.ru/article/nemerle/Nemerle.VsIntegration-en.xml VS integration project page] at RSDN.

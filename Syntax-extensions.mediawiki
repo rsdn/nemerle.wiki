@@ -63,7 +63,7 @@ So, according to the description above we have following kinds of special tokens
 *Token.QuoteGroup - for '''<[ ]>''', used in macro code quotation 
 *Token.LooseGroup - list of tokens grouped inside one of above brackets and separated by separator token specific for each of bracket kinds
 
-All the available tokens produced by lexer can be viewed [http://nemerle.org/svn/nemerle/trunk/ncc/parsing/Lexer.n here]
+All the available tokens produced by lexer can be viewed [https://github.com/rsdn/nemerle/tree/master/ncc/parsing/Lexer.n here]
 
 === Passing token groups to the macro ===
 

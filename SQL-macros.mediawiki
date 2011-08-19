@@ -63,5 +63,5 @@ variables containing values from all columns as mentioned before.
 Additionally, the entire query is created using 
 a <code>myparm</code> variable from program scope.
 
-You might want to see the [http://nemerle.org/svn/nemerle/trunk/snippets/sql.n full code] 
+You might want to see the [https://github.com/rsdn/nemerle/tree/master/snippets/sql.n full code] 
 of the above examples see.

@@ -6,7 +6,7 @@ Yes, it is possible. From version 0.2, Nemerle is practically a full CLS consume
 
 '''Can I create a program using Windows Forms on my Windows XP box?'''
 
-Yes, you can. You can use System.Windows.Forms for GUI (Windows platform or not yet 100% complete implementation under Mono) or Gtk# (both Windows and Linux platforms). Simplest test application using these libraries is [http://nemerle.org/svn/nemerle/trunk/ncc/testsuite/positive/form.n here].
+Yes, you can. You can use System.Windows.Forms for GUI (Windows platform or not yet 100% complete implementation under Mono) or Gtk# (both Windows and Linux platforms). Simplest test application using these libraries is [https://github.com/rsdn/nemerle/tree/master/ncc/testsuite/positive/form.n here].
 
 You can compile this program with following command:
 

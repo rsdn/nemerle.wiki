@@ -183,7 +183,7 @@ You can also have a look at the [[NewsArchive|older news]].
 *[[Editors|Editor modes]] for editing Nemerle code.
 *[[Compiling programs|Compiling]] Nemerle programs and Nemerle projects.
 *[[Release schedule]] of the Nemerle compiler and the language.
-*Notes concerning our [[cs2n|C# to Nemerle converter]] (can be found at the [http://nemerle.org/svn/nemerle/trunk/tools/cs2n cs2n] directory)
+*Notes concerning our [[cs2n|C# to Nemerle converter]] (can be found at the [https://github.com/rsdn/nemerle/tree/master/tools/cs2n cs2n] directory)
 *[[Nemerlish]] - a Nemerle interactive shell.
 *[[NemerleUnit]] - a testing framework.
 *[[Hacking]] - Notes about compiler development.

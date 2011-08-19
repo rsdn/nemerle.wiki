@@ -377,7 +377,7 @@ macro SomeMacro(param1, param2, ..., paramN)
 }
 ```
 
-The lambda passed to the DelayMacro method can conduct more complicated analysis. For instance, not only could you check whether the type has been inferred or not, but you can take a look inside. The macro "lock" from the standard Nemerle library (see http://nemerle.org/svn/nemerle/trunk/macros/core.n) is an excellent and informative example of such a macro. Here is its code, commented:
+The lambda passed to the DelayMacro method can conduct more complicated analysis. For instance, not only could you check whether the type has been inferred or not, but you can take a look inside. The macro "lock" from the standard Nemerle library (see https://github.com/rsdn/nemerle/tree/master/macros/core.n) is an excellent and informative example of such a macro. Here is its code, commented:
 
 ```nemerle
 macro @lock (lockOnExpr, body)
@@ -535,7 +535,7 @@ As you can see, everything is simple and clear. Most of the complexity is contai
 
 You can see an example of using Typer.TransformWhenAlllTypesWouldBeInfered in the source code of the "ToExpression" macro (Linq support in Nemerle) implementation:
 
-http://nemerle.org/svn/nemerle/trunk/Linq/Macro/ToExpressionImpl.n
+https://github.com/rsdn/nemerle/tree/master/Linq/Macro/ToExpressionImpl.n
 
 There, the expression that must be converted into an expression tree (i.e. into System.Linq.Expressions.Expression.Expression), must first be typed without transformation (i.e., as if it is not transformed), and then transformed into the expression tree. Also, the transformation code is called using the method TransformWhenAllTypesWouldBeInfered(). This leads to the function that takes care of the actual transformation always working with a fully typed AST, which can have no typing errors, incompletely inferred types, or delayed typing objects. This greatly simplifies the transformation function.
 
@@ -557,7 +557,7 @@ http://en.wikipedia.org/wiki/Constraint_logic_programming
 
 Nemerle uses a special Solver (constraint solver) object to infer types:
 
-http://nemerle.org/svn/nemerle/trunk/ncc/typing/Solver.n
+https://github.com/rsdn/nemerle/tree/master/ncc/typing/Solver.n
 
 Here is a description from this file:
 
@@ -1060,7 +1060,7 @@ In practice, there are few cases, in which Unify, Require, and Provide can be us
 
 The macro foreach is an example of using Require:
 
-http://nemerle.org/svn/nemerle/trunk/macros/core.n (look for @foreach in this file).
+https://github.com/rsdn/nemerle/tree/master/macros/core.n (look for @foreach in this file).
 
 This method uses Require and its twin TryRequire to check, whether the object (formed as the result of the expression passed into the foreach macro) implements interfaces IEnumerable[T] and IDisposable. The following fragment checks, whether the expression implements the interface IDisposable:
 
@@ -1160,6 +1160,6 @@ It looks like that this is all I can tell you about Nemerle types, their inferen
 
 * http://nemerle.org/Macros – Nemerle macros.
 * http://nemerle.org/~malekith/msc.pdf – Michal Moskal. Type Inference with Deferral. Paper describing the Nemerle inference algorithm.
-* http://nemerle.org/svn/nemerle/trunk/macros – Source code for the macros included in the standard library.
-* http://nemerle.org/svn/nemerle/trunk/Linq – LINQ implementation based on Nemerle macros.
+* https://github.com/rsdn/nemerle/tree/master/macros – Source code for the macros included in the standard library.
+* https://github.com/rsdn/nemerle/tree/master/Linq – LINQ implementation based on Nemerle macros.
 

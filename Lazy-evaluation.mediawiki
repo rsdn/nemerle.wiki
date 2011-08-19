@@ -82,6 +82,6 @@ repeat (10)
 
 == Source ==
 
-*The [http://nemerle.org/svn/nemerle/trunk/macros/Nemerle.n source code] for the <code>Nemerle.lazy</code> and <code>Nemerle.Lazy</code> macros. 
-*[http://nemerle.org/svn/nemerle/trunk/lib/LazyValue.n Implementation] of <code>Nemerle.LazyValue</code> class.
-*[http://nemerle.org/svn/nemerle/trunk/ncc/testsuite/positive/lazy.n Testcase] utilizing lazy values.
+*The [https://github.com/rsdn/nemerle/tree/master/macros/Nemerle.n source code] for the <code>Nemerle.lazy</code> and <code>Nemerle.Lazy</code> macros. 
+*[https://github.com/rsdn/nemerle/tree/master/lib/LazyValue.n Implementation] of <code>Nemerle.LazyValue</code> class.
+*[https://github.com/rsdn/nemerle/tree/master/ncc/testsuite/positive/lazy.n Testcase] utilizing lazy values.

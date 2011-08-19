@@ -805,7 +805,7 @@ class Buffer [T]
     }
 }
 ```
-More examples can be found at the [http://nemerle.org/svn/nemerle/trunk/snippets/concurrency/ SVN repository]
+More examples can be found at the [https://github.com/rsdn/nemerle/tree/master/snippets/concurrency/ SVN repository]
 
 == Nemerle Standard Library ==
 

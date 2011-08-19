@@ -24,20 +24,20 @@ There is also [[Grokking Nemerle]] -- a "book" covering most of the language.
 
 == Snippets ==
 
-You can find various examples of Nemerle code in [http://nemerle.org/svn/nemerle/trunk/snippets/ snippets]
+You can find various examples of Nemerle code in [https://github.com/rsdn/nemerle/tree/master/snippets/ snippets]
 directory in Nemerle source tree. You are welcomed to transform them into tutorials. Examples include:
 
-*[http://nemerle.org/svn/nemerle/trunk/snippets/lcs.n lcs.n] -- short program computing the longest common substring
-*[http://nemerle.org/svn/nemerle/trunk/snippets/sql.n sql.n] -- an example of database connectivity using Nemerle macros
-*[http://nemerle.org/svn/nemerle/trunk/snippets/suffix.n suffix.n] -- suffix trees
-*[http://nemerle.org/svn/nemerle/trunk/ncc/testsuite/positive/form.n form.n] -- a Windows.Forms example
-*[http://nemerle.org/svn/nemerle/trunk/snippets/myPoll.n myPoll.n] -- an example of a CGI application connecting to a PostgreSQL database
-*[http://nemerle.org/svn/nemerle/trunk/snippets/power-race.n power-race.n] -- a ncurses-based "game". [http://nemerle.org/images/power-race.png Screenshot].
-*[http://nemerle.org/svn/nemerle/trunk/snippets/boyer-moore.n boyer-moore.n] -- a Boyer-Moore algorithm
-*[http://nemerle.org/svn/nemerle/trunk/snippets/knuth-morris-pratt.n knuth-morris-pratt.n] -- a Knuth-Morris-Pratt algorithm
-*[http://nemerle.org/svn/nemerle/trunk/snippets/nondec-subseq.n nondec-subseq.n] -- the longest non-decreasing subsequence
-*[http://nemerle.org/svn/nemerle/trunk/snippets/rachunki.n rachunki.n] -- a billing generator for a conference
-*[http://nemerle.org/svn/nemerle/trunk/snippets/shift-or.n shift-or.n] -- a shift-or text searching algorithm
+*[https://github.com/rsdn/nemerle/tree/master/snippets/lcs.n lcs.n] -- short program computing the longest common substring
+*[https://github.com/rsdn/nemerle/tree/master/snippets/sql.n sql.n] -- an example of database connectivity using Nemerle macros
+*[https://github.com/rsdn/nemerle/tree/master/snippets/suffix.n suffix.n] -- suffix trees
+*[https://github.com/rsdn/nemerle/tree/master/ncc/testsuite/positive/form.n form.n] -- a Windows.Forms example
+*[https://github.com/rsdn/nemerle/tree/master/snippets/myPoll.n myPoll.n] -- an example of a CGI application connecting to a PostgreSQL database
+*[https://github.com/rsdn/nemerle/tree/master/snippets/power-race.n power-race.n] -- a ncurses-based "game". [http://nemerle.org/images/power-race.png Screenshot].
+*[https://github.com/rsdn/nemerle/tree/master/snippets/boyer-moore.n boyer-moore.n] -- a Boyer-Moore algorithm
+*[https://github.com/rsdn/nemerle/tree/master/snippets/knuth-morris-pratt.n knuth-morris-pratt.n] -- a Knuth-Morris-Pratt algorithm
+*[https://github.com/rsdn/nemerle/tree/master/snippets/nondec-subseq.n nondec-subseq.n] -- the longest non-decreasing subsequence
+*[https://github.com/rsdn/nemerle/tree/master/snippets/rachunki.n rachunki.n] -- a billing generator for a conference
+*[https://github.com/rsdn/nemerle/tree/master/snippets/shift-or.n shift-or.n] -- a shift-or text searching algorithm
 
 These are also bundled with the source distribution.
 
@@ -46,36 +46,36 @@ These are also bundled with the source distribution.
 There are also several more advanced examples there:
 
 === Sokoban solver ===
-[http://nemerle.org/svn/nemerle/trunk/snippets/sokoban/ Sokoban] -- Sokoban solver by Bartosz Podlejski
+[https://github.com/rsdn/nemerle/tree/master/snippets/sokoban/ Sokoban] -- Sokoban solver by Bartosz Podlejski
 
 === Nemerle Course programs ===
 
 Examples done by students during the Nemerle course at the CS Institute in the Wroclaw University.
 
-*[http://nemerle.org/svn/nemerle/trunk/snippets/course/ERA-SMS-Sender ERA-SMS-Sender] -- allows sending an SMS to a Polish GSM provider ERA (uses a POP3 client). By <b>Adrian Macal</b> ''mel_on0 at o2 dot pl''.
-*[http://nemerle.org/svn/nemerle/trunk/snippets/course/backup-tool.n backup-tool.n] -- a program for performing backups, using simple scripts. By <b>Ryszard Trojnacki</b> ''rysiek at menel dot com''.
-*[http://nemerle.org/svn/nemerle/trunk/snippets/course/freedb.org-client/ freedb.org client] -- a simple program to download information from [http://freedb.org/ freedb.org] database for an audio CD currently in the drive under Linux. By <b>Wojtek Knapik</b> ''d at hell dot art dot pl''.
-*[http://nemerle.org/svn/nemerle/trunk/snippets/course/swf-calculator.n swf-calculator.n] -- a simple calculator using System.Windows.Forms. By <b>Marek Czajka</b> ''marek_czajka at wp dot pl''.
-*[http://nemerle.org/svn/nemerle/trunk/snippets/course/huffman/ huffman] -- huffman compression and decompression. By <b>Ania Dwojak</b> ''andzia200 at wp dot pl''. 
-*[http://nemerle.org/svn/nemerle/trunk/snippets/course/getmxbyname.n getmxbyname.n] -- a class to find out the MX record for a domain. By <b>Marcin Skórzewski</b> ''pirol at o2 dot pl''.
+*[https://github.com/rsdn/nemerle/tree/master/snippets/course/ERA-SMS-Sender ERA-SMS-Sender] -- allows sending an SMS to a Polish GSM provider ERA (uses a POP3 client). By <b>Adrian Macal</b> ''mel_on0 at o2 dot pl''.
+*[https://github.com/rsdn/nemerle/tree/master/snippets/course/backup-tool.n backup-tool.n] -- a program for performing backups, using simple scripts. By <b>Ryszard Trojnacki</b> ''rysiek at menel dot com''.
+*[https://github.com/rsdn/nemerle/tree/master/snippets/course/freedb.org-client/ freedb.org client] -- a simple program to download information from [http://freedb.org/ freedb.org] database for an audio CD currently in the drive under Linux. By <b>Wojtek Knapik</b> ''d at hell dot art dot pl''.
+*[https://github.com/rsdn/nemerle/tree/master/snippets/course/swf-calculator.n swf-calculator.n] -- a simple calculator using System.Windows.Forms. By <b>Marek Czajka</b> ''marek_czajka at wp dot pl''.
+*[https://github.com/rsdn/nemerle/tree/master/snippets/course/huffman/ huffman] -- huffman compression and decompression. By <b>Ania Dwojak</b> ''andzia200 at wp dot pl''. 
+*[https://github.com/rsdn/nemerle/tree/master/snippets/course/getmxbyname.n getmxbyname.n] -- a class to find out the MX record for a domain. By <b>Marcin Skórzewski</b> ''pirol at o2 dot pl''.
 
 === ICFP'2004 Programming Contest entry ===
 
-In June 2004 there was a [http://www.cis.upenn.edu/proj/plclub/contest/ants.html contest] to create finite state automata controlling the ants. Our entry is now available [http://nemerle.org/svn/nemerle/trunk/snippets/ants-icfp2004/ here].
+In June 2004 there was a [http://www.cis.upenn.edu/proj/plclub/contest/ants.html contest] to create finite state automata controlling the ants. Our entry is now available [https://github.com/rsdn/nemerle/tree/master/snippets/ants-icfp2004/ here].
 
 This year's contest page of our team is located here [[ICFPC2005]].
 
 === The Great Language Shootout Examples ===
 
-[http://nemerle.org/svn/nemerle/trunk/snippets/shootout/ These] are the few examples ported from the [http://dada.perl.it/shootout/ Win32 Computer Language Shootout]. We didn't submit them yet, looking for volunteers to port more. When we have enough examples, we will also send them to the recently linked [http://shootout.alioth.debian.org/ renewed shootout].
+[https://github.com/rsdn/nemerle/tree/master/snippets/shootout/ These] are the few examples ported from the [http://dada.perl.it/shootout/ Win32 Computer Language Shootout]. We didn't submit them yet, looking for volunteers to port more. When we have enough examples, we will also send them to the recently linked [http://shootout.alioth.debian.org/ renewed shootout].
 
 === ntrace ===
 
-This [http://nemerle.org/svn/nemerle/trunk/snippets/ntrace/ simple program] will trace memory leaks in programs written in C. By Jacek Śliwerski.
+This [https://github.com/rsdn/nemerle/tree/master/snippets/ntrace/ simple program] will trace memory leaks in programs written in C. By Jacek Śliwerski.
 
 === Sioux HTTP server ===
 
-A [http://nemerle.org/svn/nemerle/trunk/snippets/sioux/ simplistic HTTP server]. The main idea behind it is to serve web applications written in Nemerle. It already served as a subscription server for the XVIII-th FIT (a local conference) and later for the [http://csl04.ii.uni.wroc.pl/ CSL 2004].
+A [https://github.com/rsdn/nemerle/tree/master/snippets/sioux/ simplistic HTTP server]. The main idea behind it is to serve web applications written in Nemerle. It already served as a subscription server for the XVIII-th FIT (a local conference) and later for the [http://csl04.ii.uni.wroc.pl/ CSL 2004].
 
 == External projects created using Nemerle ==
 

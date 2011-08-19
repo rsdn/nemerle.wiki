@@ -31,7 +31,7 @@ test "contains"
     assert abc.Contains("c")
 ```
 
-http://nemerle.org/svn/nemerle/trunk/tools/nemerle-unit/src/tests/assertions.n
+https://github.com/rsdn/nemerle/tree/master/tools/nemerle-unit/src/tests/assertions.n
 
 == Use ==
 To compile tests you need to link both NUnit.Framework.dll and NemerleUnit.dll (in -ref param). 
@@ -49,9 +49,9 @@ Once I have had some nasty problems with compiling tests because I had Nemerle.d
 
 The implementation is done using macros. To compile them you need NUnit.Framework.dll, NUnit.core.dll and Nemerle.Compiler.dll.
 
-http://nemerle.org/svn/nemerle/trunk/tools/nemerle-unit/src/macros/macros.n
+https://github.com/rsdn/nemerle/tree/master/tools/nemerle-unit/src/macros/macros.n
 
-Sources are kept in nemerle svn repository under http://nemerle.org/svn/nemerle/trunk/tools/nemerle-unit
+Sources are kept in nemerle svn repository under https://github.com/rsdn/nemerle/tree/master/tools/nemerle-unit
 
 == Contact ==
 
