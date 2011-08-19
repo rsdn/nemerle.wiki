@@ -3,189 +3,6 @@
 This document lists basic differences between Nemerle and C# in a terse
 form. If you know Java or C++ you also should be able to use it.
 
-It is meant as a reference for people already programming in Nemerle,
-not as a tutorial. For hints about learning Nemerle please consult the
-[[documentation]].
-
-Most changes (vs C#) are dictated by [[features]], so please check them
-out first before judging about anything here :-)
-
-== The similarities ==
-
-This section lists things written mostly the same way as they
-are in C#. It only includes cases when it could be doubtful.
-
-<table>
- <tr>
-  <th>C#</th>
-  <th>Nemerle</th>
-  <th>Remarks</th>
- </tr>
-<tr><td>
-```csharp
-// A comment.
-/* A possibly multiline
-   comment. */
-```
-</td><td>
-```nemerle
-// A comment.
-/* A possibly multiline
-   comment. */
-```
-</td><td>
-</td>
-</tr>
-<tr><td>
-```csharp
-throw new System.ArgumentException ("foo");
-```
-</td><td>
-```nemerle
-throw System.ArgumentException ("foo")
-```
-</td><td><code>throw</code> is the same (but new is dropped).
-</td>
-</tr>
-<tr><td>
-```csharp
-    @"foo\bar"
-```
-</td><td>
-```nemerle
-    @"foo\bar"
-```
-</td><td> Quoted string literals.
-</td>
-</tr>
-<tr><td>
-```csharp
-using System;
-Console.WriteLine("Hello C#.");
-```
-</td><td>
-```nemerle
-using System.Console;
-WriteLine("Hello Nemerle.");
-```
-</td><td> In Nemerle the <code>using</code> directive can be applied to classes as well as namespaces.
-</td>
-</tr>
-<tr><td>
-```csharp
-try { 
-  foo (); 
-  bar (); 
-} 
-catch (Exception e) { 
-  baz (); 
-} 
-finally { 
-  qux (); 
-}
-```
-</td><td>
-```nemerle
-try { 
-  foo (); 
-  bar () 
-} 
-catch { 
-  e => baz () 
-} 
-finally { 
-  qux () 
-}
-```
-</td><td>Simple <code>try ... catch</code> structures are nearly the same (note the <code>match</code> syntax in <code>catch</code>). Also, semi-colons are optional at the end of code blocks.
-</td>
-</tr>
-<tr><td>
-```csharp
-interface IA
-{
-    int I  { get; }
-    int I2 { get; } // Must write ';'
-    int J  { get; set; }
-    int J2 { get; set; } // Must write ';'
-}
-```
-</td>
-<td>
-```nemerle
-interface IA
-{
-    I  : int { get; }
-    I2 : int { get } // Skip last ';'
-    J  : int { get; set; }
-    J2 : int { get; set } // Skip last ';'
-}
-```
-</td>
-<td>
-Nemerle doesn't require last ';' in block. C# doesn't compile without it.
-</td>
-</tr>
-
-</table>
-
-
-== New stuff ==
-
-This section talks about the stuff more or less absent in C#.
-
-<table cellspacing="15">
-<tr>
- <th>C#</th>
- <th>Nemerle</th>
- <th>Remarks</th>
-</tr>
-<tr><td>
-```csharp
-void m(int _unused1, string _unused2) 
-{ ... }
-```
-</td><td>
-```nemerle
-m (_ : int, _ : string) : void 
-{ ... }
-```
-</td><td> Upon each use the _ keyword generates a new name.
-</td>
-</tr>
-<tr><td>
-```csharp
-class Foo { 
-  static readonly int x; 
-  static int m () { ... } 
-}
-```
-</td>
-<td>
-```nemerle
-module Foo { 
-  x : int; 
-  m () : int { ... } 
-}
-```
-</td>
-<td>module is a class that has all members static.</td>
-</tr>
-</table>
-
-There are other things, that don't fit here very well (this document
-should be a short list of differences), so we just give some links.
-
-* [[Grok Various data structures|Tuples]] -- nameless, heterogeneous data structure.
-* [[Grok Various data structures|List literals]] -- shortcut syntax for lists.
-* [[Grok The rest|The void literal]] -- strange thing.
-* [[Grok The rest|Named parameters]] -- naming parameters in method calls.
-* [[Grok Base structure of programs#Local-functions|Local functions]] -- defining functions within other functions.
-* [[Grok Functionals|Functional values]] -- passing functions as parameters and returning them from other functions.
-* [[Grok Functionals|Lambda expression]] -- defining nameless functions.
-* [[Grok Variants and matching|Variants and matching]] -- a big topic about special Nemerle data structure.
-* [[Macros]] -- powerful but safe code generating macros.
-
 == Changes in expressions ==
 
 <table cellspacing="15">
@@ -741,7 +558,7 @@ class C {
 
 </table>
 
-== Generics in C# ==
+== Generics ==
 
 The syntax and semantics of parametric polymorphism in Nemerle is the
 same as what is called generics in C# 2.0. You will see a naming
@@ -853,6 +670,62 @@ meth ['a] (x : 'a) : int
 </tr>
 
 </table>
+
+== New stuff ==
+
+This section talks about the stuff more or less absent in C#.
+
+<table cellspacing="15">
+<tr>
+ <th>C#</th>
+ <th>Nemerle</th>
+ <th>Remarks</th>
+</tr>
+<tr><td>
+```csharp
+void m(int _unused1, string _unused2) 
+{ ... }
+```
+</td><td>
+```nemerle
+m (_ : int, _ : string) : void 
+{ ... }
+```
+</td><td> Upon each use the _ keyword generates a new name.
+</td>
+</tr>
+<tr><td>
+```csharp
+class Foo { 
+  static readonly int x; 
+  static int m () { ... } 
+}
+```
+</td>
+<td>
+```nemerle
+module Foo { 
+  x : int; 
+  m () : int { ... } 
+}
+```
+</td>
+<td>module is a class that has all members static.</td>
+</tr>
+</table>
+
+There are other things, that don't fit here very well (this document
+should be a short list of differences), so we just give some links.
+
+* [[Grok Various data structures|Tuples]] -- nameless, heterogeneous data structure.
+* [[Grok Various data structures|List literals]] -- shortcut syntax for lists.
+* [[Grok The rest|The void literal]] -- strange thing.
+* [[Grok The rest|Named parameters]] -- naming parameters in method calls.
+* [[Grok Base structure of programs#Local-functions|Local functions]] -- defining functions within other functions.
+* [[Grok Functionals|Functional values]] -- passing functions as parameters and returning them from other functions.
+* [[Grok Functionals|Lambda expression]] -- defining nameless functions.
+* [[Grok Variants and matching|Variants and matching]] -- a big topic about special Nemerle data structure.
+* [[Macros]] -- powerful but safe code generating macros.
 
 == Other minor differences ==
 
