@@ -2,7 +2,7 @@
 
 * [[What is Nemerle]]
 * [[Quick guide]]
-* [[CSharp similarities and differences]]
+* [[CSharp similarities and differences|C# differences]]]
 * [[Tutorials and examples]]
 ** [[The basics (tutorial)|The basics]]
 ** [[Common code patterns - tutorial|Common code patterns]]
