@@ -1,11 +1,6 @@
-== General ==
-
-* [[What is Nemerle]]
-* [[License]]
-* [[Why did you...]]
-
 == Documentation ==
 
+* [[What is Nemerle]]
 * [[Quick guide]]
 * [[CSharp similarities and differences]]
 * [[Tutorials and examples]]
@@ -37,5 +32,7 @@
 
 == Other stuff ==
 
+* [[License]]
+* [[Why did you...]]
 * [[Editing this wiki]]
 * [[Runtime issues]]
