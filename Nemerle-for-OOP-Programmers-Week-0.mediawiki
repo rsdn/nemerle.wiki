@@ -275,10 +275,10 @@ found in C#, C++ and Java:
 <table border=1>
   <tr><td><code>==</code></td><td>Equal to</td></tr>
   <tr><td><code>!=</code></td><td>Not equal to</td></tr>
-  <tr><td><code>&gt;</code></td><td>Greater than</td></tr>
-  <tr><td><code>&gt;=</code></td><td>Greater or equal than</td></tr>
-  <tr><td><code>&lt;</code></td><td>Less than</td></tr>
-  <tr><td><code>&lt;=</code></td><td>Less or equal than</td></tr>
+  <tr><td><code>></code></td><td>Greater than</td></tr>
+  <tr><td><code>>=</code></td><td>Greater or equal than</td></tr>
+  <tr><td><code><</code></td><td>Less than</td></tr>
+  <tr><td><code><=</code></td><td>Less or equal than</td></tr>
 </table>
 
 ''NOTE:'' other languages, such as Visual Basic or Pascal, use
