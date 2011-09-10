@@ -25,9 +25,8 @@
 ** [[SQL macros]]
 * Compiler and tools
 ** [[Compiling programs]] (outdated)
-** [[Compile CSharp using Nemerle]]
-** [[Editors]]
 ** [[Compile C# using Nemerle]]
+** [[Editors]]
 ** [[Hacking]] (outdated)
 ** [[Warnings]]
 
