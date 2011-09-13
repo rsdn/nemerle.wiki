@@ -23,6 +23,9 @@
 ** [[Design patterns]]
 ** [[Logging macros]]
 ** [[SQL macros]]
+** [[XML literals]]
+** [[PEG - parser generator]]
+** [[Computation expressions]]
 * Compiler and tools
 ** [[Compiling programs]] (outdated)
 ** [[Compile C# using Nemerle]]
