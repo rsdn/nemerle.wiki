@@ -24,7 +24,7 @@
 ** [[Logging macros]]
 ** [[SQL macros]]
 ** [[XML literals]]
-** [[PEG - parser generator]]
+** [[PEG - parser generator|http://rsdn.ru/article/nemerle/PegGrammar-en.xml]]
 ** [[Computation expressions| http://nemerle.org/wiki/index.php?title=ComputationExpression_macro]]
 * Compiler and tools
 ** [[Compiling programs]] (outdated)
