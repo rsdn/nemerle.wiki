@@ -1,6 +1,7 @@
 == Documentation ==
 
 * [[What is Nemerle]]
+* [[FAQ]]
 * [[Quick guide]]
 * [[CSharp similarities and differences|C# differences]]
 * [[Tutorials and examples]]
@@ -11,7 +12,6 @@
 * Courses
 ** [[Grokking Nemerle]]
 ** [[Nemerle for OOP Programmers Table of Contents|Nemerle for OOP Programmers]]
-* [[FAQ]]
 * [[Macros]]
 ** [[MacroUse]]
 ** [[Macro tips]]
@@ -25,7 +25,7 @@
 ** [[SQL macros]]
 ** [[XML literals]]
 ** [[PEG - parser generator]]
-** [[Computation expressions]]
+** [[Computation expressions| http://nemerle.org/wiki/index.php?title=ComputationExpression_macro]]
 * Compiler and tools
 ** [[Compiling programs]] (outdated)
 ** [[Compile C# using Nemerle]]
