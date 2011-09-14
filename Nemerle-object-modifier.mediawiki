@@ -96,6 +96,6 @@ def dic = Dictionary() <- [ ("question", 31), ("answer", 42) ]; // this (yet) wo
 
 == References ==
 
-[http://code.google.com/p/nemerle/source/browse/nemerle/trunk/macros/ObjectInitializer.n Macro source]
+[https://github.com/rsdn/nemerle/tree/master/macros/ObjectInitializer.n Macro source]
 
-[http://code.google.com/p/nemerle/source/browse/nemerle/trunk/ncc/testsuite/positive/object-initializer-1.n Tests]
+[https://github.com/rsdn/nemerle/tree/master/ncc/testsuite/positive/object-initializer-1.n Tests]
