@@ -1,7 +1,7 @@
 [[Category:Macro packages]]
 =Asynchronous programming and Computation Expressions=
 
-''Translated from [http://habrahabr.ru/blogs/programming/108184/ ¿ÒËÌıÓÌÌÓÂ ÔÓ„‡ÏÏËÓ‚‡ÌËÂ Ë Computation Expressions ]''
+''Translated from [http://habrahabr.ru/blogs/programming/108184/ –ê—Å–∏–Ω—Ö—Ä–æ–Ω–Ω–æ–µ –ø—Ä–æ–≥—Ä–∞–º–º–∏—Ä–æ–≤–∞–Ω–∏–µ –∏ Computation Expressions ]''
 
 The goal of this article is to serve as an introduction to asynchronous programming and computation expressions in Nemerle, but it might also be useful for those studying F#, since F# served as an inspiration for asynchronous programming implementation in Nemerle. On the other hand, someone might be interested by how difficult problems from other languages can be solved in a few lines using computation expressions.
 
@@ -30,7 +30,7 @@ class M {
 
 Return "wraps" any value into a monad, and Bind manipulates it. A very weak analogy can be made with StringBuilder, which takes the initial value in its constructor and then modifies it using the Append* methods.
 
-If we replace F with IEnumerable, then the signature of Bind resembles the signature of SelectMany from Linq. This is not surprising, since Linq, with some serious reservations, is a monad. There is, by the way, an interesting explanation by Bart De Smet at PDC2010, titled "LINQ, Take Two ñ Realizing the LINQ to Everything Dream" ([http://player.microsoftpdc.com/Session/bfa72307-6534-41ad-bcf7-0f4fb9280515 link]).
+If we replace F with IEnumerable, then the signature of Bind resembles the signature of SelectMany from Linq. This is not surprising, since Linq, with some serious reservations, is a monad. There is, by the way, an interesting explanation by Bart De Smet at PDC2010, titled "LINQ, Take Two ‚Äì Realizing the LINQ to Everything Dream" ([http://player.microsoftpdc.com/Session/bfa72307-6534-41ad-bcf7-0f4fb9280515 link]).
 
 If Linq is a Monad, let's try to rewrite a simple Linq expression:
 
@@ -209,7 +209,8 @@ I had to write my own generator rather than use Enumerable.Range(0, 3), because 
 
 This builder repeats much of the list builder, except that it uses IEnumerable[T] as its monad type and allows you to create infinite sequences. Let's rewrite the last example:
 
-<nemerle>def twice = comp enumerable
+```nemerle
+def twice = comp enumerable
 {
   repeat(2) yieldcomp Enumerable.Range(0, 3);
 }
@@ -303,7 +304,7 @@ private button1_Click (sender : object,  e : System.EventArgs) : void
 
 First, we get an ExecutionContext, which initiates the computation in the current SynchronizationContext. We then describe an asynchronous operation: Thread.Sleep emulates an intensive computation. We switch the execution context to the GUI thread and print the result. The computation itself is performed in the thread pool execution context.
 
-It looks like magic, but we have really seen all of this before: ''callcomp'' simply expands the monad when its value does not matter. "Why did we even need to expand it?" you might ask. The reason has to do with side effects and state. Monadic operations pass along state. At expansion time, the monad has access to this state and is able to change it ó this is what happens here. In this example, the state keeps execution context information, and when this information is changed, switches to the new context. I recommend reading the [https://github.com/rsdn/nemerle/tree/master/snippets/ComputationExpressions source code] for details ó they are interesting.
+It looks like magic, but we have really seen all of this before: ''callcomp'' simply expands the monad when its value does not matter. "Why did we even need to expand it?" you might ask. The reason has to do with side effects and state. Monadic operations pass along state. At expansion time, the monad has access to this state and is able to change it ‚Äî this is what happens here. In this example, the state keeps execution context information, and when this information is changed, switches to the new context. I recommend reading the [https://github.com/rsdn/nemerle/tree/master/snippets/ComputationExpressions source code] for details ‚Äî they are interesting.
 
 In addition to Async.SwitchTo, there are other interesting monads affecting the execution thread. For example, Async.Yield says that execution context has changed without changing it. In some cases, this does nothing, but when used with a ThreadPool, this action triggers jump to another pool thread.
 
