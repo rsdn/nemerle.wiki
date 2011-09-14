@@ -1,4 +1,3 @@
-[[Category:Macro packages]]
 =Asynchronous programming and Computation Expressions=
 
 ''Translated from [http://habrahabr.ru/blogs/programming/108184/ Асинхронное программирование и Computation Expressions ]''
