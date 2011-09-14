@@ -1,40 +1,8 @@
 
 == The repository ==
 
-All the project files are stored in the subversion repository, at
-http://code.google.com/p/nemerle/source/checkout. You can access them with your web browser
-or with a subversion client (check http://subversion.tigris.org/ for
-further information). 
-
-=== WebSVN ===
-
-You can track changes and browse code through [http://code.google.com/p/nemerle/source/list changes or browse] option. 
-
-=== Fetching Nemerle ===
-
-You can fetch nemerle tree using the following command:
-
-<pre>svn checkout http://nemerle.googlecode.com/svn/nemerle/trunk/ nemerle-read-only</pre>
-
-This will create a <code>nemerle-read-only/</code> directory (last parameter)
-below current working directory. You need no password to check out the
-repository (so-called anonymous read-only access), but you will need it
-to commit any changes you make.
-
-If you have problems fetching sources this way, e.g. you always get
-message similar to:
-
-<pre>svn: REPORT request failed on '/svn/!svn/vcc/default'
-svn: REPORT of '/svn/!svn/vcc/default': 400 Bad Request (http://nemerle.googlecode.com)
-</pre>
-
-you might try using one of the following commands to bypass HTTP proxies:
-
-<pre>svn co http://nemerle.googlecode.com:81/svn/nemerle/trunk nemerle</pre>
-
-or:
-
-<pre>svn co https://nemerle.googlecode.com/svn/nemerle/trunk nemerle</pre>
+All the project files are stored in the git repository, at
+https://github.com/rsdn/nemerle. 
 
 === Commit logs ===
 

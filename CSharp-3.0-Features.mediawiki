@@ -29,13 +29,13 @@ Our tuples are more like tuples in math -- the fields don't have names,
 only numbers. It is an open issue which design is better.
 
 We implement analog of C# Anonymous types as "new" macro.
-You can find it implementation here http://nemerle.googlecode.com/svn/nemerle/trunk/macros/AnonymousClass.n.
+You can find it implementation here https://github.com/rsdn/nemerle/tree/master/macros/AnonymousClass.n.
 
 Examples of using "new" macro you can find here:
 
-http://nemerle.googlecode.com/svn/nemerle/trunk/ncc/testsuite/positive/anonymous-classes.n
+https://github.com/rsdn/nemerle/tree/master/ncc/testsuite/positive/anonymous-classes.n
 
-http://nemerle.googlecode.com/svn/nemerle/trunk/ncc/testsuite/positive/anonymous-classes-lib.n
+https://github.com/rsdn/nemerle/tree/master/ncc/testsuite/positive/anonymous-classes-lib.n
 
 == Implicitly typed arrays ==
 
@@ -43,7 +43,7 @@ No kidding.
 
 == Query expressions ==
 
-This feature implemented as macro in "Linq" project (http://nemerle.googlecode.com/svn/nemerle/trunk/Linq)
+This feature implemented as macro in "Linq" project (https://github.com/rsdn/nemerle/tree/master/Linq)
 
 == Expression trees ==
 
@@ -51,4 +51,4 @@ This seems like this is needed only for query expressions.
 [[Macros]] (and specifically quotations) are much more general
 and powerful mechanism.
 
-This feature implemented as macro in "Linq" project (http://nemerle.googlecode.com/svn/nemerle/trunk/Linq).
+This feature implemented as macro in "Linq" project (https://github.com/rsdn/nemerle/tree/master/Linq).
