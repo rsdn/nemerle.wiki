@@ -1,4 +1,3 @@
-
 <b>Nemerle</b> is a high-level statically-typed programming language for
 the .NET platform. It offers functional, object-oriented and imperative
 features. It has a simple C#-like syntax and a powerful meta-programming
@@ -10,10 +9,6 @@ system allows great compiler extensibility, embedding domain specific languages,
 partial evaluation and aspect-oriented programming.
 
 See the description of Nemerle's most appealing [[Features|features]].
-
-Beginning with the 0.2.0 release, the language is a full [http://dotnet.di.unipi.it/EcmaSpec/PartitionI/cont6.html CLS consumer and extender].
-
-Beginning with the 0.9.0 release the compiler has full support for .NET 2.0 runtime generics (both production and consumption).
 
 == What Nemerle is <i>not</i> ==
 
