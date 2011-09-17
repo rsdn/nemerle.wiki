@@ -17,7 +17,7 @@
 ** [[Macro tips]]
 ** [[Syntax extensions]]
 ** [[Partial evaluation]]
-* '''[[Class library|Class and macro library]]'''
+* '''[[Class and macro library|Class and macro library]]'''
 ** [[Accessor macros]]
 ** [[Design by contract macros]]
 ** [[Design patterns]]
