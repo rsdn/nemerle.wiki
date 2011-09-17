@@ -9,8 +9,9 @@ contains the JavaScript namespace tree.
 
 For the average user, the following namespaces are the most useful:
 *[http://nemerle.org/doc/Nemerle.Collections.html Nemerle.Collections] is a set of functional (immutable) and type safe collections.
-*[http://nemerle.org/doc/Nemerle.Utility.html Nemerle.Utility] provides tools for handling command line options, adding functionality to the ''System.String'' and ''System.Array'' classes.
 *[http://nemerle.org/doc/Nemerle.Core.html Nemerle.Core] contains core Nemerle types.
+*[http://nemerle.org/doc/Nemerle.Extensions.html Nemerle.Extensions] 
+*[http://nemerle.org/doc/Nemerle.Utility.html Nemerle.Utility] provides tools for handling command line options, adding functionality to the ''System.String'' and ''System.Array'' classes.
 
 You can also have a look at the .NET 
 [http://msdn.microsoft.com/library/en-us/cpref/html/cpref_start.asp class library documentation] at MSDN.
