@@ -19,6 +19,10 @@
 ** [[Partial evaluation]]
 * '''[[Class and macro library|Class and macro library]]'''
 ** Standard library
+***[http://nemerle.org/doc/Nemerle.Collections.html Nemerle.Collections]
+***[http://nemerle.org/doc/Nemerle.Core.html Nemerle.Core]
+***[http://nemerle.org/doc/Nemerle.Extensions.html Nemerle.Extensions]
+***[http://nemerle.org/doc/Nemerle.Utility.html Nemerle.Utility]
 ** Macro library
 *** [[Accessor macros]]
 *** [[Design by contract macros]]
