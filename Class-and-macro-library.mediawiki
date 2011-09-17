@@ -15,12 +15,7 @@ For the average user, the following namespaces are the most useful:
 You can also have a look at the .NET 
 [http://msdn.microsoft.com/library/en-us/cpref/html/cpref_start.asp class library documentation] at MSDN.
 
-== Compiler library ==
-
-* The [http://nemerle.org/doc/Nemerle.Compiler.html Compiler API].
-* The especially useful [http://nemerle.org/doc/Nemerle.Compiler.TypeBuilder.html TypeBuilder], which is available for macros which operate on the object hierarchy.
-
-== Macro packages ==
+== Macro library ==
 
 Here are some useful and interesting macro sets you may want to use:
 * [[Logging macros]] - conditionally enabled at compile-time.
@@ -29,3 +24,9 @@ Here are some useful and interesting macro sets you may want to use:
 * [[SQL macros]] - execute and read SQL statements, with compile-time verification.
 * [[Lazy evaluation]] macros - defer evaluation of a given expression until the moment it is actually needed.
 * [[XML literals]] - XML literals macro
+
+== Compiler library ==
+
+* The [http://nemerle.org/doc/Nemerle.Compiler.html Compiler API].
+* The especially useful [http://nemerle.org/doc/Nemerle.Compiler.TypeBuilder.html TypeBuilder], which is available for macros which operate on the object hierarchy.
+
