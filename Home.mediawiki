@@ -18,14 +18,16 @@
 ** [[Syntax extensions]]
 ** [[Partial evaluation]]
 * '''[[Class and macro library|Class and macro library]]'''
-** [[Accessor macros]]
-** [[Design by contract macros]]
-** [[Design patterns]]
-** [[Logging macros]]
-** [[SQL macros]]
-** [[XML literals]]
-** [[PEG - parser generator|http://rsdn.ru/article/nemerle/PegGrammar-en.xml]]
-** [[Computation-Expression-macro|Computation expressions]]
+** Standard library
+** Macro library
+*** [[Accessor macros]]
+*** [[Design by contract macros]]
+*** [[Design patterns]]
+*** [[Logging macros]]
+*** [[SQL macros]]
+*** [[XML literals]]
+*** [[PEG - parser generator|http://rsdn.ru/article/nemerle/PegGrammar-en.xml]]
+*** [[Computation-Expression-macro|Computation expressions]]
 * '''Compiler and tools'''
 ** [[Compiling programs]] (outdated)
 ** [[Compile C# using Nemerle]]
