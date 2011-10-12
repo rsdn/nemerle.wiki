@@ -1,5 +1,4 @@
 
-
 When writing code that interfaces with .NET libraries (or writing imperative code in general), one often needs to edit multiple object properties at once, like this:
 
 ```nemerle
@@ -17,21 +16,25 @@ Nemerle object modifier macro from Nemerle.Extensions namespace is currently in 
 
 Syntax for object modifier macro is next:
 
+```nemerle
   objectName <- 
   {
      PropertyName1 = value1;
      PropertyName2 = value2;
      ...
   }
+```
 
 or
 
+```nemerle
   objectName <- 
   [
      object1,
      (Key1, value1), // or this way
      Key2 = value2   // or this way
   ]
+```
 
 Different bracket types switch macro to different modes: object mode and collection mode.
 
