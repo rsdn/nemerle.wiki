@@ -1,3 +1,3 @@
-== Basic ==
+'''[[Basic ]]'''
 
-* '''[[Integer Arithmetic]]'''
+* [[Integer Arithmetic]]
