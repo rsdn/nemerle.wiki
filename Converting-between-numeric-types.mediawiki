@@ -8,14 +8,15 @@
 using System;
 using System.Console;
 
+    def i1 = 3.1415 :> int;
+    def i2 = 3.1415 :> long;
+    WriteLine($"i1 = $i1, i2 = $i2");
+
            // Manipulating double-precision (64-bit) floating point numbers
     def pi1 : float = 3f  + 0.1415f;   // 'float' is an overloaded conversion operator
     def pi2 = 3 + 0.1415;   // identical - 'double' is a synonym for 'float'
     WriteLine($"pi1 = $pi1, pi2 = $pi2");
   
-    def i1 = 3.1415 :> int;
-    def i2 = 3.1415 :> long;
-    WriteLine($"i1 = $i1, i2 = $i2");
   
     // Manipulating single-precision (32-bit) floating point numbers
     def f32a = 2.1415f + 1.0f;            // float32 (System.Single)
