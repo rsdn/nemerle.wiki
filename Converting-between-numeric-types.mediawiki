@@ -1,0 +1,38 @@
+== Converting between numeric types ==
+
+* Category: Arithmetic
+* Description: This sample shows how to convert between various numeric types
+* Code:
+
+```nemerle
+using System;
+using System.Console;
+
+           // Manipulating double-precision (64-bit) floating point numbers
+    def pi1 : float = 3f  + 0.1415f;   // 'float' is an overloaded conversion operator
+    def pi2 = 3 + 0.1415;   // identical - 'double' is a synonym for 'float'
+    WriteLine($"pi1 = $pi1, pi2 = $pi2");
+  
+    def i1 = 3.1415 :> int;
+    def i2 = 3.1415 :> long;
+    WriteLine($"i1 = $i1, i2 = $i2");
+  
+    // Manipulating single-precision (32-bit) floating point numbers
+    def f32a = 2.1415f + 1.0f;            // float32 (System.Single)
+    def f32b = 2.1415f + 1 : float;       // float32 - identical 
+    WriteLine($"f32a = $f32a, f32b = $f32b");  
+  
+    // Manipulating bytes
+    def byteA : byte = 3 + 4;       // byte 
+    def byteB = 255u : byte;               // byte 
+    def byteC = 0xFFu : byte;              // byte 
+    def byteD = 0xFF : byte;           // byte 
+    WriteLine($"byteA = $byteA, byteB = $byteB");    
+```
+    
+Execution Result:
+
+pi1 = 3.1415, pi2 = 3.1415
+i1 = 3, i2 = 3
+f32a = 3.1415, f32b = 3.1415
+byteA = 7, byteB = 255
