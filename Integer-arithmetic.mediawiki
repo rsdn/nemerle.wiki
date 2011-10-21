@@ -4,6 +4,7 @@ Category: Arithmetic
 Description: This sample shows some basic integer arithmetic
 Code:
 
+```nemerle
 using Console;
 
 SampleArithmetic1() : void
@@ -13,6 +14,7 @@ SampleArithmetic1() : void
  def (r1, r2) = (x / 3, x % 3);
  WriteLine($"x = $x, y = $y, r1 = $r1, r2 = $r2")
 } 
+```
 
 Execution Result:
 
