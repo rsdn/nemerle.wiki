@@ -30,10 +30,12 @@ using System.Console;
     def byteD = 0xFF : byte;           // byte 
     WriteLine($"byteA = $byteA, byteB = $byteB");    
 ```
-    
+
 Execution Result:
 
+```
 : pi1 = 3.1415, pi2 = 3.1415
 : i1 = 3, i2 = 3
 : f32a = 3.1415, f32b = 3.1415
 : byteA = 7, byteB = 255
+```
