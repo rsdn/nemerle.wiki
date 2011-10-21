@@ -1,8 +1,8 @@
 == Floating Point Arithmetic ==
 
-Category: Arithmetic
-Description: This sample shows some basic floating point arithmetic
-Code:
+* Category: Arithmetic
+* Description: This sample shows some basic floating point arithmetic
+* Code:
 
 ```nemerle
 using System;
