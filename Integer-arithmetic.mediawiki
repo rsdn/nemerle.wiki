@@ -1,8 +1,8 @@
-== Integer Arithmetic ==
+== Integer Arithmetic 
 
-Category: Arithmetic
-Description: This sample shows some basic integer arithmetic
-Code:
+* Category: Arithmetic
+* Description: This sample shows some basic integer arithmetic
+* Code:
 
 ```nemerle
 using Console;
