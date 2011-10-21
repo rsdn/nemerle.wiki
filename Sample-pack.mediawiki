@@ -1,4 +1,5 @@
 == Basic ==
+=== Arithmetic ===
 
 * [[Integer Arithmetic]]
 * [[Floating Point Arithmetic Sample|Floating Point Arithmetic]]
