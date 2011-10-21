@@ -6,7 +6,10 @@ Follow these steps:
 ```xml
 <PropertyGroup>
   <NoStdLib>true</NoStdLib>
-  <Nemerle Condition=" '$(Nemerle)' == '' ">$(ProgramFiles)\Nemerle</Nemerle>
+  <!-- For .NET Framework v3.5 use 'Net-3.5' as the inner text of the next element -->
+  <NemerleVersion>Net-4.0</NemerleVersion>
+  <NemerleBinPathRoot Condition=" '$(NemerleBinPathRoot)' == '' ">$(ProgramFiles)\Nemerle</NemerleBinPathRoot>
+  <Nemerle Condition=" '$(Nemerle)' == '' ">$(NemerleBinPathRoot)\$(NemerleVersion)</Nemerle>
   <Name>ClassLibrary1</Name>
 </PropertyGroup>
 ```
