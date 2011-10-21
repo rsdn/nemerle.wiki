@@ -4,8 +4,8 @@
 * '''[[FAQ]]'''
 * '''[[Quick guide]]'''
 * '''[[CSharp similarities and differences|C# differences]]'''
-* '''[[Tutorials and examples]]'''
 * '''[[Sample pack]]'''
+* '''[[Tutorials and examples]]'''
 ** [[The basics (tutorial)|The basics]]
 ** [[Common code patterns - tutorial|Common code patterns]]
 ** [[Gtk text editor (tutorial)|Gtk text editor]]
