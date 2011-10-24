@@ -7,3 +7,4 @@
 
 === Types ===
 * [[Basic types print]]
+* [[Declaring and calling inner functions sample |Declaring and calling inner functions]]
