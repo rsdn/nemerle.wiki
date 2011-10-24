@@ -1,8 +1,8 @@
-Basic type and printf
+== Basic types print ==
 
-Category: Arithmetic
-Description: Basic type and printf
-Code:
+* Category: Arithmetic
+* Description: Basic type and printf
+* Code:
 
 ```nemerle
 using System.Console;
@@ -50,9 +50,8 @@ using System.Console;
 ```
 ----
 
-```nemerle
 Execution Result:
-
+```nemerle
 int = 42 or 42
 string = This is a string or "This is a string"
 char = c or 'c'
