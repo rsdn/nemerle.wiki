@@ -1,31 +1,32 @@
 == Basic types print ==
 
 * Category: Arithmetic
-* Description: Basic type and printf
+* Description: Basic types print
 * Code:
 
 ```nemerle
 using System.Console;
 
-    def _int = 42;
+
+    def _int = 53;
     def _string = "This is a string";
-    def _char = 'c';
+    def _char = 'e';
     def _bool = true;    
-    def hexint = 0x34;
-    def octalint = 0o42;
-    def binaryinteger = 0b101010;
-    def signedbyte = 68 : sbyte;
-    def unsignedbyte = 102 : byte;
-    def smallint = 16 : short;
-    def smalluint = 16 : ushort;
-    def integer = 345l;
-    def usignedint = 345ul;
-    def nativeint = 765 : int;
-    def unsignednativeint = 765 : uint;
+    def hexint = 0x63;
+    def octalint = 0o12;
+    def binaryinteger = 0b110110;
+    def signedbyte = 81 : sbyte;
+    def unsignedbyte = 122 : byte;
+    def smallint = 63 : short;
+    def smalluint = 61 : ushort;
+    def integer = 353l;
+    def usignedint = 351ul;
+    def nativeint = 7511 : int;
+    def unsignednativeint = 7653 : uint;
     def _long = 12345678912345789L;
     def unsignedlong = 12345678912345UL;
-    def float32 = 42.8F;
-    def _float = 42.8;
+    def float32 = 12.8F;
+    def _float = 552.8;
 
     WriteLine($"int = $_int");
     WriteLine($"string = $_string");
