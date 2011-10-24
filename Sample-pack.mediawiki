@@ -4,3 +4,6 @@
 * [[Integer Arithmetic]]
 * [[Floating Point Arithmetic Sample|Floating Point Arithmetic]]
 * [[Converting between numeric types]]
+
+=== Types ===
+* [[Basic types print]]
