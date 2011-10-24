@@ -5,6 +5,6 @@
 * [[Floating Point Arithmetic Sample|Floating Point Arithmetic]]
 * [[Converting between numeric types]]
 
-=== Types ===
+=== Types and Functions ===
 * [[Basic types print]]
 * [[Declaring and calling inner functions sample |Declaring and calling inner functions]]
