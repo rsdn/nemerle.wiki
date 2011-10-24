@@ -22,6 +22,7 @@ using System.Console;
 
 FunctionSample2();
 ```    
+
 ----
 
 Execution Result:
