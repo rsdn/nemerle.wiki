@@ -12,7 +12,7 @@ using System.Console;
     def tick(x) { WriteLine($"tick $x") }
     def tock(x) { WriteLine($"tock $x") }
     def choose(f, g, h, x) { if (f(x)) g(x) else h(x) }
-    for (mutable i = 0; i < 10; ++i)
+    foreach (i in [0..10])
     {
         // This is like the previous sample, but uses an anonymous lambda expression for 
         // the function that decides whether to tick or tock.
