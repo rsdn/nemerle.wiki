@@ -1,0 +1,78 @@
+Basic type and printf
+
+Category: Arithmetic
+Description: Basic type and printf
+Code:
+
+```nemerle
+using System.Console;
+
+    def _int = 42;
+    def _string = "This is a string";
+    def _char = 'c';
+    def _bool = true;    
+    def hexint = 0x34;
+    def octalint = 0o42;
+    def binaryinteger = 0b101010;
+    def signedbyte = 68 : sbyte;
+    def unsignedbyte = 102 : byte;
+    def smallint = 16 : short;
+    def smalluint = 16 : ushort;
+    def integer = 345l;
+    def usignedint = 345ul;
+    def nativeint = 765 : int;
+    def unsignednativeint = 765 : uint;
+    def _long = 12345678912345789L;
+    def unsignedlong = 12345678912345UL;
+    def float32 = 42.8F;
+    def _float = 42.8;
+
+    WriteLine($"int = $_int");
+    WriteLine($"string = $_string");
+    WriteLine($"char = $_char");
+    WriteLine($"bool = $_bool");    
+    WriteLine($"hex int = $hexint");
+    WriteLine($"HEX INT = $hexint");
+    WriteLine($"oct int = $octalint");
+    WriteLine($"bin int = $binaryinteger");
+    WriteLine($"signed byte = $signedbyte"); 
+    WriteLine($"unsigned byte = $unsignedbyte");
+    WriteLine($"small int = $smallint");
+    WriteLine($"small uint = $smalluint");
+    WriteLine($"int = $integer");
+    WriteLine($"uint = $usignedint");
+    WriteLine($"native int = $nativeint"); 
+    WriteLine($"unsigned native int = $unsignednativeint");
+    WriteLine($"long = $_long");
+    WriteLine($"unsigned long = $unsignedlong");
+    WriteLine($"float = $float32");
+    WriteLine($"double = $_float");
+```
+----
+
+```nemerle
+Execution Result:
+
+int = 42 or 42
+string = This is a string or "This is a string"
+char = c or 'c'
+bool = true or true
+bytearray = [|84uy; 104uy; 105uy; 115uy; 32uy; 105uy; 115uy; 32uy; 97uy; 32uy; 98uy; 121uy;
+  116uy; 101uy; 32uy; 115uy; 116uy; 114uy; 105uy; 110uy; 103uy|]
+hex int = 34 or 52
+HEX INT = 34 or 52
+oct int = 42 or 34
+bin int = 42 or 42
+signed byte = 68y
+unsigned byte = 102uy
+small int = 16s
+small uint = 16us
+int = 345 or 345
+uint = 345 or 345u
+native int = 765n
+unsigned native int = 765un
+long = 12345678912345789 or 12345678912345789L
+unsigned long = 12345678912345UL
+float = 42.800000 or 42.7999992f
+double = 42.800000 or 42.8
+```
