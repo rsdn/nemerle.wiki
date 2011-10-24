@@ -16,7 +16,7 @@ using System.Console;
     
     def choose(f, g, h, x) { if (f(x)) g(x) else h(x) }
     def ticktock = choose(even, tick, tock, _);  // ticktock is a function built out of other functions using 'choose'
-    for (mutable i = 0; i < 10; ++i)     
+    foreach (i in [0..10]) 
        ticktock(i);    
 }
 
