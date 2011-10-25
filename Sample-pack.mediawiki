@@ -9,3 +9,4 @@
 * [[Basic types print]]
 * [[Declaring and calling inner functions sample |Declaring and calling inner functions]]
 * [[Declaring and calling anonymous function lambda expressions]]
+* [[Declaring a simple recursive function]]
