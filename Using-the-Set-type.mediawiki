@@ -1,0 +1,55 @@
+== Using the Set type ==
+
+* Category: Data Types
+* Description: Create a set of particular unicode characters using a Microsoft.FSharp.Collections.Set.
+* Code:
+
+```nemerle
+using Nemerle.Collections;
+using System;
+using System.Console;
+
+def SampleSet1()
+{
+  def data = "The quick brown fox jumps over the lazy dog";
+  def set = Set();
+  def set = set.ReplaceRange(data.ToCharArray());
+  set.Iter(x => WriteLine($"Char : '$x'"));
+  _ = ReadLine();
+}
+    
+SampleSet1()
+```
+  
+```nemerle
+Execution Result:
+
+Char : ' '
+Char : 'T'
+Char : 'a'
+Char : 'b'
+Char : 'c'
+Char : 'd'
+Char : 'e'
+Char : 'f'
+Char : 'g'
+Char : 'h'
+Char : 'i'
+Char : 'j'
+Char : 'k'
+Char : 'l'
+Char : 'm'
+Char : 'n'
+Char : 'o'
+Char : 'p'
+Char : 'q'
+Char : 'r'
+Char : 's'
+Char : 't'
+Char : 'u'
+Char : 'v'
+Char : 'w'
+Char : 'x'
+Char : 'y'
+Char : 'z'
+```
