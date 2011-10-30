@@ -51,13 +51,12 @@ using System.Console;
     
     WriteLine($"splice integer operations = $(integer * 210 + 1)");
     WriteLine($"list = ..$lst");
-    WriteLine($<#list = ..$(lst; ";")#>);
-    WriteLine($<#list = ..$(lst; ";"; x => $"x * 2 = $(x * 2)")#>);
-
+    WriteLine($<#list with delimiter = ..$(lst; ";")#>);
+    WriteLine($<#list with operations = ..$(lst; "; "; x => $"x * 2 = $(x * 2)")#>);
 ```
 ----
 
-Execution Result:
+* Execution Result:
 ```nemerle
 int = 53
 string = This is a string
