@@ -11,3 +11,4 @@
 * [[Declaring and calling anonymous function lambda expressions]]
 * [[Declaring a simple recursive function]]
 * [[Using the Set type]]
+* [[Using the Map type]]
