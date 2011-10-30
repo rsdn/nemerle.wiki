@@ -11,7 +11,7 @@ using System.Console;
 
 def SampleSet1()
 {
-  def data = "The big brown bird flying over the moon";
+  def data = "The big black bird flying over the moon";
   def set = Set();
   def set = set.ReplaceRange(data.ToCharArray());
   set.Iter(x => WriteLine($"Char : '$x'"));
