@@ -7,7 +7,7 @@
 ```nemerle
 def SampleRec1()
 {
-    def fib(n) { if (n < 2) 1 else fib(n-1) + fib(n-2) }
+    def fib(n) { if (n < 2) 1 else fib(n - 1) + fib(n - 2) }
     foreach (i in $[0..10])
         WriteLine($"fib $i = {0}", fib(i))
 }
