@@ -11,11 +11,10 @@ using System.Console;
 
 def SampleSet1()
 {
-  def data = "The quick brown fox jumps over the lazy dog";
+  def data = "The big brown bird flying over the moon";
   def set = Set();
   def set = set.ReplaceRange(data.ToCharArray());
   set.Iter(x => WriteLine($"Char : '$x'"));
-  _ = ReadLine();
 }
     
 SampleSet1()
