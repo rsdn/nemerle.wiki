@@ -5,6 +5,9 @@
 * Code:
 
 ```nemerle
+using System.Console;
+using Nemerle.Collections;
+
     def data = "The big black bird flying over the moon";
 
     def generate(i, map)
