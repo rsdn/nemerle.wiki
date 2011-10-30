@@ -7,7 +7,6 @@
 ```nemerle
 using System.Console;
 
-
     def _int = 53;
     def _string = "This is a string";
     def _char = 'e';
@@ -27,7 +26,8 @@ using System.Console;
     def unsignedlong = 12345678912345UL;
     def float32 = 12.8F;
     def _float = 552.8;
-
+    def lst = [1, 2, 3];
+    
     WriteLine($"int = $_int");
     WriteLine($"string = $_string");
     WriteLine($"char = $_char");
@@ -48,6 +48,12 @@ using System.Console;
     WriteLine($"unsigned long = $unsignedlong");
     WriteLine($"float = $float32");
     WriteLine($"double = $_float");
+    
+    WriteLine($"splice integer operations = $(integer * 210 + 1)");
+    WriteLine($"list = ..$lst");
+    WriteLine($<#list = ..$(lst; ";")#>);
+    WriteLine($<#list = ..$(lst; ";"; x => $"x * 2 = $(x * 2)")#>);
+
 ```
 ----
 
@@ -73,4 +79,8 @@ long = 12345678912345789
 unsigned long = 12345678912345
 float = 12,8
 double = 552,8
+splice integer operations = 74131
+list = 1, 2, 3
+list with delimiter = 1;2;3
+list with operations = x * 2 = 2; x * 2 = 4; x * 2 = 6
 ```
