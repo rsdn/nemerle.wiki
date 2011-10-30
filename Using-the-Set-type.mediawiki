@@ -1,7 +1,7 @@
 == Using the Set type ==
 
 * Category: Data Types
-* Description: Create a set of particular unicode characters using a Microsoft.FSharp.Collections.Set.
+* Description: Create a set of particular unicode characters using a Nemerle.Collections.Set.
 * Code:
 
 ```nemerle
