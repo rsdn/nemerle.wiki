@@ -13,7 +13,7 @@ using System.Console;
     WriteLine($"i1 = $i1, i2 = $i2");
 
            // Manipulating double-precision (64-bit) floating point numbers
-    def pi1 : float = 3f  + 0.1415f;   // 'float' is an overloaded conversion operator
+    def pi1 = (3  + 0.1415) :> float;   // 'float' is an overloaded conversion operator
     def pi2 = 3 + 0.1415;   // identical - 'double' is a synonym for 'float'
     WriteLine($"pi1 = $pi1, pi2 = $pi2");
   
