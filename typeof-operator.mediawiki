@@ -1,4 +1,4 @@
-# typeof operator
+== typeof operator ==
 
 * Category: Data Types
 * Description: Demostrate how to use typeof operator.
