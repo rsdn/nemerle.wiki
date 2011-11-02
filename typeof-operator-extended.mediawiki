@@ -1,4 +1,4 @@
-== typedefof operator ==
+== Typeof operator extended ==
 
 * Category: Data Types
 * Description: Demostrate how to use typedefof operator to create generic type.
