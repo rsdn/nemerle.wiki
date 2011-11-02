@@ -13,3 +13,4 @@
 * [[Using the Set type]]
 * [[Using the Map type]]
 * [[typeof operator]]
+* [[typeof operator extended]]
