@@ -12,3 +12,4 @@
 * [[Declaring a simple recursive function]]
 * [[Using the Set type]]
 * [[Using the Map type]]
+* [[typeof operator]]
