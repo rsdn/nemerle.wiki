@@ -29,6 +29,7 @@ using System.Console;
     def byteB = 255u  : byte;       // byte 
     def byteC = 0xFFu : byte;       // byte 
     def byteD = 0xFF  : byte;       // byte 
+    def byteE = 42b;                // byte 
     WriteLine($"byteA = $byteA, byteB = $byteB");    
 ```
 
