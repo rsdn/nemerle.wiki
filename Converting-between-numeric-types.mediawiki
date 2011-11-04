@@ -19,8 +19,8 @@ using System.Console;
   
   
     // Manipulating single-precision (32-bit) floating point numbers
-    def f32a = 2.1415f + 1.0f;            // float32 (System.Single)
-    def f32b = 2.1415f + 1 : float;       // float32 - identical 
+    def f32a = 2.1415f + 1.0f;            // float (System.Single)
+    def f32b = 2.1415f + 1 : float;       // float - identical 
     def f32c = 3  + 0.1415f; // there is implicit conversion to float
     WriteLine($"f32a = $f32a, f32b = $f32b, f32c = $f32c");  
   
