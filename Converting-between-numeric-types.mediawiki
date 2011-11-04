@@ -12,16 +12,17 @@ using System.Console;
     def i2 = 3.1415 :> long;
     WriteLine($"i1 = $i1, i2 = $i2");
 
-           // Manipulating double-precision (64-bit) floating point numbers
-    def pi1 = (3  + 0.1415) :> float;   // 'float' is an overloaded conversion operator
-    def pi2 = 3 + 0.1415;   // double number creation example
-    WriteLine($"pi1 = $pi1, pi2 = $pi2");
+           // Manipulating double precision floating point numbers
+    def pi2 = 3 + 0.1415;   // there is implicit conversion to double
+    def pi1 = pi2 :> float;   // 'float' is an overloaded conversion operator
+    WriteLine($"pi1 = $pi1, pi2 = $pi2, pi3 = $pi3");
   
   
     // Manipulating single-precision (32-bit) floating point numbers
     def f32a = 2.1415f + 1.0f;            // float32 (System.Single)
     def f32b = 2.1415f + 1 : float;       // float32 - identical 
-    WriteLine($"f32a = $f32a, f32b = $f32b");  
+    def f32c = 3  + 0.1415f; // there is implicit conversion to float
+    WriteLine($"f32a = $f32a, f32b = $f32b, f32c = $f32c");  
   
     // Manipulating bytes
     def byteA : byte = 3 + 4;       // byte 
