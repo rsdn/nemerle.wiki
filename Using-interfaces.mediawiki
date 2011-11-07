@@ -1,0 +1,124 @@
+== Using interfaces ==
+
+* Category: Defining Types and Functions
+* Description: A longer sample showing how to use interfaces to model 'data' objects such as abstract points. Somewhat contrived, since multiple repreentations of points are unlikely practice, but for larger computational objects maintaining flexibility of representation through using interfaces or function values is often crucial.
+* Code:
+```nemerle
+using System;
+using System.Console;
+
+// interface declaration
+interface IPoint
+{ 
+  X : double {get;set;}
+  Y : double {get;set;}
+}
+
+/// Implementing an interface with a class
+class Point : IPoint
+{
+  public this(x : double, y : double)
+  {
+    X = x;
+    Y = y;
+  }
+
+  public X : double {get;set;}
+  public Y : double {get;set;}
+
+  public override ToString() : string
+  {
+    $"X:$X, Y:$Y"
+  }
+}
+
+/// This interface implementing one function. It represents 
+/// a function from some variable to (X,Y)
+interface ILine
+{
+  Get(_ : double) : IPoint;
+}        
+
+
+/// Implementing an interface with a class
+///
+/// Here a line is specified by gradient/intercept
+class Line : ILine
+{
+  a : double;
+  b : double;
+
+  public this(a : double, b : double) 
+  {
+    this.a = a;
+    this.b = b;
+  }
+
+  Interpol(x : double) : double
+  { 
+    a * x + b 
+  }
+
+  public Get(x : double) : IPoint
+  {
+    Point(x, Interpol(x))
+  }     
+}
+
+/// Implementing an interface with a class.
+///
+/// Here a line is specified by gradient/intercept
+class GradientInterceptLine : ILine
+{
+
+  public this(a : double, b : double) 
+  {
+    this.Gradient = a;
+    this.Intercept = b;
+  }
+
+    // Publish additional properties of the object
+  public Gradient : double {get;set;}
+  public Intercept : double {get;set;}
+  
+  Interpol(x : double) : double
+  { 
+    Gradient * x + Intercept
+  }
+
+  public Get(x : double) : IPoint
+  {
+    Point(x, Interpol(x))
+  }     
+}
+
+module InterfaceSample3 
+{
+  
+Main() : void
+{
+    
+    // This creates an object using constructor
+    def line1 = Line(1.0, 0.344);
+
+    // This creates a similar object
+    def line2 = GradientInterceptLine(2.0, 1.5);
+    def origin =  Point(0.0, 0.0);
+    def point1 = line1.Get(-1.0);
+    def point2 = line2.Get(0.0);
+    def point3 = line2.Get(1.0);
+    
+    WriteLine($"origin = $origin");
+    WriteLine($"point1 = $point1");
+    WriteLine($"point2 = $point2");
+    WriteLine($"point3 = $point3");
+  }
+}
+```
+* Execution Result:
+```nemerle
+origin = X:0, Y:0
+point1 = X:-1, Y:-0,656
+point2 = X:0, Y:1,5
+point3 = X:1, Y:3,5
+```
