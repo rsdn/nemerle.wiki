@@ -62,12 +62,12 @@ interface ILine
 [Record]
 class Line : ILine
 {
-  a : double;
-  b : double;
+  public A : double;
+  public B : double;
 
   public Get(x : double) : IPoint
   {
-    def interpol(x) { a * x + b }
+    def interpol(x) { A * x + B }
 
     Point(x, interpol(x))
   }     
