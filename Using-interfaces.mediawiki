@@ -105,9 +105,8 @@ module InterfaceSample3
   Main() : void
   {
 
-/// Implementing an interface with an object expression.
-///
-/// Here a line is specified by gradient/intercept
+// Implementing an interface with an object expression.
+// Here a line is specified by gradient/intercept
     def ObjectLine(a, c)
     {
       def y(x) { a * x + c } 
