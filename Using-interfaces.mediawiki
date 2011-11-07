@@ -26,6 +26,7 @@ class Point : IPoint
   public X : double {get;set;}
   public Y : double {get;set;}
 
+  // overrides print to string function
   public override ToString() : string
   {
     $"X:$X, Y:$Y"
