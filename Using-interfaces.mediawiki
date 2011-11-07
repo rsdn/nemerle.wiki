@@ -7,21 +7,35 @@
 using System;
 using System.Console;
 
+
 // interface declaration
 interface IPoint
 { 
-  X : double {get;set;}
-  Y : double {get;set;}
+  X : double {get;}
+  Y : double {get;}
 }
 
 /// Implementing an interface with a class
+// use record macro to automatic create initialize constructor
+[Record]
 class Point : IPoint
 {
-  public this(x : double, y : double)
+
+  public X : double {get;}
+  public Y : double {get;}
+
+  // overrides print to string function
+  public override ToString() : string
   {
-    X = x;
-    Y = y;
+    $"X:$X, Y:$Y"
   }
+}
+
+/// Implementing an interface with a class
+// use record macro to automatic create initialize constructor
+[Record]
+class MutablePoint : IPoint
+{
 
   public X : double {get;set;}
   public Y : double {get;set;}
@@ -44,72 +58,65 @@ interface ILine
 /// Implementing an interface with a class
 ///
 /// Here a line is specified by gradient/intercept
+/// use record macro to automatic create initialize constructor
+[Record]
 class Line : ILine
 {
   a : double;
   b : double;
 
-  public this(a : double, b : double) 
-  {
-    this.a = a;
-    this.b = b;
-  }
-
-  Interpol(x : double) : double
-  { 
-    a * x + b 
-  }
-
   public Get(x : double) : IPoint
   {
-    Point(x, Interpol(x))
+    def interpol(x) { a * x + b }
+
+    Point(x, interpol(x))
   }     
 }
 
 /// Implementing an interface with a class.
 ///
 /// Here a line is specified by gradient/intercept
+/// use record macro to automatic create initialize constructor 
+[Record]
 class GradientInterceptLine : ILine
 {
 
-  public this(a : double, b : double) 
-  {
-    this.Gradient = a;
-    this.Intercept = b;
-  }
 
     // Publish additional properties of the object
-  public Gradient : double {get;set;}
-  public Intercept : double {get;set;}
-  
-  Interpol(x : double) : double
-  { 
-    Gradient * x + Intercept
-  }
+  public Gradient : double;
+  public Intercept : double;
 
   public Get(x : double) : IPoint
   {
-    Point(x, Interpol(x))
+    def interpol(x)
+    { 
+      Gradient * x + Intercept
+    }
+
+    Point(x, interpol(x))
   }     
 }
 
 module InterfaceSample3 
 {
-  
-Main() : void
-{
-    
+
+  Main() : void
+  {
+
     // This creates an object using constructor
     def line1 = Line(1.0, 0.344);
 
     // This creates a similar object
     def line2 = GradientInterceptLine(2.0, 1.5);
     def origin =  Point(0.0, 0.0);
+    def origin2 =  MutablePoint(0.5, 1.0); // create mutable point
+    origin2.X += 0.3; // move x coordinate of it
     def point1 = line1.Get(-1.0);
     def point2 = line2.Get(0.0);
     def point3 = line2.Get(1.0);
-    
+
     WriteLine($"origin = $origin");
+    WriteLine($"origin = $origin2");
     WriteLine($"point1 = $point1");
     WriteLine($"point2 = $point2");
     WriteLine($"point3 = $point3");
@@ -119,6 +126,7 @@ Main() : void
 * Execution Result:
 ```nemerle
 origin = X:0, Y:0
+origin2 = X:0,8, Y:1
 point1 = X:-1, Y:-0,656
 point2 = X:0, Y:1,5
 point3 = X:1, Y:3,5
