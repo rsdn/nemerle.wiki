@@ -14,7 +14,7 @@ class TrackedValue[Kind]
 {
   mutable value : Kind; // define private mutable value
 
-  [Accessor] // accessor macro attribute, automatical creates Reads public property for read this field
+  [Accessor] // accessor macro attribute, automatically creates Reads public property for read this field
   [RecordIgnore] 
   mutable reads : int = 0; // define private mutable read counter
   [Accessor] [RecordIgnore] mutable writes : int = 0;
