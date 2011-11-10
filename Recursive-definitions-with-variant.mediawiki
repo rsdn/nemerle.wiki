@@ -11,7 +11,7 @@ using System.Console;
 // define mutually recursive collections with variants  
 variant Connection
 {
-    | Airport {Name : string; Connections : list[Connection];}
+    | Airport { Name : string; Connections : list[Connection]; }
     | None
     
     // prints contents of class
@@ -24,7 +24,7 @@ variant Connection
         | _             => "no connection"
       }
     }
-}   
+}
 
 module RecursiveDefinition
 {
@@ -38,7 +38,6 @@ module RecursiveDefinition
     WriteLine($"$dtw");
     WriteLine($"$sea")   
   }
-  
  }
 ```
 * Execution Result:
