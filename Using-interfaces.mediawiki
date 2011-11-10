@@ -1,8 +1,8 @@
 == Using interfaces ==
 
 * Category: Defining Types and Functions
-* Description: A longer sample showing how to use interfaces to model 'data' objects such as abstract points. Somewhat contrived, since multiple repreentations of points are unlikely practice, but for larger computational objects maintaining flexibility of representation through using interfaces or function values is often crucial.
-* Comment:  For use this example you must include NewObjectMacro.dll reference (from Nemerle program directory)
+* Description: A longer sample showing how to use interfaces to model 'data' objects such as abstract points. Somewhat contrived, since multiple representations of points are unlikely practice, but for larger computational objects maintaining flexibility of representation through using interfaces or function values is often crucial.
+* Comment:  '''For use this example you must include NewObjectMacro.dll reference (from Nemerle program directory)'''
 * Code:
 ```nemerle
 using System;
