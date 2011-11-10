@@ -1,0 +1,54 @@
+== Generic Type ==
+
+* Category: Defining Types and Functions
+* Description: Define a generic type
+* Code:
+```nemerle
+using System;
+using System.Console;
+using Snippets;
+using Nemerle.Utility;
+
+[Record]
+class TrackedValue[Kind]
+{
+  public mutable value : Kind;
+  [Accessor] [RecordIgnore] mutable reads : int = 0;
+  [Accessor] [RecordIgnore] mutable writes : int = 0;
+
+  public Value : Kind
+  {
+    get
+    {
+      reads++;
+      value
+    }
+    set
+    {
+      writes++;
+      this.value = value
+    }
+  }
+  
+  public override ToString() : string
+  {
+    Value.ToString()
+  }
+
+}
+
+module GenericSample1
+{
+  Main() : void
+  {
+      def a = TrackedValue("Hello");
+      def b = TrackedValue(20);
+      def c = TrackedValue(30.0);
+      WriteLine($"$a $b $c")
+  }
+}
+```
+* Execution Result:
+```nemerle
+Hello 20 30 
+```
