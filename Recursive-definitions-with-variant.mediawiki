@@ -1,19 +1,17 @@
-== Mutual Definitions ==
+== Recursive Definitions ==
 
 * Category: Defining Types
-* Description: Variants can be defined simultaneously to give mutually recursive collections of types.
+* Description: Variants can be defined to give recursive collections of types.
+* Link: see [[Mutual definitions with record]] for example of use records as mutual recursive collections
 * Code:
 ```nemerle
 using System;
 using System.Console;
 
-// define mutually recursive collections with variants
-namespace test1
-{
-  
+// define mutually recursive collections with variants  
 variant Connection
 {
-    | Airport {name : string; connections : list[Connection];}
+    | Airport {Name : string; Connections : list[Connection];}
     | None
     
     // prints contents of class
@@ -22,13 +20,13 @@ variant Connection
       match (this)
       {
         // if it contains Airport
-        | Airport(n, c) => $"Airport: name = $n; connections = $c"
+        | Airport(n, c) => $"Airport: Name = $n; Connections = $c"
         | _             => "no connection"
       }
     }
 }   
 
-module MutualDefinition
+module RecursiveDefinition
 {
   Main() : void
   {
@@ -42,7 +40,6 @@ module MutualDefinition
   }
   
  }
-}
 ```
 * Execution Result:
 ```nemerle
