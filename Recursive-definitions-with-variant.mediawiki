@@ -36,7 +36,7 @@ module RecursiveDefinition
     def sea = Connection.Airport("Seattle-Tacoma Intl Airport", connections = [dtw, lax]);
     WriteLine(lax);
     WriteLine(dtw);
-    WriteLine(sea)   
+    WriteLine(sea);
   }
  }
 ```
