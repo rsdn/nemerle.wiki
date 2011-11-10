@@ -17,5 +17,5 @@
 * [[Using interfaces]]
 * [[Upcast and downcast]]
 * [[Generic Type]]
-* [[Mutual Definitions with variant]]
+* [[Mutual definitions with variant]]
 * [[Mutual definitions with records]]
