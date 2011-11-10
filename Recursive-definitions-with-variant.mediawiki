@@ -34,9 +34,9 @@ module RecursiveDefinition
     // using named parameters in contructor
     def dtw = Connection.Airport(name = "Detroit Metro Wayne County", connections = [Connection.None()]);
     def sea = Connection.Airport("Seattle-Tacoma Intl Airport", connections = [dtw, lax]);
-    WriteLine($"$lax");
-    WriteLine($"$dtw");
-    WriteLine($"$sea")   
+    WriteLine(lax);
+    WriteLine(dtw);
+    WriteLine(sea)   
   }
  }
 ```
