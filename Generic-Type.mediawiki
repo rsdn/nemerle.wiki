@@ -12,20 +12,23 @@ using Nemerle.Utility;
 [Record]
 class TrackedValue[Kind]
 {
-  public mutable value : Kind;
-  [Accessor] [RecordIgnore] mutable reads : int = 0;
+  mutable value : Kind; // define private mutable value
+
+  [Accessor] // accessor macro attribute, automatical creates Reads public property for read this field
+  [RecordIgnore] 
+  mutable reads : int = 0; // define private mutable read counter
   [Accessor] [RecordIgnore] mutable writes : int = 0;
 
   public Value : Kind
   {
     get
     {
-      reads++;
+      reads++; 
       value
     }
     set
     {
-      writes++;
+      writes++; // increment counter on each write
       this.value = value
     }
   }
