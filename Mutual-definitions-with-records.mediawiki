@@ -1,8 +1,8 @@
 Mutual Definitions with records
 
-Category: Defining Types
-Link: see [[Recursive definitions with variant]] for example of use variant as recursive collections
-Description: Records can be defined simultaneously to give mutually recursive collections of types.
+* Category: Defining Types
+* Link: see [[Recursive definitions with variant]] for example of use variant as recursive collections
+* Description: Records can be defined simultaneously to give mutually recursive collections of types.
 ```nemerle
 using System;
 using System.Console;
