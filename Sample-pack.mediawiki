@@ -16,3 +16,4 @@
 * [[typeof operator extended]]
 * [[Using interfaces]]
 * [[Upcast and downcast]]
+* [[Generic Type]]
