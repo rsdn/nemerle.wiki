@@ -53,7 +53,7 @@ module MutualDefinition2
 ```
 
 ```nemerle
-Name: Los Angeles Intl Airport; Connections:[no connection]
-Name: Detroit Metro Wayne County; Connections:[no connection]
-Name: Seattle-Tacoma Intl Airport; Connections:[Airport: Name: Detroit Metro Wayne County; Connections:[no connection], Airport: Name: Los Angeles Intl Airport; Connections:[no connection]]
+Name: Los Angeles Intl Airport; Connections: [no connection]
+Name: Detroit Metro Wayne County; Connections: [no connection]
+Name: Seattle-Tacoma Intl Airport; Connections: [Airport: Name: Detroit Metro Wayne County; Connections:[no connection], Airport: Name: Los Angeles Intl Airport; Connections: [no connection]]
 ```
