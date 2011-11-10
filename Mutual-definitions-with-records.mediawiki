@@ -15,10 +15,10 @@ class Airport
   public Name : string;
   public Connections : list[AirportConnection];
   
-    public override ToString() : string
-    {
-        $"Name: $Name; Connections:$Connections"
-    }
+  public override ToString() : string
+  {
+    $"Name: $Name; Connections:$Connections"
+  }
   
 }
 
