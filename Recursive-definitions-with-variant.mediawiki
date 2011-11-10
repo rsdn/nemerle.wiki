@@ -2,7 +2,7 @@
 
 * Category: Defining Types
 * Description: Variants can be defined to give recursive collections of types.
-* Link: see [[Mutual definitions with record]] for example of use records as mutual recursive collections
+* Link: see [[Mutual definitions with records]] for example of use records as mutual recursive collections
 * Code:
 ```nemerle
 using System;
