@@ -7,7 +7,7 @@
 ```nemerle
 using System.Console;
 
-def localFunction1()
+def localFunction()
 {
     def f1(a) { a + 1 }
     def f2 = _ * 10; // partial application of operator "*"
@@ -18,7 +18,7 @@ def localFunction1()
     WriteLine($"is equal $(r == r1)")
 }
 
-localFunction1()
+localFunction()
 ```
 * Execution Result:
 ```nemerle
