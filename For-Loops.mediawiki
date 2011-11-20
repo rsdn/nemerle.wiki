@@ -13,7 +13,7 @@ let SampleForLoop3() =
         printfn ""
 ```
 * Execution Result:
-```nemerle
+```
 0
 1
 2
@@ -123,4 +123,4 @@ let SampleForLoop3() =
  
  
 9
-```    
+```
