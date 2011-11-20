@@ -12,7 +12,7 @@ def SampleForLoop3()
 {
     foreach (i in [0 .. 9])
     {
-        foreach (j in [0 .. i-1])
+        foreach (j in [0 .. i - 1])
             WriteLine(" ");
         foreach (j in [i .. 9])
             WriteLine(j);
