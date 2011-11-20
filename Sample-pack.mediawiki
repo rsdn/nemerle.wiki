@@ -20,3 +20,4 @@
 * [[Recursive definitions with variant]]
 * [[Mutual definitions with records]]
 * [[Define function]]
+* [[Create disposal function]]
