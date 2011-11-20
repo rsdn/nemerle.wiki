@@ -21,3 +21,6 @@
 * [[Mutual definitions with records]]
 * [[Define function]]
 * [[Create disposal function]]
+
+=== For and While Loops ===
+* [[For Loops]]
