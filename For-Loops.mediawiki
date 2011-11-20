@@ -4,13 +4,23 @@
 * Description: Some simple nested 'for' loops
 * Code:
 ```nemerle
-let SampleForLoop3() =
-    for i in 0 .. 9 do 
-        for j = 0 to i-1 do 
-            printfn " "
-        for j = i to 9 do 
-            printfn "%d" j
-        printfn ""
+using System;
+using System.Console;
+using Nemerle;
+
+def SampleForLoop3()
+{
+    foreach (i in [0 .. 9])
+    {
+        foreach (j in [0 .. i-1])
+            WriteLine(" ");
+        foreach (j in [i .. 9])
+            WriteLine(j);
+        WriteLine(" ")
+      }    
+}
+
+SampleForLoop3()
 ```
 * Execution Result:
 ```
