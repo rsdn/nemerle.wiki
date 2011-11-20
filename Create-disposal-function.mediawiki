@@ -1,0 +1,43 @@
+== Create disposal function ==
+
+* Category: Disposal
+* Description: Create disposal function
+* Code:
+```nemerle
+using System;
+using System.Console;
+using Nemerle;
+using Snippets;
+
+def DisposalSample2()
+{
+  def disposed()
+  {
+    WriteLine("disposed")
+  }
+
+  def createDisposable()
+  {
+    newobj 
+    {
+      IDisposable : { Dispose = disposed }
+    }
+  }
+
+  using (createDisposable()) 
+  { 
+    WriteLine("inside") 
+  }
+
+  WriteLine("finished")
+  
+}
+
+DisposalSample2();
+```
+* Execution Result:
+```nemerle
+inside
+disposed
+finished
+```
