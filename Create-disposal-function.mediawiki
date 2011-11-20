@@ -2,6 +2,7 @@
 
 * Category: Disposal
 * Description: Create disposal function
+* Comment:  '''For use this example you must include NewObjectMacro.dll reference (from Nemerle program directory)'''
 * Code:
 ```nemerle
 using System;
@@ -16,18 +17,15 @@ def DisposalSample2()
     WriteLine("disposed")
   }
 
-  def createDisposable()
-  {
-    newobj { IDisposable : { Dispose = disposed } }
-  }
-
-  using (createDisposable()) 
-    WriteLine("inside") 
+  def disposable = newobj { IDisposable : { Dispose = disposed } };
+  
+  using (disposable) 
+    WriteLine("inside");
 
   WriteLine("finished")
 }
 
-DisposalSample2();
+DisposalSample2()
 ```
 * Execution Result:
 ```nemerle
