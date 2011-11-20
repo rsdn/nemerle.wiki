@@ -17,7 +17,7 @@ def SampleForLoop3()
         foreach (j in [i .. 9])
             WriteLine(j);
         WriteLine(" ")
-      }    
+    }    
 }
 
 SampleForLoop3()
