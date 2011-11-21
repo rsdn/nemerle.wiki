@@ -4,7 +4,24 @@
 * Description: Features of foreach macro
 
 ```nemerle
-    def color = [Color.Red(), Color.Specific(70, 128, 100), Color.Blue(), Color.Green()];
+using System;
+using System.Console;
+using Nemerle;
+
+public module Program
+{
+
+  variant Color
+  {
+    | Red
+    | Green
+    | Blue
+    | Specific {r : int; g : int; b : int;}
+  }
+
+  public Main() : void
+  {
+    def color = [Color.Red(), Color.Specific(70, 128, 100), Color.Blue(), Color.Green(), Color.Specific(0, 0, 0), Color.Specific(50, 20, 0)];
 
     foreach (i in color)
       {
@@ -33,6 +50,8 @@
     {
       WriteLine("Near vinous color")
     }    
+  }
+}
 ```
 * Execution result:
 ```
