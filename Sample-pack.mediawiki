@@ -24,3 +24,4 @@
 
 === For and While Loops ===
 * [[For Loops]]
+* [[Foreach features]]
