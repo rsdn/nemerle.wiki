@@ -25,3 +25,5 @@
 === For and While Loops ===
 * [[For Loops]]
 * [[Foreach features]]
+* [[While Loops]]
+* [[Enumerations]]
