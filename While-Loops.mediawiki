@@ -1,0 +1,29 @@
+* Category: For and While Loops
+* Description: A simple 'while' loops that busy-waits until the given time-span has passed
+* Code:
+```nemerle
+def SampleWhileLoop2() 
+{
+    def start = DateTime.Now;
+    def duration = System.TimeSpan.FromMilliseconds(8.0);
+    def diff(a)  { System.DateTime.Now - a }
+    
+    WriteLine("Waiting...");
+
+    // Here's the loop
+    while (diff(start) < duration)
+    {
+        Write(".")
+    }
+    // OK, we're done...
+    def span = diff(start);
+    WriteLine($"\nAttempted to busy-wait 8ms, actually waited $(span.Milliseconds)");
+  }
+  
+SampleWhileLoop2()  
+```
+```
+Waiting...
+.........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+Attempted to busy-wait 8ms, actually waited 8
+```
