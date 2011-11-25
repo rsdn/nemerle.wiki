@@ -26,4 +26,6 @@
 * [[For Loops]]
 * [[Foreach features]]
 * [[While Loops]]
+
+=== Enum, Struct, and Class ===
 * [[Enumerations]]
