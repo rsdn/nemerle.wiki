@@ -3,25 +3,31 @@
 * Description: A simple 'while' loops that busy-waits until the given time-span has passed
 * Code:
 ```nemerle
+using System;
+using System.Console;
+using System.Diagnostics;
+
 def SampleWhileLoop2() 
 {
-    def start = DateTime.Now;
-    def duration = System.TimeSpan.FromMilliseconds(8.0);
-    def diff(a)  { System.DateTime.Now - a }
-    
+    def timer = Stopwatch();
+    def duration = 8;
+    mutable count = 0;
     WriteLine("Waiting...");
-
+    timer.Start();
     // Here's the loop
-    while (diff(start) < duration)
+    while (timer.ElapsedMilliseconds < duration)
     {
-        Write(".")
+        Write(".");
+        count++;
     }
+    timer.Stop();
     // OK, we're done...
-    def span = diff(start);
-    WriteLine($"\nAttempted to busy-wait 8ms, actually waited $(span.Milliseconds)");
+    def span = timer.ElapsedMilliseconds;
+    WriteLine($"\nAttempted to busy-wait 8ms, actually waited '$span'");
+    WriteLine($"Cycle counts for this time '$count' times.");
   }
   
-SampleWhileLoop2()  
+SampleWhileLoop2()
 ```
 * Execution Result:
 ```
