@@ -11,9 +11,9 @@ using Nemerle.Extensions;
 [Record]
 struct StructBox
 {
-  public Width : double;
+  public Width  : double;
   public Height : double;
-  public Depth : double;
+  public Depth  : double;
 
 }
 
