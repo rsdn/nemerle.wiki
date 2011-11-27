@@ -11,10 +11,9 @@ using Nemerle.Extensions;
 [Record]
 struct StructBox
 {
-  public Width  : double;
+  public Width : double;
   public Height : double;
-  public Depth  : double;
-
+  public Depth : double;
 }
 
 [Record]
@@ -24,7 +23,7 @@ struct StructVector2D
   public DX : double;
   public DY : double;
 
-  public Length() : double { Math.Sqrt(DX * DX + DY * DY) }
+  public Length : double { get { Math.Sqrt(DX * DX + DY * DY) } }
 }
 
 def structSample()
@@ -34,9 +33,8 @@ def structSample()
     def v2 = StructVector2D(3.0, 4.0);
 
     WriteLine($"b1.Width = $(b1.Width)"); 
-    WriteLine($"v1.Length = $(v1.Length())");
+    WriteLine($"v1.Length = $(v1.Length)");
     WriteLine($"v1 = v2?\t$(v1 == v2)");
-
   } 
 
 structSample()
