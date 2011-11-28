@@ -1,3 +1,5 @@
+== Beginning ==
+* [[Terms of use, legal notice]]
 == Basic ==
 === Arithmetic ===
 
