@@ -30,3 +30,4 @@
 === Enum, Struct, and Class ===
 * [[Enumerations]]
 * [[Structs]]
+* [[Constructing Classes]]
