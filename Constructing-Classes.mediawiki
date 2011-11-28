@@ -12,14 +12,13 @@ using Nemerle.Utility;
 [Record]
 class Circle 
 {
-  [Accessor]
-  r : double;
+  public radius : double {get;}
 
   public Area : double
   {
     get
     {
-      Math.PI * r * r;
+      Math.PI * radius * radius
     }
   }
 
@@ -37,7 +36,7 @@ class Circle
   
   public override ToString() : string
   {
-    $"a circle with radius $r"
+    $"a circle with radius $radius"
   }
 }   
 
