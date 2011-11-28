@@ -1,4 +1,4 @@
-== Declaring and calling anonymous function lamda expressions ==
+== Declaring and calling anonymous function lambda expressions ==
 
 * Category: Functions
 * Description: Introduction to using lambda expressions
