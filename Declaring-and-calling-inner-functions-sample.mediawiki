@@ -22,10 +22,8 @@ using System.Console;
 
 FunctionSample2();
 ```
-
-Execution Result:
-
-```nemerle
+* Execution Result:
+```
 tick 0
 tock 1
 tick 2
