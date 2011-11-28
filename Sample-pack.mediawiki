@@ -1,5 +1,5 @@
-== Intro ==
-* [[Terms of use, legal notice]]
+==== Intro ====
+** [[Terms of use, legal notice]]
 == Basic ==
 === Arithmetic ===
 
@@ -34,7 +34,8 @@
 * [[Structs]]
 * [[Constructing Classes]]
 
-==== Copyright ====
+----
+* Copyright
 Samples used from '''"F# 3.0 Sample Pack"''' at Codeplex OpenSource Community for non-commercial usage.
 All copyrights and authorship on material this publication based on, is belongs to Microsoft corp. 
 Copyright © 2006-2011 Microsoft Corporation, . All rights reserved. 
