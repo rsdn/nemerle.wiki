@@ -1,4 +1,4 @@
-=== Copyrights ===
+== Copyrights ==
 For simplicity and learning of programming languages, we use samples from "F# 3.0 Sample Pack" at Codeplex OpenSource Community for non-commercial usage. [http://fsharp3sample.codeplex.com]. All copyrights and authorship on material this publication based on, is belongs to Microsoft corp. Copyright © 2006-2011 Microsoft Corporation, . All rights reserved. 
 
 == License ==
@@ -28,4 +28,4 @@ For simplicity and learning of programming languages, we use samples from "F# 3.
   LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
   NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
   SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- ```
+```
