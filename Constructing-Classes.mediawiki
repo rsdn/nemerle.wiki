@@ -20,7 +20,6 @@ class Circle
     get
     {
       Math.PI * r * r;
-    //WriteLine("Initialized a circle with radius %f\n" r
     }
   }
 
