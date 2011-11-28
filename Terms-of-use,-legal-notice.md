@@ -6,4 +6,4 @@ Copyright and autorship for material in Nemerle language belongs to Nemerle Proj
 
 
 == License ==
-see license [https://github.com/rsdn/nemerle/wiki/Terms-of-use,-legal-notice]
+see license [https://github.com/rsdn/nemerle/blob/master/License.rtf]
