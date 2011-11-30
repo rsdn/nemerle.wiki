@@ -35,7 +35,7 @@ def structSample()
     WriteLine($"b1.Width = $(b1.Width)"); 
     WriteLine($"v1.Length = $(v1.Length)");
     WriteLine($"v1 = v2?\t$(v1 == v2)");
-  } 
+} 
 
 structSample()
 ```
