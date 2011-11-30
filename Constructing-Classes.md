@@ -1,5 +1,3 @@
-== Constructing Classes ==
-
 * Category: Defining Types
 * Description: Classes are custom types containing data (known as 'fields'), methods, and properties ( methods without parameters). Classes are reference types and are stored on the Heap. Classes must be constructed and instantiated to use. Unlike C#, no default constructor is provided, one must be defined.
 * Code:
@@ -54,8 +52,7 @@ def ClassesSupport()
     WriteLine($"a $c1, area1 = $area1");
     WriteLine($"a $c2, area2 = $area2");
     WriteLine($"a $c3, area3 = $area3");
-    
-  }
+}
   
 ClassesSupport()
 ```
