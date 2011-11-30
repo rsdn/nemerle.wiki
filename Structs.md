@@ -1,4 +1,4 @@
-== Structs ==
+##  Structs
 
 * Category: Defining Types
 * Description: Structs are lightweight data structures, stored on the Stack. They use value equality comparison.
