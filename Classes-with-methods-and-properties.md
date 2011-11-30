@@ -54,3 +54,6 @@ c2.Area = 31415,9265358979 = Circle = 100
 circumference 31,4159265358979
 
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)

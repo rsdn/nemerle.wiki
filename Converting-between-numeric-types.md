@@ -40,6 +40,5 @@ f32a = 3.1415, f32b = 3.1415
 byteA = 7, byteB = 255
 ```
 
-----
-* Copyright 
-Samples used from "F# 3.0 Sample Pack" ([http://fsharp3sample.codeplex.com/]) at Codeplex OpenSource Community for non-commercial usage. All copyrights and authorship on materials this publication based on, is belongs to Microsoft corp. Copyright &copy; 2006-2011 Microsoft Corporation, . All rights reserved. Copyright and autorship for materials in Nemerle language belongs to Nemerle Project Team. Copyright &copy; 2008-2011 Nemerle Project Team. All rights reserved.
+***
+[Copyright &copy;](Terms of use, legal notice)
