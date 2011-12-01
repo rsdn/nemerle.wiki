@@ -23,10 +23,7 @@ class Builder
   // a current state mutable auto property with private setter
   public CurrentState : BuilderState { get; private set; }
 
-  public Begin() : void
-  {
-    CurrentState = Active
-  }
+  public Begin() : void { CurrentState = Active }
 
   public End() : void
   {
