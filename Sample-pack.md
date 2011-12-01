@@ -43,5 +43,9 @@
 -   [[Define Class]]
 -   [[Define a class with mutable variable]]
 
+## Others
+
+-   [[Basic Using Usage]]
+
 ***
 [Copyright &copy;](Terms of use, legal notice)

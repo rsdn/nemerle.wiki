@@ -1,7 +1,7 @@
-# Basic Use Bindings
+# Basic Using Usage
 
 - Category: Disposal
-- Description: The 'use' binding indicates that the IDisposable.Dispose method should be called on the object at the end of its lexical scope. In this case it closes the file deterministically.
+- Description: The 'using' keyword indicates that the IDisposable.Dispose method should be called on the object at the end of its lexical scope. In this case it closes the file deterministically.
 - Code:
 
 ```nemerle
