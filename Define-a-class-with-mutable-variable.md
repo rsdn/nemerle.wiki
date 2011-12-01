@@ -30,8 +30,8 @@ using System.Console;
 
 	  public End() : void
 	  {
-		// complete the build process...
-		CurrentState = Completed
+		  // complete the build process...
+		  CurrentState = Completed
 	  }
 	}
 
