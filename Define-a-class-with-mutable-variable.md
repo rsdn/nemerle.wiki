@@ -8,40 +8,41 @@
 using System;
 using System.Console;
 
-enum BuilderState
-{
-  | None
-  | Active
-  | Completed
-}
+  enum BuilderState
+  {
+    | None
+    | Active
+    | Completed
+  }
 
-using BuilderState;
+// opens BuilderState enumeration to implicitly access it's internal structure
+  using BuilderState;
 
-	  class Builder
+	class Builder
+	{
+	  // a current state mutable auto property with private setter
+	  public CurrentState : BuilderState { get; private set; }
+
+	  public Begin() : void
 	  {
-	    // a current state mutable auto property with private setter
-	    public CurrentState : BuilderState { get; private set; }
-
-	    public Begin() : void
-	    {
 		  CurrentState = Active
-	    }
-
-	    public End() : void
-	    {
-		  // complete the build process...
-		  CurrentState = Completed
-	    }
 	  }
 
-    def print_state(b) { WriteLine($"current state = $(b.CurrentState)") }
+	  public End() : void
+	  {
+		// complete the build process...
+		CurrentState = Completed
+	  }
+	}
 
-    def b = Builder();
-    print_state(b);
-    b.Begin();
-    print_state(b);
-    b.End();
-    print_state(b);
+  def print_state(b) { WriteLine($"current state = $(b.CurrentState)") }
+
+  def b = Builder();
+  print_state(b);
+  b.Begin();
+  print_state(b);
+  b.End();
+  print_state(b);
 
 ```
 
