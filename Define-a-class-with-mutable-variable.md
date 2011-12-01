@@ -19,20 +19,18 @@ using BuilderState;
 
 class Builder
 {
-  mutable state : BuilderState = None;
-
-  public CurrentState : BuilderState { get { state } }
+  // a current state mutable auto property with private setter
+  public CurrentState : BuilderState { get; private set; }
 
   public Begin() : void
   {
-    state = Active;
+    CurrentState = Active
   }
 
   public End() : void
   {
     // complete the build process...
-    state = Completed;
-
+    CurrentState = Completed
   }
 }
 
@@ -44,12 +42,13 @@ class Builder
     print_state(b);
     b.End();
     print_state(b);
+
 ```
 
 - Execution Result:
 
 ```
-current state = BuilderState+None
-current state = BuilderState+Active
-current state = BuilderState+Completed
+current state = None
+current state = Active
+current state = Completed
 ```
