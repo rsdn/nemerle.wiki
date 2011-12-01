@@ -26,8 +26,8 @@ def nativeint = 7511 : int;
 def unsignednativeint = 7653 : uint;
 def _long = 12345678912345789L;
 def unsignedlong = 12345678912345UL;
-def float32 = 12.8F;
-def _float = 552.8;
+def _float = 12.8F;
+def _double = 552.8;
 def lst = [1, 2, 3];
            
 WriteLine("int = {0:d} or {0}", _int);
@@ -48,8 +48,8 @@ WriteLine($"native int = $nativeint");
 WriteLine($"unsigned native int = $unsignednativeint");
 WriteLine("long = {0:d} or {0}", _long);
 WriteLine($"unsigned long = $unsignedlong");
-WriteLine("float = {0:f} or {0}", float32);
-WriteLine("double = {0:f} or {0}", _float);
+WriteLine("float = {0:f} or {0}", _float);
+WriteLine("double = {0:f} or {0}", _double);
 
 WriteLine($"splice integer operations = $(integer * 210 + 1)");
 WriteLine($"list = ..$lst");
