@@ -7,8 +7,6 @@
 ```nemerle
 using System;
 using System.Console;
-using System.Diagnostics;
-using Nemerle.Assertions;
 
 variant BuilderState
 {
@@ -35,7 +33,6 @@ class Builder
   {
     // complete the build process...
     state = Completed();
-
   }
 }
 
