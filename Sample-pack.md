@@ -41,6 +41,7 @@
 -   [[Constructing Classes]]
 -   [[Classes with methods and properties]]
 -   [[Define Class]]
+-   [[Define a class with mutable variable]]
 
 ***
 [Copyright &copy;](Terms of use, legal notice)
