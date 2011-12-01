@@ -8,31 +8,31 @@
 using System;
 using System.Console;
 
-variant BuilderState
+enum BuilderState
 {
   | None
   | Active
   | Completed
 }
 
-// open type for access its internal structure
 using BuilderState;
 
 class Builder
 {
-  mutable state : BuilderState = None();
+  mutable state : BuilderState = None;
 
   public CurrentState : BuilderState { get { state } }
 
   public Begin() : void
   {
-    state = Active();
+    state = Active;
   }
 
   public End() : void
   {
     // complete the build process...
-    state = Completed();
+    state = Completed;
+
   }
 }
 
