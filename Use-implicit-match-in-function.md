@@ -15,6 +15,7 @@ using System.Console;
 		| NetworkPrinter { name : string; }
 	}
 
+  // opens printer variant to implicitly access it's structure
   using Printer;
 
   def p = Printer0();
