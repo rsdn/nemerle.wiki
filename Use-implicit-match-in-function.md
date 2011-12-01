@@ -1,7 +1,7 @@
 # Use implicit match in function
 
 - Category: Defining Operator
-- Description: Use function keyword
+- Description: Use implicit pattern matching in function
 - Code:
 
 ```nemerle
