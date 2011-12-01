@@ -7,7 +7,6 @@
 -   Code:
 
 ```nemerle
-
 using System.Console;
 
 def _int = 53;
@@ -31,14 +30,14 @@ def float32 = 12.8F;
 def _float = 552.8;
 def lst = [1, 2, 3];
            
-WriteLine($"int = {0:d} or $_int", _int);
-WriteLine($"string = {0:s} or $_string", _string);
-WriteLine($"char = {0:c} or $_char", _char);
-WriteLine($"bool = {0:b} or $_bool", _bool);
-WriteLine($"hex int = {0:x} or $hexint", hexint);
-WriteLine($"HEX INT = {0:X} or $hexint", hexint);
+WriteLine("int = {0:d} or {0}", _int);
+WriteLine("string = {0:s} or {0}", _string);
+WriteLine("char = {0:c} or {0}", _char);
+WriteLine("bool = {0:b} or {0}", _bool);
+WriteLine("hex int = {0:x} or {0}", hexint);
+WriteLine("HEX INT = {0:X} or {0}", hexint);
 WriteLine($"oct int = $octalint", octalint);
-WriteLine($"bin int = {0:d} or $binaryinteger", binaryinteger);
+WriteLine("bin int = {0:d} or {0}", binaryinteger);
 WriteLine($"signed byte = $signedbyte");
 WriteLine($"unsigned byte = $unsignedbyte");
 WriteLine($"small int = $smallint");
@@ -47,16 +46,15 @@ WriteLine($"int = $integer", integer);
 WriteLine($"uint = $usignedint", usignedint);
 WriteLine($"native int = $nativeint"); 
 WriteLine($"unsigned native int = $unsignednativeint");
-WriteLine($"long = {0:d} or $_long", _long);
+WriteLine("long = {0:d} or {0}", _long);
 WriteLine($"unsigned long = $unsignedlong");
-WriteLine($"float = {0:f} or $float32", float32);
-WriteLine($"double = {0:f} or $_float", _float);
+WriteLine("float = {0:f} or {0}", float32);
+WriteLine("double = {0:f} or {0}", _float);
 
 WriteLine($"splice integer operations = $(integer * 210 + 1)");
 WriteLine($"list = ..$lst");
 WriteLine($<#list with delimiter = ..$(lst; ";")#>);
 WriteLine($<#list with operations = ..$(lst; "; "; x => $"x * 2 = $(x * 2)")#>);
-
 ```
 
 -   Execution Result:
