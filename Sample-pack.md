@@ -46,6 +46,8 @@
 ## Others
 
 -   [[Basic 'using' keyword Usage]]
+-   [[Use implicit match in function]]
+
 
 ***
 [Copyright &copy;](Terms of use, legal notice)
