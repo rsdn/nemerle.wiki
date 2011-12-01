@@ -48,7 +48,9 @@ class Builder
     b.End();
     print_state(b);
 ```
+
 - Execution Result:
+
 ```
 current state = BuilderState+None
 current state = BuilderState+Active
