@@ -17,24 +17,24 @@ enum BuilderState
 
 using BuilderState;
 
-class Builder
-{
-  // a current state mutable auto property with private setter
-  public CurrentState : BuilderState { get; private set; }
+	class Builder
+	{
+	  // a current state mutable auto property with private setter
+	  public CurrentState : BuilderState { get; private set; }
 
-  public Begin() : void
-  {
-    CurrentState = Active
-  }
+	  public Begin() : void
+	  {
+		CurrentState = Active
+	  }
 
-  public End() : void
-  {
-    // complete the build process...
-    CurrentState = Completed
-  }
-}
+	  public End() : void
+	  {
+		// complete the build process...
+		CurrentState = Completed
+	  }
+	}
 
-    def print_state(b) {WriteLine($"current state = $(b.CurrentState)")}
+    def print_state(b) { WriteLine($"current state = $(b.CurrentState)") }
 
     def b = Builder();
     print_state(b);

@@ -8,12 +8,12 @@
 using System;
 using System.Console;
 
-variant Printer
-{
-  | Printer0
-  | Printer1
-  | NetworkPrinter {name : string;}
-}
+	variant Printer
+	{
+		| Printer0
+		| Printer1
+		| NetworkPrinter { name : string; }
+	}
 
   using Printer;
 
@@ -22,9 +22,9 @@ variant Printer
   
   def matchResult(p)
   {
-      | Printer0          => "printer 0"
-      | Printer1          => "printer 1"
-      | NetworkPrinter(n) => $"network printer $n"
+    | Printer0          => "printer 0"
+    | Printer1          => "printer 1"
+    | NetworkPrinter(n) => $"network printer $n"
   }
 
   WriteLine(matchResult(p));
