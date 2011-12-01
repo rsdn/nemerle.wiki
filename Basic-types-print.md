@@ -61,32 +61,31 @@ WriteLine($<#list with operations = ..$(lst; "; "; x => $"x * 2 = $(x * 2)")#>);
 
 -   Execution Result:
 
-```nemerle
- 
-int = 53
-string = This is a string 
-char = e 
-bool = True
-hex int = 99 
-HEX INT = 99 
-oct int = 10 
-bin int = 54 
+```
+int = 53 or 53
+string = This is a string or This is a string
+char = e or e
+bool = True or True
+hex int = 63 or 99
+HEX INT = 63 or 99
+oct int = 10
+bin int = 54 or 54
 signed byte = 81
-unsigned byte = 122 
-small int = 63 
-small uint = 61 
-int = 353 
+unsigned byte = 122
+small int = 63
+small uint = 61
+int = 353
 uint = 351
-native int = 7511 
-unsigned native int = 7653 
-long = 12345678912345789
-unsigned long = 12345678912345 
-float = 12,8 
-double = 552,8 
-splice integer operations = 74131 
-list = 1, 2, 3 
+native int = 7511
+unsigned native int = 7653
+long = 12345678912345789 or 12345678912345789
+unsigned long = 12345678912345
+float = 12,80 or 12,8
+double = 552,80 or 552,8
+splice integer operations = 74131
+list = 1, 2, 3
 list with delimiter = 1;2;3
-list with operations = x \* 2 = 2; x \* 2 = 4; x \* 2 = 6 
+list with operations = x * 2 = 2; x * 2 = 4; x * 2 = 6
 ```
 
 ***
