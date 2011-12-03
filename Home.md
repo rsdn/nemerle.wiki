@@ -25,7 +25,6 @@
 ***[http://nemerle.org/doc/Nemerle.Extensions.html Nemerle.Extensions]
 ***[http://nemerle.org/doc/Nemerle.Utility.html Nemerle.Utility]
 ** Macro library
-*** [[$-strings]]
 *** [[Accessor macros]]
 *** [[Design by contract macros]]
 *** [[Design patterns]]
