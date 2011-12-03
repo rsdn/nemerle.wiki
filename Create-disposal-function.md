@@ -16,19 +16,13 @@
 
 def DisposalSample2() 
 {
-
-    def disposed()
-    {
-    WriteLine("disposed")
-    }
-
+    def disposed() { WriteLine("disposed") }
     def disposable = newobj { IDisposable : { Dispose = disposed } };
          
     using (disposable) 
     WriteLine("inside");
 
     WriteLine("finished")
-
 }
 
 DisposalSample2() 
