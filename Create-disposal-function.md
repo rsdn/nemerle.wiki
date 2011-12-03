@@ -20,9 +20,9 @@ def DisposalSample2()
     def disposable = newobj { IDisposable : { Dispose = disposed } };
          
     using (disposable) 
-    WriteLine("inside");
+      WriteLine("inside");
 
-    WriteLine("finished")
+    WriteLine("finished");
 }
 
 DisposalSample2() 
