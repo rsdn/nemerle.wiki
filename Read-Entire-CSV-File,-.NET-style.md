@@ -3,7 +3,6 @@
 - Category: Input/Output
 - Description: Read an entire text file as a string using .NET I/O utilities and abstractions.
 - Code:
-
 ```nemerle
 using System;
 using System.Console;
