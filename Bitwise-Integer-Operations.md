@@ -46,3 +46,6 @@ x6 = 0x0000000012340000
 x6u = 0x0000a0a000000000
 x7 = 0x11
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)

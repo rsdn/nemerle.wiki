@@ -24,3 +24,6 @@ foreach (l in linesSplitIntoWords)
 Desmond,  Barrow,  Market Place,  2
 Molly,  Singer,  Band,  12
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)
