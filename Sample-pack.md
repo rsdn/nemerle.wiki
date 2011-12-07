@@ -47,7 +47,8 @@
 
 -   [[Basic 'using' keyword Usage]]
 -   [[Use implicit match in function]]
-
+-   [[Read Entire CSV File, .NET-style]]
+-   [[Bitwise Integer Operations]]
 
 ***
 [Copyright &copy;](Terms of use, legal notice)
