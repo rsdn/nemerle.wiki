@@ -50,5 +50,12 @@
 -   [[Read Entire CSV File, .NET-style]]
 -   [[Bitwise Integer Operations]]
 
+## Exceptions
+-   [[Using KeyNotFoundException and exception patterns]]
+-   [[Using ArgumentException and exception patterns]]
+
+## Array and Sequence:
+-   [[Basic Array Construction]]
+
 ***
 [Copyright &copy;](Terms of use, legal notice)
