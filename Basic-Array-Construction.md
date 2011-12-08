@@ -23,3 +23,6 @@ emptyA =
 nsmallNumsA = 1, 2, 3
 nemptyA2 = 0, 0, 0, 0, 0
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)

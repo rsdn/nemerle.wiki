@@ -36,3 +36,6 @@ About to raise an exception...
 Caught a 'AssertionException' exception: Nemerle.Core.AssertionException: assertion failed in file C:\Users\Alexander\AppData\Local\Temp\tmp373B.tmp, line 13: it's not Monday
    в tmp373B.Main()
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)

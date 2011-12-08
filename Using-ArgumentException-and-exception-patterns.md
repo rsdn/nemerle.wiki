@@ -36,3 +36,6 @@ About to raise an ArgumentException exception...
 Caught an ApplicationException, e.Message = System.ApplicationException: Hey, it's not Tuesday...
    в tmpB1DA.Main()
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)
