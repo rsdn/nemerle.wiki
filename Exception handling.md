@@ -9,20 +9,20 @@ using System;
 using System.Console;
 using System.IO;
 
-  try 
-  {
-      WriteLine("About to raise an ArgumentException exception...");
-      if (DateTime.Now.DayOfWeek == DayOfWeek.Tuesday)
-          throw System.ArgumentException("Not today, it's Tuesday")
-      else 
-          throw System.ApplicationException("Hey, it's not Tuesday...")
-  }
-  catch
-  {
-      | e is System.ArgumentException    => WriteLine($"Caught an ArgumentException, e.Message = $e")
-      | e is System.ApplicationException => WriteLine($"Caught an ApplicationException, e.Message = $e")
-      | _                                => WriteLine("Some other exception was caught")
-  }
+try 
+{
+    WriteLine("About to raise an ArgumentException exception...");
+    if (DateTime.Now.DayOfWeek == DayOfWeek.Tuesday)
+        throw System.ArgumentException("Not today, it's Tuesday")
+    else 
+        throw System.ApplicationException("Hey, it's not Tuesday...")
+}
+catch
+{
+    | e is System.ArgumentException    => WriteLine($"Caught an ArgumentException, e.Message = $e")
+    | e is System.ApplicationException => WriteLine($"Caught an ApplicationException, e.Message = $e")
+    | _                                => WriteLine("Some other exception was caught")
+}
 ```
 - Execution Result (in case of Tuesday):
 ```
