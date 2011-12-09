@@ -1,4 +1,4 @@
-# Using ArgumentException and exception patterns
+# Exception handling
 
 - Category: Exceptions
 - Description: Raising an 'ArgumentException' exception, and filtering for .NET exceptions
@@ -27,14 +27,12 @@ using System.IO;
 - Execution Result (in case of Tuesday):
 ```
 About to raise an ArgumentException exception...
-Caught an ArgumentException, e.Message = System.ArgumentException: Not today, it's Tuesday
-   в tmp9A17.Main()
+Caught an ArgumentException, e.Message = Not today, it's Tuesday
 ```
 - Execution Result (in other cases):
 ```
 About to raise an ArgumentException exception...
-Caught an ApplicationException, e.Message = System.ApplicationException: Hey, it's not Tuesday...
-   в tmpB1DA.Main()
+Caught an ApplicationException, e.Message = Hey, it's not Tuesday...
 ```
 
 ***
