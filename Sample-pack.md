@@ -52,7 +52,7 @@
 
 ## Exceptions
 -   [[Using KeyNotFoundException and exception patterns]]
--   [[Using ArgumentException and exception patterns]]
+-   [[Exception handling]]
 
 ## Array and Sequence:
 -   [[Basic Array Construction]]

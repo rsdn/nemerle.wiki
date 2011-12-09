@@ -9,13 +9,13 @@ using System.Console;
 using Nemerle;
 using Nemerle.Collections;
 
-    def emptyA : array[int]  = array[];
-    def smallNumsA           = array[1, 2, 3];
-    def emptyA2 : array[int] = array(5);
+def emptyA : array[int]  = array[];
+def smallNumsA           = array[1, 2, 3];
+def emptyA2 : array[int] = array(5);
     
-    WriteLine($"emptyA = ..$emptyA");
-    WriteLine($"nsmallNumsA = ..$smallNumsA");
-    WriteLine($"nemptyA2 = ..$emptyA2");
+WriteLine($"emptyA = ..$emptyA");
+WriteLine($"nsmallNumsA = ..$smallNumsA");
+WriteLine($"nemptyA2 = ..$emptyA2");
 ```
 - Execution Result:
 ```
