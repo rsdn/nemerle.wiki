@@ -8,10 +8,9 @@ Nemerle language. Many of samples will be recreated in original way.
 
 # Copyrights
 
-All copyrights and authorship on material this publication based on, is
-belongs to Microsoft corp. Copyright © 2006-2011 Microsoft Corporation,
+All copyrights and authorship on material this publication based on, belongs to Microsoft corp. Copyright © 2006-2011 Microsoft Corporation,
 . All rights reserved. Copyright and autorship for material in Nemerle
-language belongs to Nemerle Project Team. Copyright © 2008-2011 Nemerle
+language, belongs to Nemerle Project Team. Copyright © 2008-2011 Nemerle
 Project Team. All rights reserved.
 
 # License
