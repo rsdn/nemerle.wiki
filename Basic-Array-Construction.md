@@ -4,24 +4,24 @@
 - Description: This sample demonstrates basic array construction.
 - Code:
 ```
-using System;
-using System.Console;
-using Nemerle;
-using Nemerle.Collections;
+def emptyArray1              = array(0) : array[long];
+def emptyArray2 : array[int] = array(0);
+def smallNums                = array[1, 2, 3];
+def notInitializedArray      = array(5); // type inferred from usage
 
-def emptyA : array[int]  = array[];
-def smallNumsA           = array[1, 2, 3];
-def emptyA2 : array[int] = array(5);
+notInitializedArray[2]  = 42;
     
-WriteLine($"emptyA = ..$emptyA");
-WriteLine($"nsmallNumsA = ..$smallNumsA");
-WriteLine($"nemptyA2 = ..$emptyA2");
+WriteLine($"emptyArray1          = '..$emptyArray1'");
+WriteLine($"emptyArray2          = '..$emptyArray2'");
+WriteLine($"nsmallNums           = '..$smallNums'");
+WriteLine($"nnotInitializedArray = '..$notInitializedArray'");
 ```
 - Execution Result:
 ```
-emptyA = 
-nsmallNumsA = 1, 2, 3
-nemptyA2 = 0, 0, 0, 0, 0
+emptyArray1          = ''
+emptyArray2          = ''
+nsmallNums           = '1, 2, 3'
+nnotInitializedArray = '0, 0, 42, 0, 0'
 ```
 
 ***
