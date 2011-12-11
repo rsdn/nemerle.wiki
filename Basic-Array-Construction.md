@@ -4,6 +4,8 @@
 - Description: This sample demonstrates basic array construction.
 - Code:
 ```
+using System.Console;
+
 def emptyArray1              = array(0) : array[long];
 def emptyArray2 : array[int] = array(0);
 def smallNums                = array[1, 2, 3];
