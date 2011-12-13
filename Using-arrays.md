@@ -52,3 +52,6 @@ Number of 'X' characters = 1
 Number of 'Y' characters = 1
 Number of 'Z' characters = 1
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)
