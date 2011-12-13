@@ -17,7 +17,7 @@ foreach (i in [0 .. data.Length - 1])
   {
       def v = tab[c];
       def _ = tab.Remove(c);
-      tab.Add(c, v+1);
+      tab.Add(c, v + 1);
   }
   else tab.Add(c, 1);
 }
