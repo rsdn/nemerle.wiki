@@ -8,20 +8,21 @@ using System;
 using System.Console;
 using System.Collections.Generic;
 
-    def tab = Dictionary(30);
-    def data = "The quick brown fox jumps over the lazy dog";
-    foreach (i in [0 .. data.Length - 1])
-    {
-        def c = data.Chars[i];
-        if (tab.ContainsKey(c)) 
-        {
-            def v = tab[c];
-            def _ = tab.Remove(c);
-            tab.Add(c, v+1);
-        }
-        else tab.Add(c, 1);
-    }
-    foreach (KeyValuePair where (Key = k, Value = v) in tab) WriteLine($"Number of '$k' characters = $v");
+def tab = Dictionary(30);
+def data = "The quick brown fox jumps over the lazy dog";
+foreach (i in [0 .. data.Length - 1])
+{
+  def c = data.Chars[i];
+  if (tab.ContainsKey(c))
+  {
+      def v = tab[c];
+      def _ = tab.Remove(c);
+      tab.Add(c, v+1);
+  }
+  else tab.Add(c, 1);
+}
+
+foreach (KeyValuePair where (Key = k, Value = v) in tab) WriteLine($"Number of '$k' characters = $v");
 ```
 
 ***
@@ -56,3 +57,6 @@ Number of 'y' characters = 1
 Number of 'd' characters = 1
 Number of 'g' characters = 1
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)
