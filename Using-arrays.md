@@ -4,24 +4,16 @@
 - Description: Create a histogram of the occurrences of particular letters
 - Code:
 ```nemerle
-using System;
 using System.Console;
 
-def numLetters = 26;
-def results = array(numLetters);
-def data = "The quick brown fox jumps over the lazy dog";
-foreach (i in [0 .. data.Length - 1])
-{
-  def c = data.Chars[i];
-  def c = Char.ToUpper(c);
-  when (c >= 'A' && c <= 'Z')
-  {
-      def i = c : int - 'A';
-      results[i] = results[i] + 1;
-  }
-}
-foreach (i in [0 .. numLetters - 1]) 
-  WriteLine($"Number of '$(('A' : int + i) :> char)' characters = $(results[i])");
+def results    = array('Z' + 1 - 'A') : array[int];
+def data       = "The quick brown fox jumps over the lazy dog";
+
+foreach (c when c >= 'A' && c <= 'Z' in data.ToUpper() with i)
+  results[c : int - 'A']++;
+    
+foreach (c in ['A' .. 'Z']) 
+  WriteLine($"Number of '$c' characters = $(results[c - 'A' : int])");
 ```
 Execution Result:
 ```
