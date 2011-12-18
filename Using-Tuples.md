@@ -12,7 +12,7 @@ def data = (1, 2, 3); // type od "data": int * int * int
 WriteLine($"data = $data");
 def f(a, b, c)  { (a + b, b + c, c + a) } // function type: int * int * int -> int * int * int
     
-def result = f(f(f(data)));
+def result = f(f(f(data))); // pass tuple as function arguments
 WriteLine($"result = $result");
 def (r1, r2, r3) = result;
 WriteLine($"r1 = $r1, r2 = $r2, r3 = $r3");
