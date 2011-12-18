@@ -9,7 +9,7 @@ using System.Console;
 using Nemerle;
 using Nemerle.Collections;
 
-def tupleToList(tuple)
+def tupleToList[T](tuple : T)
 {
   tuple.GetType().GetFields().MapToList(_.GetValue(tuple))
 }
