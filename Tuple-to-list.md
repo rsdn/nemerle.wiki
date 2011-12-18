@@ -9,14 +9,20 @@ using System.Console;
 using Nemerle;
 using Nemerle.Collections;
 
-def tupleToList[T](tuple : T)
+def tupleToList[T](t : T)
 {
-  typeof(T).GetFields().MapToList(_.GetValue(tuple))
+  def type = typeof(T);
+  if (type.FullName.StartsWith("Nemerle.Builtins.Tuple"))
+  {
+    Some(type.GetFields().MapToList(_.GetValue(t)))
+  } else None()
 }
 
-def tuple = (1, 2, 3, 4);
-def result = tupleToList(tuple);
-WriteLine(result)
+match (tupleToList(1, 2, 3, 4))
+{
+  | Some(x) => WriteLine(x)
+  | _       => WriteLine("no element")
+}
 ```
 - Execution Result:
 ```
