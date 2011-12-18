@@ -58,6 +58,7 @@
 -   [[Basic Array Construction]]
 -   [[Using System.Collections.Generic.Dictionary]]
 -   [[Using arrays]]
+-   [[Using Tuples]]
 
 ***
 [Copyright &copy;](Terms of use, legal notice)

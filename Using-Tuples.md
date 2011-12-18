@@ -26,3 +26,6 @@ res = (17, 16, 15)
 r1 = 17, r2 = 16, r3 = 15
 r4 = 33, r5 = 31, r6 = 32
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)
