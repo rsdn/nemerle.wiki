@@ -11,7 +11,7 @@ using Nemerle.Collections;
 
 def tupleToList[T](tuple : T)
 {
-  tuple.GetType().GetFields().MapToList(_.GetValue(tuple))
+  typeof(T).GetFields().MapToList(_.GetValue(tuple))
 }
 
 def tuple = (1, 2, 3, 4);
