@@ -9,13 +9,14 @@ using System.Console;
 using Nemerle;
 using Nemerle.Collections;
 
-def tupleToList(t)
+def tupleToList(tuple)
 {
-  t.GetType().GetFields().MapToList(_.GetValue(t))
+  tuple.GetType().GetFields().MapToList(_.GetValue(tuple))
 }
 
-def r = tupleToList(1, 2, 3, 4);
-WriteLine(r)
+def tuple = (1, 2, 3, 4);
+def result = tupleToList(tuple);
+WriteLine(result)
 ```
 - Execution Result:
 ```
