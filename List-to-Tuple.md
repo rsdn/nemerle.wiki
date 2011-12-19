@@ -10,9 +10,8 @@ using System.Console;
 
 def listToTuple(lst)
 {
-  def pars = lst.MapToArray(x => x.GetType());
   def type = Type.GetType($"Nemerle.Builtins.Tuple`$(lst.Length), Nemerle");
-  def type = type.MakeGenericType(pars);
+  def type = type.MakeGenericType(lst.MapToArray(_.GetType()));
   Activator.CreateInstance(type, lst.ToArray());
 }
 
