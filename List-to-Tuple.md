@@ -23,3 +23,6 @@ WriteLine(result)
 ```
 (1, 2, 3, 4)
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)

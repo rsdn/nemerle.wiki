@@ -60,6 +60,7 @@
 -   [[Using arrays]]
 -   [[Using Tuples]]
 -   [[Tuple to list]]
+-   [[List to Tuple]]
 
 ***
 [Copyright &copy;](Terms of use, legal notice)
