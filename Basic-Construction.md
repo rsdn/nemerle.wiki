@@ -24,7 +24,13 @@ def seq = Enumerable.Range(1, 5);
 def squaresSeq = comp enumerable { foreach (i in seq) yield i * i; }
     
 // Another sequence expression example
-def getDirs(dir) { comp enumerable { foreach (folder in System.IO.Directory.GetDirectories(dir)) yield folder } }
+def getDirs(dir) 
+{ 
+  comp enumerable 
+  { 
+    foreach (folder in System.IO.Directory.GetDirectories(dir)) yield folder 
+  } 
+}
     
 WriteLine($"emptySeq = ..$emptySeq");
 WriteLine($"simpleSeq = ..$simpleSeq" );
