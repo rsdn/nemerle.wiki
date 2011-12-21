@@ -61,6 +61,7 @@
 -   [[Using Tuples]]
 -   [[Tuple to list]]
 -   [[List to Tuple]]
+-   [[Basic Construction]]
 
 ***
 [Copyright &copy;](Terms of use, legal notice)
