@@ -1,4 +1,4 @@
-[<< Back to Reference Manual.](wiki/reference)
+[<< Back to Reference Manual.](Reference Manual)
 
 The semantics of attributes is the same as in C\#, except for the
 `mutable` attribute, meaning lack of `readonly` on fields.
