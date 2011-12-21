@@ -21,7 +21,7 @@ def simpleSeq = Enumerable.Range(1, 50);
 
 def seq = Enumerable.Range(1, 5);
 // Create a sequence using a sequence expression
-def squaresSeq = comp enumerable { foreach (i in seq) yield i * i; }
+def squaresSeq = comp enumerable { foreach (i in seq) yield i * i }
     
 // Another sequence expression example
 def getDirs(dir) 
