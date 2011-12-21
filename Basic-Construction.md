@@ -2,7 +2,7 @@
 
 - Category: Sequences
 - Description: This sample demonstrates basic sequence construction.
-- Comment: **You must include ComputationExpressions.dll and ComputationExpressions.Macros.dll references from Nemerle distribution to project**
+- Comment: **For use this example you must include ComputationExpressions.dll and ComputationExpressions.Macros.dll references (from Nemerle program directory) **
 - Code:
 ```nemerle
 using System;

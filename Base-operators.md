@@ -10,7 +10,7 @@
 
 -   “!” — not
 
--   “\~{}” — bitwise XOR. The \~{} operator performs a bitwise
+-   “~” — bitwise XOR. The ~ operator performs a bitwise
     complement operation on its operand, which has the effect of
     reversing each bit.
 
