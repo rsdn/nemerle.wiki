@@ -27,9 +27,9 @@ You can also omit the name, in which case the property name will be
 based on the field name. The name will be capitalized, and underscores
 removed:
 
--   'some_field' is changed to `SomeField`
+-   `some_field` is changed to `SomeField`
 
--   '_my_longer_property' becomes `MyLongerProperty`
+-   `_my_longer_property` becomes `MyLongerProperty`
 
 This helps make property names more uniform and readable.
 
