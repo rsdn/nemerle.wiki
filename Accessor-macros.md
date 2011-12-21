@@ -9,7 +9,7 @@ When writing classes, you very often need to write code like:
  {
    get { some_field }
  } 
- ```
+```
 
 You can automate this common pattern using the `Accessor` macro:
 
@@ -27,9 +27,9 @@ You can also omit the name, in which case the property name will be
 based on the field name. The name will be capitalized, and underscores
 removed:
 
--   {some_field} is changed to `SomeField`
+-   'some_field' is changed to `SomeField`
 
--   {_my_longer_property} becomes `MyLongerProperty`
+-   '_my_longer_property' becomes `MyLongerProperty`
 
 This helps make property names more uniform and readable.
 
@@ -71,7 +71,7 @@ public SomeField : int
 Flags can be combined:
 
 ```nemerle
- [Accessor(SomeField, flags = Internal | WantSetter)]
+[Accessor(SomeField, flags = Internal | WantSetter)]
 mutable some_field : int; 
 ```
 
@@ -123,7 +123,8 @@ this stuff to be exposed via boolean properties. For example:
 
          // same for Kopytko and DeepThought
 
-} ```
+} 
+```
 
 There is `FlagAccessor` macro to automate this:
 
