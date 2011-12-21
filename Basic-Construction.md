@@ -11,6 +11,7 @@ using Nemerle;
 using Nemerle.Collections;
 using Nemerle.ComputationExpressions;
 using System.Linq;
+using System.IO.Directory;
 
   // Create an empty sequence
 def emptySeq = Enumerable.Empty.[int]();
@@ -28,7 +29,7 @@ def getDirs(dir)
 { 
   comp enumerable 
   { 
-    foreach (folder in System.IO.Directory.GetDirectories(dir)) yield folder 
+    foreach (folder in GetDirectories(dir)) yield folder 
   } 
 }
     
