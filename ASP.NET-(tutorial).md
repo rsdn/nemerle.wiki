@@ -69,7 +69,7 @@ Now you can create *test.aspx* with following content:
 And everything should work fine. This scenario was tested with xsp and
 mod\_mono on mono 1.1.6, please let us know how it works on MS.NET +
 IIS.\
-[update from 07.08.2006](K-Liss:) I made it work under IIS + MS.NET, but
+update from 07.08.2006 I made it work under IIS + MS.NET, but
 not exact abovementioned code. I failed to make it recognize <asp:\* \>
 tags. I guess, some additional work is needed.
 
