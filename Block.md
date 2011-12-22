@@ -7,12 +7,9 @@ any comments.
 
 The block construct looks like this: 
 ```nemerle
- foo: 
- {
-
-         ...
-         ...
-
+ foo: {
+   ...
+   ...
  } 
 ```
 
@@ -24,13 +21,13 @@ returning value passed to the label.
 
 For example: 
 ```nemerle
- def x = foo: 
-		 {
+ def x = 
+   foo: {
         when (some_cond)
             foo (3);
         qux ();
         42
-      };
+   };
 
 ```
 
@@ -72,12 +69,12 @@ simulates the following C\# code:
 int foo() 
 {
 
-    if (some_cond)
-    return 42;
+  if (some_cond)
+  return 42;
 
-    do_some_stuff();
+  do_some_stuff();
 
-    return 33;
+  return 33;
 
 } 
 ```
@@ -101,12 +98,10 @@ simulates:
 ```csharp 
 while (cond) 
 {
+  if (some_cond)
+  break;
 
-    if (some_cond)
-    break;
-
-    some_stuff();
-
+  some_stuff();
 } 
 ```
 
@@ -115,7 +110,6 @@ possible to return some more meaningful value:
 
 ```nemerle
  def has_negative =
-
          res:
          {
            foreach (elem in some_collection)
@@ -142,32 +136,32 @@ importing the Nemerle.Imperative namespace, you have access to regular
 def foo1 (x) 
 {
 
-         when (x > 3)
-           return x * 17;
+  when (x > 3)
+    return x * 17;
 
-         mutable y = x;
+  mutable y = x;
          
-         while (y > 0)
-         {
-           when (y % 33 == 0)
-             continue;
+  while (y > 0)
+  {
+    when (y % 33 == 0)
+      continue;
 
-           when (some_cond)
-             break;
+    when (some_cond)
+      break;
 
-           when (some_other_cond)
-             return y;
-         }
+    when (some_other_cond)
+      return y;
+  }
 
 }
 
 def foo2 () 
 {
 
-         when (some_cond)
-           return;
+  when (some_cond)
+    return;
 
-         foo1 (3);
+  foo1 (3);
 
 } 
 ```
