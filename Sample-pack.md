@@ -64,6 +64,7 @@
 -   [[Basic Construction]]
 -   [[Basic List Construction]]
 -   [[Basic List Construction 2]]
+-   [[Lists and Pattern Matching]]
 
 ***
 [Copyright &copy;](Terms of use, legal notice)
