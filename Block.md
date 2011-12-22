@@ -48,7 +48,8 @@ works the same as:
 Blocks are good replacement for the `return`, `break` and `continue`
 statements known from C.
 
-For example the following Nemerle code: ```nemerle
+For example the following Nemerle code: 
+```nemerle
  foo() : int 
  {
     return: 
