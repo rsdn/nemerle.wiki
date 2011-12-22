@@ -16,13 +16,9 @@ def data2 = $[(x, y, x * y), x in [0 .. 5], y in [0 .. 5]];
 // This uses a filter
 def data3 = $[(x, y, x * y), x in [0 .. 5], y in [0 .. 5], x > y];
 
-// This uses an internal let-binding
-def data4 = $[(x, y, x * y), x in [0 .. 5], y in [0 .. 5], x > y];
-    
 WriteLine($"data1 = \n$data1\n\n");
 WriteLine($"data2 = \n$data2\n\n");
 WriteLine($"data3 = \n$data3\n\n");
-WriteLine($"data4 = \n$data4\n\n");
 ```
 - Execution Result:
 ```
@@ -36,8 +32,7 @@ data2 =
 
 data3 = 
 [(1, 0, 0), (2, 0, 0), (2, 1, 2), (3, 0, 0), (3, 1, 3), (3, 2, 6), (4, 0, 0), (4, 1, 4), (4, 2, 8), (4, 3, 12), (5, 0, 0), (5, 1, 5), (5, 2, 10), (5, 3, 15), (5, 4, 20)]
-
-
-data4 = 
-[(1, 0, 0), (2, 0, 0), (2, 1, 2), (3, 0, 0), (3, 1, 3), (3, 2, 6), (4, 0, 0), (4, 1, 4), (4, 2, 8), (4, 3, 12), (5, 0, 0), (5, 1, 5), (5, 2, 10), (5, 3, 15), (5, 4, 20)]
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)
