@@ -1,7 +1,7 @@
 # Lists and Iteration
 
 - Category: Lists, Tuples and Options
-- Description: This sample shows simple uses of 'iter'
+- Description: This sample shows simple uses of 'Iter'
 - Code:
 ```nemerle
 using Nemerle;
@@ -18,3 +18,6 @@ item: Dogs
 item: Mice
 item: Elephants
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)

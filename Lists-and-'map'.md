@@ -1,7 +1,7 @@
 # Lists and 'map'
 
 - Category: Lists, Tuples and Options
-- Description: String23'
+- Description: This sample shows simple uses of 'Map'
 - Code:
 ```nemerle
 using Nemerle;
@@ -22,3 +22,6 @@ Adding '1' using map = [2, 3, 4, 5]
 Converting to strings using map = [1, 2, 3, 4]
 Tupling up using map = [(1, 1), (2, 2), (3, 3), (4, 4)]
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)

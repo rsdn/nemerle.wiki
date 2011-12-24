@@ -65,6 +65,9 @@
 -   [[Basic List Construction]]
 -   [[Basic List Construction 2]]
 -   [[Lists and Pattern Matching]]
+-   [[Lists and 'map']]
+-   [[Lists and Iteration]]
+-   [[Lists and Indexed Iteration]]
 
 ***
 [Copyright &copy;](Terms of use, legal notice)
