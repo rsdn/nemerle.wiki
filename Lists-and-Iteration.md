@@ -1,7 +1,7 @@
 # Lists and Iteration
 
 - Category: Lists, Tuples and Options
-- Description: This sample shows simple uses of 'Iter'
+- Description: This sample shows simple uses of 'Iter' and foreach operator
 - Code 1:
 ```nemerle
 using System.Console;
