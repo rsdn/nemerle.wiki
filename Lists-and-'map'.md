@@ -12,6 +12,7 @@ def data = [1, 2, 3, 4];
 def result1 = data.Map(_ + 1);
 def result2 = data.Map(_.ToString());
 def result3 = data.Map(x => (x, x));
+
 WriteLine($"Adding '1' using map = $result1");
 WriteLine($"Converting to strings using map = $result2" );
 WriteLine($"Tupling up using map = $result3")
