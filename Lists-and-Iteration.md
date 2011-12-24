@@ -2,10 +2,16 @@
 
 - Category: Lists, Tuples and Options
 - Description: This sample shows simple uses of 'Iter'
-- Code:
+- Code 1:
 ```nemerle
-using Nemerle;
-using System;
+using System.Console;
+
+def data = ["Cats", "Dogs", "Mice", "Elephants"];
+foreach (x in data)
+  WriteLine($"item: $x");
+```
+- Code 2:
+```nemerle
 using System.Console;
 
 def data = ["Cats", "Dogs", "Mice", "Elephants"];
