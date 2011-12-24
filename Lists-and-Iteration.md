@@ -12,7 +12,7 @@ def data = ["Cats", "Dogs", "Mice", "Elephants"];
 data.Iter(x => WriteLine($"item: $x"))
 ```
 - Execution Result:
-```
+```nemerle
 item: Cats
 item: Dogs
 item: Mice
