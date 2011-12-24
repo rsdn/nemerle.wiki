@@ -9,12 +9,12 @@ using System;
 using System.Console;
 
 def data = [1, 2, 3, 4];
-def r1 = data.Map(_ + 1);
-def r2 = data.Map(_.ToString());
-def r3 = data.Map(x => (x, x));
-WriteLine($"Adding '1' using map = $r1");
-WriteLine($"Converting to strings using map = $r2" );
-WriteLine($"Tupling up using map = $r3")
+def result1 = data.Map(_ + 1);
+def result2 = data.Map(_.ToString());
+def result3 = data.Map(x => (x, x));
+WriteLine($"Adding '1' using map = $result1");
+WriteLine($"Converting to strings using map = $result2" );
+WriteLine($"Tupling up using map = $result3")
 ```
 - Execution Result:
 ```
