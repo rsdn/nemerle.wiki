@@ -1,7 +1,7 @@
 # Lists and Indexed Iteration
 
 - Category: Lists, Tuples and Options
-- Description: This sample shows simple uses of 'IterI'
+- Description: This sample shows simple uses of 'IterI' and foreach operator
 - Code 1:
 ```nemerle
 using System.Console;
