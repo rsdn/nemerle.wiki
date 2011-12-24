@@ -2,11 +2,16 @@
 
 - Category: Lists, Tuples and Options
 - Description: This sample shows simple uses of 'IterI'
-- Code:
+- Code 1:
 ```nemerle
-using Nemerle;
-using Nemerle.Collections;
-using System;
+using System.Console;
+
+def data = ["Cats", "Dogs", "Mice", "Elephants"];
+foreach (x in data with i)
+  WriteLine($"item $i: $x");
+```
+- Code 2:
+```nemerle
 using System.Console;
 
 def data = ["Cats", "Dogs", "Mice", "Elephants"];
