@@ -8,7 +8,7 @@ using Nemerle;
 using System;
 using System.Console;
 
-def data = [1, 2, 3, 4];
+def data    = [1, 2, 3, 4];
 def result1 = data.Map(_ + 1);
 def result2 = data.Map(_.ToString());
 def result3 = data.Map(x => (x, x));
