@@ -20,3 +20,6 @@ WriteLine($"Animals with short names: $res")
 ```
 Animals with short names: [(Cats, 4), (Dogs, 5), (Mice, 3)]
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)

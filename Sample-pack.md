@@ -68,6 +68,8 @@
 -   [[Lists and 'map']]
 -   [[Lists and Iteration]]
 -   [[Lists and Indexed Iteration]]
+-   [[Lists and Folding]]
+-   [[Lists and Filter]]
 
 ***
 [Copyright &copy;](Terms of use, legal notice)

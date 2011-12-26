@@ -1,7 +1,7 @@
 # Lists and Folding
 
 - Category: Lists, Tuples and Options
-- Description: This sample shows simple uses of 'fold' to accumulate a result over a list
+- Description: This sample shows simple uses of 'Fold' to accumulate a result over a list
 - Code:
 ```nemerle
 using Nemerle;
@@ -20,3 +20,6 @@ WriteLine($"Total number of animals: $count")
 ```
 Total number of animals: 14
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)
