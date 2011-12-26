@@ -70,6 +70,7 @@
 -   [[Lists and Indexed Iteration]]
 -   [[Lists and Folding]]
 -   [[Lists and Filter]]
+-   [[Lists and MapFiltered]]
 
 ***
 [Copyright &copy;](Terms of use, legal notice)

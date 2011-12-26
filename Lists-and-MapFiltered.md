@@ -1,4 +1,4 @@
-# Lists and Choose
+# Lists and MapFiltered
 
 - Category: Lists, Tuples and Options
 - Description: Project from a list
@@ -20,3 +20,6 @@ WriteLine($"Count animals with short names: $res")
 ```
 Count animals with short names: [(Cats, 4, 4), (Mice, 4, 3)]
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)
