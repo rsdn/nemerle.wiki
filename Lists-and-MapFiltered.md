@@ -1,7 +1,7 @@
 # Lists and MapFiltered
 
 - Category: Lists, Tuples and Options
-- Description: Project from a list
+- Description: Project from a list with filtration
 - Code:
 ```nemerle
 using Nemerle;
