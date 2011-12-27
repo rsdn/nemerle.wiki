@@ -1,4 +1,4 @@
-# Using .map
+# Using .Map
 
 - Category: Functions - Arrays, Lists, Seqs
 - Description: .map applies a given function to each element in the collection, returning a new collection.
@@ -20,3 +20,6 @@ foreach (i in aoList2) WriteLine(i)
 02.02.2004 0:00:00
 17.06.2009 0:00:00
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)

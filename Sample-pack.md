@@ -71,6 +71,7 @@
 -   [[Lists and Folding]]
 -   [[Lists and Filter]]
 -   [[Lists and MapFiltered]]
+-   [[Using .Map]]
 
 ***
 [Copyright &copy;](Terms of use, legal notice)
