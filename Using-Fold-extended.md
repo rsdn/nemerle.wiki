@@ -1,7 +1,7 @@
-# Using .reduce
+# Using Fold extended
 
 - Category: Functions - Arrays, Lists, Seqs
-- Description: .reduce applies a given function to the collection, threading an accumulator argument through and returning a single value.
+- Description: .Fold applies a given function to the collection, threading an accumulator argument through and returning a single value.
 - Code:
 ```nemerle
 using System;
@@ -23,3 +23,6 @@ WriteLine($"sentence = $sentence")
 sum = 55
 sentence =  A man landed on the moon
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)
