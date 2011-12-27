@@ -15,7 +15,7 @@ def aoList2 = data.Map((a, b, c) => DateTime(c, a, b).ToString("F"));
 foreach (i in aoList2) WriteLine(i)
 ```
 - Execution Result:
-```
+```nemerle
 1 января 2001 г. 0:00:00
 2 февраля 2004 г. 0:00:00
 17 июня 2009 г. 0:00:00
