@@ -1,7 +1,7 @@
 # Using .Map
 
 - Category: Functions - Arrays, Lists, Seqs
-- Description: .map applies a given function to each element in the collection, returning a new collection.
+- Description: .Map applies a given function to each element in the collection, returning a new collection.
 - Code:
 ```nemerle
 using Nemerle;
@@ -11,7 +11,7 @@ using System.Console;
 
 // can be applied to arrays and sequences as well
 def data = [(1, 1, 2001), (2, 2, 2004), (6, 17, 2009)];
-def aoList2 = data.Map((a, b, c) => DateTime(c, a, b).ToString("F"));
+def aoList2 = data.Map((a, b, c) => DateTime(c, a, b).ToString());
 foreach (i in aoList2) WriteLine(i)
 ```
 - Execution Result:
