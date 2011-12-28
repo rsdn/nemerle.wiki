@@ -10,12 +10,12 @@ using Nemerle;
 
 def openingHours(day)
 {         // implicit match construction
-    | DayOfWeek.Monday 
-    | DayOfWeek.Tuesday 
-    | DayOfWeek.Thursday 
-    | DayOfWeek.Friday    => Some(9, 17)
-    | DayOfWeek.Wednesday => Some(9, 19) // extended hours on Wednesday
-    | _                   => None()
+  | DayOfWeek.Monday 
+  | DayOfWeek.Tuesday 
+  | DayOfWeek.Thursday 
+  | DayOfWeek.Friday    => Some(9, 17)
+  | DayOfWeek.Wednesday => Some(9, 19) // extended hours on Wednesday
+  | _                   => None()
 }
     
 def today = DateTime.Now.DayOfWeek;
@@ -38,3 +38,6 @@ The shop's open today from 9:00-17:00
 ```
 The shop's not open today
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)

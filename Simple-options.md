@@ -28,3 +28,6 @@ data.Value = (1, 3)
 data2.IsSome = False
 data2.IsNone = True
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)

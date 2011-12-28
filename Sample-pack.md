@@ -73,6 +73,8 @@
 -   [[Lists and MapFiltered]]
 -   [[Using .Map]]
 -   [[Using Fold extended]]
+-   [[Simple options]]
+-   [[Using options for data]]
 
 ***
 [Copyright &copy;](Terms of use, legal notice)
