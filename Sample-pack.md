@@ -75,6 +75,7 @@
 -   [[Using Fold extended]]
 -   [[Simple options]]
 -   [[Using options for data]]
+-   [[Using Where]]
 
 ***
 [Copyright &copy;](Terms of use, legal notice)
