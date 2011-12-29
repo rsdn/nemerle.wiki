@@ -21,13 +21,13 @@ def tree = Node(4, Node(2, Node(1, Tip(), Tip()), Node(6, Tip(), Tip())), Node(6
 //      4
 //  2       6
 // 1 3     5 7
-// InOrder : Tree<'a> -> list<'a>
+// InOrder : Tree[T] -> list[T]
 def InOrder(t)
 {
   | Node(x, left, right) => InOrder(left) + [x] + InOrder(right) 
   | Tip                  => [] 
 }
-// Height : Tree<'a> -> int 
+// Height : Tree[T] -> int 
 def Height(t)
 {
   | Node(_, left, right) => 1 + Math.Max(Height(left), Height(right)) 
