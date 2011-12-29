@@ -78,7 +78,8 @@
 ## Options, Union, and Record
 -   [[Simple options]]
 -   [[Using options for data]]
-
+-   [[Basic Variants]]
+-   [[Variants as Trees]]
 
 ***
 [Copyright &copy;](Terms of use, legal notice)

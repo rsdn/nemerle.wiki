@@ -1,7 +1,7 @@
-# Basic Discriminated Unions
+# Basic Variants
 
 - Category: Defining Types
-- Description: Discriminated unions give a way of building types from the disjoint union of two or more existing types. This sample shows how to build one such type and how to decompose its values.
+- Description: Variants give a way of building types from the disjoint union of two or more existing types. This sample shows how to build one such type and how to decompose its values.
 - Code:
 ```nemerle
 using System;
@@ -60,3 +60,6 @@ Bicycle, two wheels, front = 26, back = 6
 Bicycle, two wheels, front = 13, back = 13
 Bicycle, two wheels, front = 6, back = 6
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)
