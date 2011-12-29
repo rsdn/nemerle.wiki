@@ -73,9 +73,12 @@
 -   [[Lists and MapFiltered]]
 -   [[Using .Map]]
 -   [[Using Fold extended]]
+-   [[Using Where]]
+
+## Options, Union, and Record
 -   [[Simple options]]
 -   [[Using options for data]]
--   [[Using Where]]
+
 
 ***
 [Copyright &copy;](Terms of use, legal notice)
