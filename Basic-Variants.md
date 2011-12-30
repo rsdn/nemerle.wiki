@@ -18,6 +18,7 @@ class Wheel
   {
     radius.ToString()
   }
+
 }
 
 variant Cycle 
@@ -27,17 +28,21 @@ variant Cycle
 
   public override ToString() : string
   {
+
     match (this)
     {
       | Unicycle(r)     => $"Unicycle, one wheel, radius = $r"
       | Bicycle(r1, r2) => $"Bicycle, two wheels, front = $r1, back = $r2"
     }
+
   }
+
 }
 
 
 module UnionSample1
 {
+
   Main() : void
   {
     def veryBigWheel = Wheel(26.0);
@@ -52,6 +57,7 @@ module UnionSample1
     WriteLine(racer);
     WriteLine(kidsBike);
   }
+
 }
 ```
 - Execution Result:
