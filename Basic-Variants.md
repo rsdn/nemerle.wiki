@@ -23,18 +23,16 @@ class Wheel
 
 variant Cycle 
 {
-  | Unicycle {wheel : Wheel;}
-  | Bicycle {front : Wheel; back : Wheel;}
+  | Unicycle { wheel : Wheel; }
+  | Bicycle { front : Wheel; back : Wheel; }
 
   public override ToString() : string
   {
-
     match (this)
     {
       | Unicycle(r)     => $"Unicycle, one wheel, radius = $r"
       | Bicycle(r1, r2) => $"Bicycle, two wheels, front = $r1, back = $r2"
     }
-
   }
 
 }
