@@ -80,6 +80,8 @@
 -   [[Using options for data]]
 -   [[Basic Variants]]
 -   [[Variants as Trees]]
+-   [[Basic Records]]
+-   [[Records with Members]]
 
 ***
 [Copyright &copy;](Terms of use, legal notice)

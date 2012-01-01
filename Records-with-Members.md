@@ -1,7 +1,7 @@
 # Records with Members
 
 - Category: Defining Types
-- Description: F# allows values to be associated with type names, i.e. the type name can be used as a container for 'members' of that type. These are treated the same way as .NET object model members.
+- Description: Nemerle allows values to be associated with type names, i.e. the type name can be used as a container for 'members' of that type. These are treated the same way as .NET object model members.
 - Code:
 ```nemerle
 using System;
@@ -92,3 +92,6 @@ Point.Origin = { x = 0, y = 0 }
 Point.Origin + Vector.OneX = { x = 1, y = 0 }
 Vector.OneX + Vector.OneY = { dx = 1, dy = 1 }
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)
