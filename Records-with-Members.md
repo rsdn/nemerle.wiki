@@ -14,64 +14,32 @@ class PointWithMembers
   public x: double; 
   public y: double;
   
-  public static Origin : PointWithMembers
-  {
-    get
-    {
-      PointWithMembers(0.0, 0.0)
-    }
-  }
+  public static Origin : PointWithMembers { get { PointWithMembers(0.0, 0.0) } }
 
   public static @+(p : PointWithMembers, v : VectorWithMembers) : PointWithMembers
   {
     PointWithMembers(p.x + v.dx, p.y + v.dy)
   }
-  
-  public override ToString() : string
-  {
-    $"{ x = $x, y = $y }"
-  }
+
+  public override ToString() : string { $"{ x = $x, y = $y }" }
 }
 
 [Record]
 class VectorWithMembers
 {
-  public dx: double; 
-  public dy: double;
+  public dx : double; 
+  public dy : double;
 
-  public static Zero : VectorWithMembers 
-  { 
-    get
-    {
-      VectorWithMembers(0.0, 0.0)
-    }
-  }
-
-  public static OneX : VectorWithMembers
-  { 
-    get
-    {
-      VectorWithMembers(1.0, 0.0)
-    }
-  }
-
-  public static OneY : VectorWithMembers
-  { 
-    get
-    {
-      VectorWithMembers(0.0, 1.0)
-    }
-  }
+  public static Zero : VectorWithMembers { get { VectorWithMembers(0.0, 0.0) } }
+  public static OneX : VectorWithMembers { get { VectorWithMembers(1.0, 0.0) } }
+  public static OneY : VectorWithMembers { get { VectorWithMembers(0.0, 1.0) } }
 
   public static @+(v1 : VectorWithMembers, v2 : VectorWithMembers) : VectorWithMembers
   { 
     VectorWithMembers(dx = v1.dx + v2.dx, dy = v1.dy + v2.dy)
   }
   
-  public override ToString() : string
-  {
-    $"{ dx = $dx, dy = $dy }"
-  }
+  public override ToString() : string { $"{ dx = $dx, dy = $dy }" }
 }
 
 module Test
