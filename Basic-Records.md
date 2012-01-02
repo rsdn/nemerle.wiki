@@ -11,8 +11,8 @@ using Nemerle;
 [Record]
 class Point  
 { 
-  public x: double; 
-  public y: double;
+  public x : double; 
+  public y : double;
   
   public override ToString() : string { $"{ x = $x, y = $y }" }
 }
@@ -20,9 +20,9 @@ class Point
 [Record]
 class Triangle 
 { 
-  public p1: Point; 
-  public p2: Point; 
-  public p3: Point;
+  public p1 : Point; 
+  public p2 : Point; 
+  public p3 : Point;
   
   public override ToString() : string { $"p1 = $p1, p2 = $p2, p3 = $p3" }
 }
@@ -30,25 +30,19 @@ class Triangle
 [Record]
 class Vector 
 { 
-  public dx: double; 
-  public dy: double;
+  public dx : double; 
+  public dy : double;
   
   public override ToString() : string { $"{ dx = $dx, dy = $dy }" }
 }
 
 def origin = Point(0.0, 0.0);
-def onex = Point(1.0, 0.0);
-def oney = Point(0.0, 1.0);
+def onex   = Point(1.0, 0.0);
+def oney   = Point(0.0, 1.0);
 
-def diff(p1, p2) 
-{ 
-  Vector(p2.x - p1.x, p2.y - p1.y)
-}
+def diff(p1, p2) { Vector(p2.x - p1.x, p2.y - p1.y) }
 
-def sides(tri)
-{
-  (diff(tri.p2, tri.p1), diff(tri.p3, tri.p2), diff(tri.p1, tri.p3))
-}
+def sides(tri) { (diff(tri.p2, tri.p1), diff(tri.p3, tri.p2), diff(tri.p1, tri.p3)) }
   
 def triangle1 = Triangle(origin, onex, oney);
 WriteLine($"triangle1 = $triangle1");
