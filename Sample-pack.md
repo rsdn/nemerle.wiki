@@ -83,6 +83,8 @@
 -   [[Basic Records]]
 -   [[Records with Members]]
 -   [[Define a mutable record]]
+
+## Operators
 -   [[Define operator - inline function]]
 
 ***
