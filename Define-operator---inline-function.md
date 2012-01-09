@@ -29,3 +29,6 @@ WriteLine(if (r == 17) "both elements are equal" else "elements not equal");
 17
 both elements are equal
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)

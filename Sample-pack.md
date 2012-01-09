@@ -82,6 +82,8 @@
 -   [[Variants as Trees]]
 -   [[Basic Records]]
 -   [[Records with Members]]
+-   [[Define a mutable record]]
+-   [[Define operator - inline function]]
 
 ***
 [Copyright &copy;](Terms of use, legal notice)

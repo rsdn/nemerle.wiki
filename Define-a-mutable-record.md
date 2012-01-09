@@ -33,3 +33,6 @@ giveRaise(joe,   0.10);
 Steve : Salary = 31500
 Joe : Salary = 49500
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)
