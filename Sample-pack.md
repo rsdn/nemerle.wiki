@@ -86,6 +86,7 @@
 
 ## Operators
 -   [[Define operator - inline function]]
+-   [[Define operator]]
 
 ***
 [Copyright &copy;](Terms of use, legal notice)

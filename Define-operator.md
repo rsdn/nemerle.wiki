@@ -28,6 +28,7 @@ class Fraction
   {
     if (d == 1u) $"$n" else $"$n/$d"
   }
+
   // Add two fractions.
   public static @+(f1 : Fraction, f2 : Fraction) : Fraction
   {
@@ -72,3 +73,6 @@ result1 = 5/4
 result2 = 7/4
 result3 = 11/4
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)
