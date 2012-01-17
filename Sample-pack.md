@@ -88,5 +88,10 @@
 -   [[Define operator - inline function]]
 -   [[Define operator]]
 
+## Macro library
+-   [[XML literals|XML literals sample]]
+-   [[PEG|PEG sample]]
+-   [[Computation expressions|Computation expressions sample]]
+
 ***
 [Copyright &copy;](Terms of use, legal notice)
