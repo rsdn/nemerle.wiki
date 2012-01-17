@@ -18,7 +18,7 @@
 ** [[Macro tips]]
 ** [[Syntax extensions]]
 ** [[Partial evaluation]]
-* '''[[Class and macro library|Class and macro library]]'''
+* '''[[Class and macro library|Libraries]]'''
 ** Standard library
 ***[http://nemerle.org/doc/Nemerle.Collections.html Nemerle.Collections]
 ***[http://nemerle.org/doc/Nemerle.Core.html Nemerle.Core]
