@@ -37,12 +37,12 @@ module Inline
 
 using Inline;
 
-def a = 9;
-def r = a %++ 4;
-def r = r &++ 3;
-WriteLine(r);
-WriteLine(if (r == 21) "both elements are equal" else "elements not equal");
-_ = ReadLine();```
+def num = 9;
+def res = num %++ 4;
+def res = res &++ 3;
+WriteLine(res);
+WriteLine(if (res == 21) "both elements are equal" else "elements not equal");
+```
 - Execution Result:
 ```
 21
