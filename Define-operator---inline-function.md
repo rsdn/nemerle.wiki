@@ -41,7 +41,6 @@ def num = 9;
 def res = num %++ 4;
 def res = res &++ 3;
 WriteLine(res);
-WriteLine(if (res == 21) "both elements are equal" else "elements not equal");
 ```
 - Execution Result:
 ```
