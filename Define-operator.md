@@ -12,9 +12,9 @@ using Nemerle;
 class Fraction 
 {
       // n: Numerator of fraction.
-  n : uint;
+  numerator : uint;
       // d: Denominator of fraction.
-  d : uint;
+  denominator : uint;
 
   static hcf(a : uint, b : uint) : uint
   {
@@ -26,14 +26,14 @@ class Fraction
   // denominator is "1", do not display it.
   public override ToString() : string
   {
-    if (d == 1u) $"$n" else $"$n/$d"
+    if (denominator == 1) $"$numerator" else $"$numerator/$denominator"
   }
 
   // Add two fractions.
   public static @+(f1 : Fraction, f2 : Fraction) : Fraction
   {
-    def nTemp = f1.n * f2.d + f2.n * f1.d;
-    def dTemp = f1.d * f2.d;
+    def nTemp = f1.numerator * f2.denominator + f2.numerator * f1.denominator;
+    def dTemp = f1.denominator * f2.denominator;
     def hcfTemp = hcf(nTemp, dTemp);
     Fraction(nTemp / hcfTemp, dTemp / hcfTemp)
   }
@@ -41,8 +41,8 @@ class Fraction
   // Adds a fraction and a positive integer.
   public static @+(f1: Fraction, i : uint) : Fraction
   {
-    def nTemp = f1.n + i * f1.d;
-    def dTemp = f1.d;
+    def nTemp = f1.numerator + i * f1.denominator;
+    def dTemp = f1.denominator;
     def hcfTemp = hcf(nTemp, dTemp);
     Fraction(nTemp / hcfTemp, dTemp / hcfTemp)
   }
@@ -50,8 +50,8 @@ class Fraction
   // Adds a positive integer and a fraction.
   public static @+(i : uint, f2: Fraction) : Fraction
   {
-    def nTemp = f2.n + i * f2.d;
-    def dTemp = f2.d;
+    def nTemp = f2.numerator + i * f2.denominator;
+    def dTemp = f2.denominator;
     def hcfTemp = hcf(nTemp, dTemp);
     Fraction(nTemp / hcfTemp, dTemp / hcfTemp)
   }
@@ -62,7 +62,7 @@ def fraction1 = Fraction(3u, 4u);
 def fraction2 = Fraction(1u, 2u);
 def result1 = fraction1 + fraction2;
 def result2 = fraction1 + 1u;
-def result3 = 2u + fraction1;
+def result3 = 2 + fraction1;
 WriteLine($"result1 = $result1");
 WriteLine($"result2 = $result2");
 WriteLine($"result3 = $result3")
