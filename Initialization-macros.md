@@ -1,3 +1,4 @@
+```nemerle
 using System;
 using System.Collections.Generic;
 using System.Console;
@@ -84,6 +85,7 @@ module Program
       WriteLine(p);
   }
 }
+```
 /*
 BEGIN-OUTPUT
 10, 20
