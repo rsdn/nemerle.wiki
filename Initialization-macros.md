@@ -86,8 +86,10 @@ module Program
   }
 }
 ```
-/*
-BEGIN-OUTPUT
+
+### Output:
+
+```
 10, 20
 1, 2, -3, 4
 1, 1
@@ -97,5 +99,4 @@ BEGIN-OUTPUT
 40, 0
 100, 0
 200, 0
-END-OUTPUT
-*/
+```
