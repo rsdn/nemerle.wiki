@@ -67,7 +67,7 @@ WriteLine($"result1 = $result1");
 WriteLine($"result2 = $result2");
 WriteLine($"result3 = $result3")
 ```
-Execution Result:
+- Execution Result:
 ```
 result1 = 5/4
 result2 = 7/4

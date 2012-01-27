@@ -1,3 +1,9 @@
+# Initialization macros
+
+- Category: Macros
+- Description: Using New Object macro for entity initialization
+- Code:
+
 ```nemerle
 using System;
 using System.Collections.Generic;
@@ -87,7 +93,7 @@ module Program
 }
 ```
 
-### Output:
+- Execution Result:
 
 ```
 10, 20
@@ -100,3 +106,6 @@ module Program
 100, 0
 200, 0
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)
