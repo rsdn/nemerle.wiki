@@ -93,6 +93,7 @@
 -   [[XML literals|XML literals sample]]
 -   [[PEG|PEG sample]]
 -   [[Computation expressions|Computation expressions sample]]
+-   [[Initialization macros |Initialization macros]]
 
 ***
 [Copyright &copy;](Terms of use, legal notice)
