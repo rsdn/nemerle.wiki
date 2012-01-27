@@ -95,5 +95,11 @@
 -   [[Computation expressions|Computation expressions sample]]
 -   [[Initialization macros |Initialization macros]]
 
+# Intermediate
+
+## Quotation:
+
+- [[Use quotation]]
+
 ***
 [Copyright &copy;](Terms of use, legal notice)

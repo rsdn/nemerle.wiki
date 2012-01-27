@@ -27,3 +27,6 @@ expr type is Nemerle.Compiler.Parsetree.PExpr+Literal
 expr2 type is Nemerle.Compiler.Parsetree.PExpr+Call
 expr3 type is Nemerle.Compiler.Parsetree.PExpr+Ref
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)
