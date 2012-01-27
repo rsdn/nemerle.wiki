@@ -86,6 +86,7 @@
 
 ## Operators
 -   [[Define operator - inline function]]
+-   [[Define prefix operator]]
 -   [[Define operator]]
 
 ## Macro library

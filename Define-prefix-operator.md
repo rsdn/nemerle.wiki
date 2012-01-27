@@ -28,3 +28,6 @@ WriteLine(r);
 ```
 10
 ```
+
+***
+[Copyright &copy;](Terms of use, legal notice)
