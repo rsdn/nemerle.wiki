@@ -1,7 +1,7 @@
 # Using Structural Hashing
 
 - Category: Equality, Comparison and Hashing
-- Description: F# supports structural hashing on values. Typically only F# record/union structured terms are traversed, though this can be customized on a per-type basis. This sample shows the results of some simple structural hashing operations.
+- Description: This sample shows the results of some simple structural hashing operations.
 - Code:
 
 ```nemerle
