@@ -78,6 +78,7 @@
 ## Options, Union, and Record
 -   [[Simple options]]
 -   [[Using options for data]]
+-   [[Using Structural Hashing]]
 -   [[Basic Variants]]
 -   [[Variants as Trees]]
 -   [[Basic Records]]
