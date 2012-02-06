@@ -54,7 +54,7 @@
 -   [[Using KeyNotFoundException and exception patterns]]
 -   [[Exception handling]]
 
-## Array and Sequence:
+## Array and Sequence
 -   [[Basic Array Construction]]
 -   [[Using System.Collections.Generic.Dictionary]]
 -   [[Using arrays]]
