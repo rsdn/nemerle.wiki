@@ -80,6 +80,7 @@ This class contains three methods that work with pairs (tuples of two elements):
 * <code>while (condition) code</code>: execute code while condition is true
 * <code>do code while (condition)</code>: the same as above, but checks the condition at the end of the code, so it is always run at least once
 * <code>foreach (x in list) code</code>: execute the code for every member x of the enumerable collection list
+* <code>foreach (x in list with index) code</code>: like the above with available collection index
 * <code>foreach (x when x != null in list) code</code>: like the above but only for not null members
 * <code>repeat (10) code</code>: repeats the code the specified number of times
 
