@@ -12,13 +12,13 @@
  using System; 
  using System.Console;
 
-	def SampleSet1() 
-	{
-		def data = "The big black bird flying over the moon";
-		def set = Set().ReplaceRange(data);
-		forech (x in set)
-		WriteLine($"Char : '$x'")
-	}
+def SampleSet1() 
+{
+	def data = "The big black bird flying over the moon";
+	def set = Set().ReplaceRange(data);
+	forech (x in set)
+	WriteLine($"Char : '$x'")
+}
 
 SampleSet1() 
 ```
