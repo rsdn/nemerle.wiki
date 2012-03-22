@@ -14,17 +14,14 @@
 
 enum FaceCard 
 {
-
     | Jack  = 11
     | Queen = 12
     | King  = 13
     | Ace   = 1
-
 }
 
 def EnumSample() 
 {
-
     def isAce(card)
     {
         | FaceCard.Ace => true
@@ -32,7 +29,6 @@ def EnumSample()
     }
              
     WriteLine($"Checking if a Jack is an Ace: $(isAce(FaceCard.Jack))")
-
 }
 
 EnumSample() 
