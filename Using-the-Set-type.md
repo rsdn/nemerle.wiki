@@ -17,7 +17,7 @@ def SampleSet1()
 	def data = "The big black bird flying over the moon";
 	def set = Set().ReplaceRange(data);
 	forech (x in set)
-	WriteLine($"Char : '$x'")
+		WriteLine($"Char : '$x'")
 }
 
 SampleSet1() 
@@ -26,7 +26,7 @@ SampleSet1()
 -   Execution Result:
 
 ```
-Char : ’’ 
+Char : ’ ’ 
 Char : ’T’ 
 Char : ’a’ 
 Char : ’b’ 
