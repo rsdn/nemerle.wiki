@@ -26,8 +26,8 @@ SampleSet1()
 -   Execution Result:
 
 ```
-Char : ’ ’ 
-Char : ’T’ 
+Char : ''
+Char : 'T' 
 Char : ’a’ 
 Char : ’b’ 
 Char : ’c’ 
