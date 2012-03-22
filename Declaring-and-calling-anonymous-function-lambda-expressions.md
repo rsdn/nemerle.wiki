@@ -10,18 +10,18 @@
 
 using System.Console;
 
-    def FunctionSample3()
+def FunctionSample3()
+{
+    def tick(x) { WriteLine($"tick $x") }
+    def tock(x) { WriteLine($"tock $x") }
+    def choose(f, g, h, x) { if (f(x)) g(x) else h(x) }
+    foreach (i in [0..10])
     {
-        def tick(x) { WriteLine($"tick $x") }
-        def tock(x) { WriteLine($"tock $x") }
-        def choose(f, g, h, x) { if (f(x)) g(x) else h(x) }
-        foreach (i in [0..10])
-        {
-            // This is like the previous sample, but uses an anonymous lambda expression for 
-            // the function that decides whether to tick or tock.
-            choose (n => n % 2 == 0, tick, tock, i)
-        }
+        // This is like the previous sample, but uses an anonymous lambda expression for 
+        // the function that decides whether to tick or tock.
+        choose (n => n % 2 == 0, tick, tock, i)
     }
+}
         
 
 FunctionSample3(); 
