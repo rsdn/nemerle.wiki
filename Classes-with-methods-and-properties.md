@@ -3,6 +3,7 @@
 - Category: Defining Types
 - Description: Classes can contain methods of general form and properties.
 - Code:
+
 ```nemerle
 using System;
 using System.Console;
@@ -42,8 +43,8 @@ class Circle2
     
     def circumference = c1.CalculateCircumference();
     WriteLine($"circumference $circumference");
-  
 ```
+
 - Execution Result:
 ```
 c1.Area = 12,5663706143592 = Circle = 2
