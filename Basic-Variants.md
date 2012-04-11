@@ -3,6 +3,7 @@
 - Category: Defining Types
 - Description: Variants give a way of building types from the disjoint union of two or more existing types. This sample shows how to build one such type and how to decompose its values.
 - Code:
+
 ```nemerle
 using System;
 using System.Console;
