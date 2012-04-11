@@ -3,7 +3,8 @@
 - Category: Arrays, Hash Tables and Dictionaries
 - Description: This sample demonstrates basic array construction.
 - Code:
-```
+
+```nemerle
 using System.Console;
 
 def emptyArray1              = array(0) : array[long];
