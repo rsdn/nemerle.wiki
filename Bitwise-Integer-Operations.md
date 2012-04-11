@@ -3,6 +3,7 @@
 - Category: Arithmetic
 - Description: This sample shows how to use the bitwise integer operations
 - Code:
+
 ```nemerle
 using Nemerle;
 using System;
@@ -36,6 +37,7 @@ using System.IO;
     WriteLine("x7 = 0x{0:x2}", x7);
 ```
 - Execution Result:
+
 ```
 x1 = 0xab7f0000
 x2 = 0xffff3456
