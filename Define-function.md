@@ -7,7 +7,7 @@
 -   Code:
 
 ```nemerle
- using System.Console;
+using System.Console;
 
 def localFunction() {
 
@@ -21,12 +21,14 @@ def localFunction() {
 
 }
 
-localFunction() ```
+localFunction() 
+```
 
 -   Execution Result:
 
-```nemerle
- result = 40 and result1 = 40 is equal True ```
+```
+ result = 40 and result1 = 40 is equal True
+```
 
 ***
 [Copyright &copy;](Terms of use, legal notice)
