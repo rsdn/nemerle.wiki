@@ -3,6 +3,7 @@
 - Category: Defining Types
 - Description: Variants are excellent for representing tree structures.
 - Code:
+
 ```nemerle
 using System;
 using System.Console;
@@ -38,6 +39,7 @@ WriteLine($"The tree in order = $(InOrder(tree))");
 WriteLine($"The height of the tree = $(Height(tree))")
 ```
 - Execution Result:
+
 ```
 The tree in order = [1, 2, 6, 4, 5, 6, 7]
 The height of the tree = 3
