@@ -3,6 +3,7 @@
 - Category: Defining Operator
 - Description: Define operator using inline function
 - Code (in separate macro library):
+
 ```nemerle
 namespace MacroLibrary2
 {
@@ -31,8 +32,7 @@ module Inline
   public @%++(a : int, b : int) : int
   {
     a + b * 2
-  }
-  
+  }  
 }
 
 using Inline;
@@ -43,6 +43,7 @@ def res = res &++ 3;
 WriteLine(res);
 ```
 - Execution Result:
+
 ```
 21
 both elements are equal
