@@ -35,6 +35,7 @@ WriteLine($"listLC = $listLC");
 WriteLine($"listLC2 = $listLC2")
 ```
 - Execution Result:
+
 ```
 emptyL = []
 smallFloatsL = [1, 2, 3, 4]
