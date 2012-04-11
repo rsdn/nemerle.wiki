@@ -46,6 +46,7 @@ class Circle2
 ```
 
 - Execution Result:
+
 ```
 c1.Area = 12,5663706143592 = Circle = 2
 c2.Area = 314,159265358979 = Circle = 10
