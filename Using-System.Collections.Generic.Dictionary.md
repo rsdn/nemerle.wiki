@@ -3,6 +3,7 @@
 - Category: Arrays, Hash Tables and Dictionaries
 - Description: Create a histogram of the occurrences of particular unicode characters using a dictionary.
 - Code:
+
 ```nemerle
 using Nemerle.Collections;
 using System.Console;
@@ -19,6 +20,7 @@ foreach ((k, v) in tab.KeyValuePairs)
 
 ***
 - Execution Result:
+
 ```
 Number of 'T' characters = 1
 Number of 'h' characters = 2
