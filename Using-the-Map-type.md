@@ -8,21 +8,20 @@
 -   Code:
 
 ```nemerle
- using System.Console; 
- using Nemerle.Collections;
+using System.Console; 
+using Nemerle.Collections;
 
-    def data = "The big black bird flying over the moon";
+def data = "The big black bird flying over the moon";
 
-    def generate(i, map)
-    {
-        if (map.Contains(i)) map.Replace(i, i :: map.Get(i)) else map.Add(i, [i])
-    }
+def generate(i, map)
+{
+  if (map.Contains(i)) map.Replace(i, i :: map.Get(i)) else map.Add(i, [i])
+}
            
-    def map = data.FoldLeft(Map(), generate);
-    def histogram = map.Map((x, y) => (x, y.Length));
-    foreach ((x, y) in histogram) 
-        WriteLine($"Number of '$x' characters = $y");
-
+def map = data.FoldLeft(Map(), generate);
+def histogram = map.Map((x, y) => (x, y.Length));
+foreach ((x, y) in histogram) 
+  WriteLine($"Number of '$x' characters = $y");
 ```
 
 -   Execution Result:
