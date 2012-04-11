@@ -8,9 +8,9 @@
 -   Code:
 
 ```nemerle
- using Nemerle.Collections; 
- using System; 
- using System.Console;
+using Nemerle.Collections;
+using System;
+using System.Console;
 
 def SampleSet1() 
 {
