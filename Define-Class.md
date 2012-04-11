@@ -3,6 +3,7 @@
 - Category: Defining Types
 - Description: define a class with multiple constructors
 - Code:
+
 ```nemerle
 using Nemerle;
 using System;
@@ -63,6 +64,7 @@ class Complex
 
 ```
 - Execution Result:
+
 ```
 a = 0, 0, b = 1,2, 2,5 c = 0, 0
 ```
