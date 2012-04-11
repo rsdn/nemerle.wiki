@@ -20,6 +20,7 @@ WriteLine($"nsmallNums           = '..$smallNums'");
 WriteLine($"nnotInitializedArray = '..$notInitializedArray'");
 ```
 - Execution Result:
+
 ```
 emptyArray1          = ''
 emptyArray2          = ''
