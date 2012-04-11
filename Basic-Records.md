@@ -3,6 +3,7 @@
 - Category: Defining Types
 - Description: Records are concrete type definitions that hold data in an unordered, named structure.
 - Code:
+
 ```nemerle
 using System;
 using System.Console;
