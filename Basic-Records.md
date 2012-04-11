@@ -50,6 +50,7 @@ WriteLine($"triangle1 = $triangle1");
 WriteLine($"sides(triangle1) = $(sides(triangle1))")
 ```
 - Execution Result:
+
 ```
 triangle1 = p1 = { x = 0, y = 0 }, p2 = { x = 1, y = 0 }, p3 = { x = 0, y = 1 }
 sides(triangle1) = ({ dx = -1, dy = 0 }, { dx = 1, dy = -1 }, { dx = 0, dy = 1 })
