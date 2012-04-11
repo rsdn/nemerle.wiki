@@ -3,6 +3,7 @@
 - Category: Lists, Tuples and Options
 - Description: This sample shows simple uses of tuples
 - Code:
+
 ```nemerle
 using System;
 using System.Console;
@@ -20,6 +21,7 @@ def (r4, r5, r6) = f(result);
 WriteLine($"r4 = $r4, r5 = $r5, r6 = $r6")
 ```
 - Execution Result:
+
 ```
 data = (1, 2, 3)
 result = (17, 16, 15)
