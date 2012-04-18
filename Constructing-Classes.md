@@ -1,6 +1,7 @@
 * Category: Defining Types
 * Description: Classes are custom types containing data (known as 'fields'), methods, and properties ( methods without parameters). Classes are reference types and are stored on the Heap. Classes must be constructed and instantiated to use. Unlike C#, no default constructor is provided, one must be defined.
 * Code:
+
 ```nemerle
 using System;
 using System.Console;
@@ -56,7 +57,9 @@ def ClassesSupport()
   
 ClassesSupport()
 ```
+
 * Execution Result:
+
 ```
 a a circle with radius 1, area1 = 3,14159265358979
 a a circle with radius 6, area2 = 113,097335529233
