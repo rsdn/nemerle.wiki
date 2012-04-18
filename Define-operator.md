@@ -3,6 +3,7 @@
 - Category: Defining Operator
 - Description: Define operators in a class.
 - Code:
+
 ```nemerle
 using System;
 using System.Console;
@@ -67,7 +68,9 @@ WriteLine($"result1 = $result1");
 WriteLine($"result2 = $result2");
 WriteLine($"result3 = $result3")
 ```
+
 - Execution Result:
+
 ```
 result1 = 5/4
 result2 = 7/4
