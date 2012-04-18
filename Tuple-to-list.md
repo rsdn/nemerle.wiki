@@ -3,6 +3,7 @@
 - Category: Lists, Tuples and Options
 - Description: This sample converts a tuple to a list
 - Code:
+
 ```nemerle
 using System;
 using System.Console;
@@ -24,7 +25,9 @@ match (tupleToList(1, 2, 3, 4))
   | _       => WriteLine("no element")
 }
 ```
+
 - Execution Result:
+
 ```
 [1, 2, 3, 4]
 ```
