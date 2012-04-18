@@ -3,6 +3,7 @@
 * Category: Defining Types
 * Description: Structs are lightweight data structures, stored on the Stack. They use value equality comparison.
 * Code:
+
 ```nemerle
 using System;
 using System.Console;
@@ -39,7 +40,9 @@ def structSample()
 
 structSample()
 ```
+
 * Execution Result:
+
 ```
 b1.Width = 2
 v1.Length = 5
