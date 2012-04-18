@@ -3,6 +3,7 @@
 - Category: Lists, Tuples and Options
 - Description: Here we return an option from a function indicating the opening hours of a shop, if any.
 - Code:
+
 ```nemerle
 using System;
 using System.Console;
@@ -26,15 +27,21 @@ match (openingHours(today))
   | _            => WriteLine("The shop's not open today")
 }
 ```
+
 - Execution Result (in case of Wednesday):
+
 ```
 The shop's open today from 9:00-19:00
 ```
+
 - Execution Result (in case of Friday):
+
 ```
 The shop's open today from 9:00-17:00
 ```
+
 - Execution Result (in other cases)
+
 ```
 The shop's not open today
 ```
