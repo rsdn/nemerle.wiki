@@ -3,6 +3,7 @@
 - Category: Lists, Tuples and Options
 - Description: This sample shows simple uses of 'Fold' to accumulate a result over a list
 - Code:
+
 ```nemerle
 using Nemerle;
 using Nemerle.Collections;
@@ -16,7 +17,9 @@ def data = [("Cats", 4),
 def count = data.Fold(0, ((_, nm), acc) => acc + nm);
 WriteLine($"Total number of animals: $count")
 ```
+
 - Execution Result:
+
 ```
 Total number of animals: 14
 ```
