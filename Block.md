@@ -58,14 +58,13 @@ For example the following Nemerle code:
  {
     return: 
     {
-    when (some_cond)
-        return(42);
+      when (some_cond)
+          return(42);
 
-    do_some_stuff();
+      do_some_stuff();
 
-    33
+      33
     }
-
 } 
 ```
 
@@ -74,14 +73,12 @@ simulates the following C\# code:
 ```csharp 
 int foo() 
 {
-
   if (some_cond)
   return 42;
 
   do_some_stuff();
 
   return 33;
-
 } 
 ```
 
@@ -92,12 +89,11 @@ While the following:
  {
     while (cond)
     {
-    when (some_cond)
+      when (some_cond)
         break();
 
-    some_stuff();
+      some_stuff();
     }
-
 } 
 ```
 
@@ -139,11 +135,10 @@ importing the Nemerle.Imperative namespace, you have access to regular
 `break, continue` and `return` known from C.
 
 ```nemerle
- using Nemerle.Imperative;
+using Nemerle.Imperative;
 
 def foo1 (x) 
 {
-
   when (x > 3)
     return x * 17;
 
@@ -160,17 +155,14 @@ def foo1 (x)
     when (some_other_cond)
       return y;
   }
-
 }
 
 def foo2 () 
 {
-
   when (some_cond)
     return;
 
   foo1 (3);
-
 } 
 ```
 
