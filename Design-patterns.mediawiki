@@ -48,11 +48,18 @@ class MyFactory : Factory {}
 
 === Features ===
 * considers all public constructors in given classes
-* supports generic classes, which can be additionally constrained with concrete arguments, like ```nemerle
+* supports generic classes, which can be additionally constrained with concrete arguments, like 
+
+```nemerle
 [AbstractFactory (IntsDictionary [int, _])]
-``` creates method ```nemerle
+``` 
+
+creates method
+
+ ```nemerle
 public virtual CreateIntsDictionary [T] () : IntsDictionary [int, T] { ... }
 ```
+
 * you can add any methods / implementation of your own to the factory classes
 
 === Limitations ===
