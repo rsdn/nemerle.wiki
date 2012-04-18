@@ -3,6 +3,7 @@
 - Category: Defining Types
 - Description: Define a mutable record
 - Code:
+
 ```nemerle
 using Nemerle;
 using System;
@@ -28,7 +29,9 @@ def giveRaise(emp, increase)
 giveRaise(steve, 0.05);
 giveRaise(joe,   0.10);
 ```
+
 - Execution Result:
+
 ```nemerle
 Steve : Salary = 31500
 Joe : Salary = 49500
