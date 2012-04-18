@@ -3,6 +3,7 @@
 - Category: Quotation
 - Description: Basic quotation sample
 - Code (in separate macro library):
+
 ```nemerle
 using System.Console;
 
@@ -17,11 +18,15 @@ macro test()
   <[]>
 }
 ```
+
 - Code (you must use macro above as reference):
+
 ```nemerle
 test()
 ```
+
 - Execution Result (in compilation window):
+
 ```
 expr type is Nemerle.Compiler.Parsetree.PExpr+Literal
 expr2 type is Nemerle.Compiler.Parsetree.PExpr+Call
