@@ -3,6 +3,7 @@
 - Category: Lists, Tuples and Options
 - Description: Create some optional values, print them and match on them.
 - Code:
+
 ```nemerle
 using Nemerle;
 using Nemerle.Collections;
@@ -19,7 +20,9 @@ def data2 = None();
 WriteLine($"data2.IsSome = $(data2.IsSome)"); 
 WriteLine($"data2.IsNone = $(data2.IsNone)")
 ```
+
 - Execution Result:
+
 ```
 data = Some ((1, 3))
 data.IsSome = True
