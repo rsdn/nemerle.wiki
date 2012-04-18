@@ -3,6 +3,7 @@
 - Category: Lists, Tuples and Options
 - Description: This sample shows simple uses of lists and functions that pattern match on them.
 - Code:
+
 ```nemerle
 using Nemerle;
 using System;
@@ -27,7 +28,9 @@ def data = consume(data);
 def data = consume(data);
 WriteLine($"At end of list? $(data is [])")
 ```
+
 - Execution Result:
+
 ```
 data = [1, 2, 3, 4]
 data.Head = 1
