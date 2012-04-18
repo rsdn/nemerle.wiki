@@ -3,6 +3,7 @@
 - Category: Input/Output
 - Description: Read an entire text file as a string using .NET I/O utilities and abstractions.
 - Code:
+
 ```nemerle
 using System;
 using System.Console;
@@ -20,6 +21,7 @@ foreach (l in linesSplitIntoWords)
 ```
 
 - Execution Result:
+
 ```
 Desmond,  Barrow,  Market Place,  2
 Molly,  Singer,  Band,  12
