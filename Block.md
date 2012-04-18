@@ -6,6 +6,7 @@ any comments.
 # Description
 
 The block construct looks like this: 
+
 ```nemerle
  foo: {
    ...
@@ -20,6 +21,7 @@ its label. Such a jump transfers control flow to the end of the block
 returning value passed to the label.
 
 For example: 
+
 ```nemerle
  def x = 
    foo: {
@@ -32,6 +34,7 @@ For example:
 ```
 
 works the same as: 
+
 ```nemerle
  def x = if (some_cond) 3 else
          {
@@ -49,6 +52,7 @@ Blocks are good replacement for the `return`, `break` and `continue`
 statements known from C.
 
 For example the following Nemerle code: 
+
 ```nemerle
  foo() : int 
  {
@@ -66,6 +70,7 @@ For example the following Nemerle code:
 ```
 
 simulates the following C\# code: 
+
 ```csharp 
 int foo() 
 {
@@ -81,6 +86,7 @@ int foo()
 ```
 
 While the following: 
+
 ```nemerle
  break: 
  {
@@ -96,6 +102,7 @@ While the following:
 ```
 
 simulates: 
+
 ```csharp 
 while (cond) 
 {
