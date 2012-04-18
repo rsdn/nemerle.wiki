@@ -3,6 +3,7 @@
 - Category: Lists, Tuples and Options
 - Description: This sample convert a list to a tuple
 - Code:
+
 ```nemerle
 using Nemerle;
 using System;
@@ -18,7 +19,9 @@ def listToTuple(lst)
 def result = listToTuple([1, 2, 3, 4]);
 WriteLine(result)
 ```
+
 - Execution Result:
+
 ```
 (1, 2, 3, 4)
 ```
