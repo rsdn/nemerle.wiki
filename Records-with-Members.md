@@ -3,6 +3,7 @@
 - Category: Defining Types
 - Description: Nemerle allows values to be associated with type names, i.e. the type name can be used as a container for 'members' of that type. These are treated the same way as .NET object model members.
 - Code:
+
 ```nemerle
 using System;
 using System.Console;
@@ -54,7 +55,9 @@ module Test
   
 }
 ```
+
 - Execution Result:
+
 ```
 Point.Origin = { x = 0, y = 0 }
 Point.Origin + Vector.OneX = { x = 1, y = 0 }
