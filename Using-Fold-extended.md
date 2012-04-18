@@ -3,6 +3,7 @@
 - Category: Functions - Arrays, Lists, Seqs
 - Description: .Fold applies a given function to the collection, threading an accumulator argument through and returning a single value.
 - Code:
+
 ```nemerle
 using System;
 using System.Console;
@@ -18,7 +19,9 @@ def sentence = names.Fold("", (x, acc) => $"$acc $x");
 WriteLine($"sum = $sum");
 WriteLine($"sentence = $sentence")
 ```
+
 - Execution Result:
+
 ```
 sum = 55
 sentence =  A man landed on the moon
