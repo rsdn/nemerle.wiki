@@ -3,6 +3,7 @@
 - Category: Lists, Tuples and Options
 - Description: This sample shows simple uses of 'Map'
 - Code:
+
 ```nemerle
 using Nemerle;
 using System;
@@ -17,7 +18,9 @@ WriteLine($"Adding '1' using map = $result1");
 WriteLine($"Converting to strings using map = $result2" );
 WriteLine($"Tupling up using map = $result3")
 ```
+
 - Execution Result:
+
 ```
 Adding '1' using map = [2, 3, 4, 5]
 Converting to strings using map = [1, 2, 3, 4]
