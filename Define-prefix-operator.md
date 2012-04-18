@@ -3,6 +3,7 @@
 - Category: Defining Operator
 - Description: Define prefix operator
 - Code (in separate Macro library):
+
 ```nemerle
 namespace MacroLibrary1
 {  
@@ -24,7 +25,9 @@ def a = 9;
 def r = %+a;
 WriteLine(r);
 ```
+
 - Execution Result:
+
 ```
 10
 ```
