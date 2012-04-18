@@ -6,8 +6,7 @@ first need to add the following lines to your *web.config* file under
 compilation section).
 
 ```xml 
-<compilation debug=“true”\>
-
+<compilation debug=“true”>
          <compilers>
            <compiler 
              language="n;nemerle;Nemerle" extension=".n" warningLevel="1" 
@@ -15,8 +14,7 @@ compilation section).
              compilerOptions="/lib:path/to/nemerle/installation"
             />
          </compilers>
-
-</compilation\> 
+</compilation> 
 ```
 
 Replace the *x.x.x.xxxxx* with the version provided by
@@ -32,7 +30,7 @@ globally.
 Now you can create *test.aspx* with following content:
 
 ```aspnet 
-<%@ Language=“Nemerle” %\>
+<%@ Language=“Nemerle” %>
 
          <script runat="server">
            Page_Load(_ : object, _ : EventArgs) : void {
@@ -44,8 +42,7 @@ Now you can create *test.aspx* with following content:
              Message.Text = $"Hi $(Name.Text), welcome to ASP.NET!";
            }
          </script>
-
-<html\>
+<html>
 
              <form runat=server>
 
@@ -62,8 +59,7 @@ Now you can create *test.aspx* with following content:
                  </div>
 
               </form>
-
-</html\> 
+</html> 
 ```
 
 And everything should work fine. This scenario was tested with xsp and
@@ -84,7 +80,6 @@ code.
 
 public partial class Test : Page 
 {
-
           protected Page_Load(_ : object, _ : EventArgs) : void
           {
             Message.Text = $"You last accessed this page at: $(DateTime.Now)";
@@ -93,7 +88,6 @@ public partial class Test : Page
           {
             Message.Text = $"Hi $(Name.Text), welcome to ASP.NET!";
           }
-
 }
 ```
 
