@@ -3,6 +3,7 @@
 - Category: Arrays, Hash Tables and Dictionaries
 - Description: Create a histogram of the occurrences of particular letters
 - Code:
+
 ```nemerle
 using System.Console;
 
@@ -15,7 +16,9 @@ foreach (c when c >= 'A' && c <= 'Z' in data.ToUpper() with i)
 foreach (c in ['A' .. 'Z']) 
   WriteLine($"Number of '$c' characters = $(results[c - 'A' : int])");
 ```
+
 Execution Result:
+
 ```
 Number of 'A' characters = 1
 Number of 'B' characters = 1
