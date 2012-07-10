@@ -125,14 +125,27 @@ array [expr_0,
 </tr>
 <tr><td>
 ```csharp
-new[] { new[] {expr1, expr2, ..., exprN}, 
-        new[] {expr1, expr2, ..., exprN}
+new int[2,3]
 ```
 </td><td>
 ```nemerle
-array.[2] [ [expr1, expr2, ..., exprN] [expr1, expr2, ..., exprN]]
+array(2,3)
 ```
-</td><td> Multidimensional array array constructor.
+</td><td> Multidimensional array constructor.
+</td>
+</tr><tr><td>
+```csharp
+new[,] { {expr_0_0, ..., expr_0_n}, 
+         ..., 
+         {expr_n_0, ..., expr_n_n} }
+```
+</td><td>
+```nemerle
+array.[2] [ [expr_0_0, ..., expr_0_n], 
+            ..., 
+            [expr_n_0, ..., expr_n_n] ]
+```
+</td><td> Multidimensional array initialization.
 </td>
 </tr>
 
