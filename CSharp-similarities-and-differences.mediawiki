@@ -111,7 +111,7 @@ array (size) : array [Class]
 
 <tr><td>
 ```csharp
-new Type[] { expr_0, 
+new[] { expr_0, 
   expr_1, ..., expr_n }
 ```
 </td><td>
@@ -121,6 +121,18 @@ array [expr_0,
        expr_n]
 ```
 </td><td> The array constructor.
+</td>
+</tr>
+<tr><td>
+```csharp
+new[] { new[] {expr1, expr2, ..., exprN}, 
+        new[] {expr1, expr2, ..., exprN}
+```
+</td><td>
+```nemerle
+array.[2] [ [expr1, expr2, ..., exprN] [expr1, expr2, ..., exprN]]
+```
+</td><td> Multidimensional array array constructor.
 </td>
 </tr>
 
