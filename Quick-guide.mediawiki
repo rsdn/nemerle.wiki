@@ -47,7 +47,7 @@ Most of the BCL collection types have extended counterparts in Nemerle library, 
 
 * <code>def a = array(3);</code>: specifies the number of elements
 * <code>def b = array[1, 2, 3]</code>: specifies the elements
-
+* <code>def c = array.[2] [ [1, 2, 3] [4, 5, 6] ];</code>: multi demension array
 
 You can also specify array type:
 ```nemerle
