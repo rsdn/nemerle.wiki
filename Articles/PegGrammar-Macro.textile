@@ -282,7 +282,6 @@ mul         is expr = expr : 20 '*'s  expr : 20;
 div         is expr = expr : 20 '/'s  expr : 20;
 listConcat  is expr = expr :  5 "::"s expr :  4; // right-associative!
 
-
 p. Note the strength of binding is involved here. It looks like a left-recursive grammar. However there is more since precedence and associativity are given both. We define associativity as the difference between the strength of binding of the extreme left expandable rule and the extreme right one. If the difference is positive then the expression is right-associative. The operator ":: " is right-associative in the above example. If you try to recognize the following expression by the above parser:
 
 bc. 1 :: 2 :: 3
