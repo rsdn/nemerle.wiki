@@ -1,13 +1,13 @@
 '''Interop with .Net: Is it possible to use Nemerle compiled Assemblies in C# code?'''
 
-Yes, it is possible. From version 0.2, Nemerle is practically a full CLS consumer and extender. Thus one can extend in Nemerle any CLS compliant class created from other language and vice versa. There are of course issues with mapping of purely Nemerle features (like variants), but as long as you do not use them in public interfaces there should be no problems. You can also reference .NET generics between Nemerle and C# 2.0 freely.
+Yes, it is possible. From version 0.2 and up, Nemerle is -for all practical purposes- a full CLS consumer and extender. Thus, one can extend any CLS compliant class in Nemerle regardless of what language it was created in. Other such languages can also extend classes created in Nemerle. The one, fairly obvious, caveat is that features exclusive to Nemerle (like variants) can't be used in public interfaces. .NET generics can also be referenced between Nemerle and C# 2.0 freely.
 
 
 '''Can I create a program using Windows Forms on my Windows XP box?'''
 
-Yes, you can. You can use System.Windows.Forms for GUI (Windows platform or not yet 100% complete implementation under Mono) or Gtk# (both Windows and Linux platforms). Simplest test application using these libraries is [https://github.com/rsdn/nemerle/tree/master/ncc/testsuite/positive/form.n here].
+Yes, you can. You can use System.Windows.Forms to create GUIs for Windows (Not yet fully working in Mono). A very simple test application using these libraries is featured [https://github.com/rsdn/nemerle/tree/master/ncc/testsuite/positive/form.n here]. Gtk# is a more platform independent alternative.
 
-You can compile this program with following command:
+You can compile the example program with following command:
 
 ```nemerle
 ncc form.n -r System.Windows.Forms -o form.exe
@@ -16,12 +16,12 @@ ncc form.n -r System.Windows.Forms -o form.exe
 
 '''Could you please provide an example of a macro definition, which can be compiled with ncc?'''
 
-An exemplary macro, the code using it and the full compilation process is now described on [http://www.nemerle.org/macros.html#defining macros tutorial] page.
+An example macro, the code using it, and the full compilation process is now described on the [http://www.nemerle.org/macros.html#defining macros tutorial] page.
 
 
 '''What does "Nemerle" mean?'''
 
-It is inspired by a name of mage Nemmerle from book of Ursula K. Le Guin "A Wizard of Earthsea" (spelling with a single 'm' <b>is</b> a design decision ;-) )
+It is inspired by the name of the mage Nemmerle in Ursula K. Le Guin's book "A Wizard of Earthsea" (spelling with a single 'm' <b>is</b> a design decision ;-) )
 
 
 '''Does Nemerle run on [http://mono-project.com Mono]?'''
@@ -29,26 +29,24 @@ It is inspired by a name of mage Nemmerle from book of Ursula K. Le Guin "A Wiza
 Yes, it does. As a matter of fact, Mono is currently our primary development platform. We have developers working both on Linux (Mono) and Windows (.Net Framework 2.0). We are planning to widen our support for more .Net runtime environments.
 
 
-'''Why types of method parameters and return value cannot be inferred just like for local functions?'''
+'''Why aren't method parameter and return types in classes inferred like local function's types are?'''
 
-This is because of the documentation reason (it is better to explicitly give types in public methods) and interoperability. Type inference for private functions is still being considered.
+This is a design decision. Explicitly stating these types allows for better interoperability. Additionally, classes with explicitly stated public method types are clearer and easier to understand. Type inference for private functions is being considered.
 
 
 '''Why doesn't fun(x){x.foo} compile?'''
 
-After a long [http://www.nemerle.org/blog/archive/2004/Sep-07.html work] on better [http://nemerle.org/blog/archive/2005/Mar-13.html type inference engine] we are proud to say, that such code compiles in most cases now. The inference engine will gather information about the type of ''x'' from the use place of ''fun''.
+After a great deal of [http://www.nemerle.org/blog/archive/2004/Sep-07.html work] on a better [http://nemerle.org/blog/archive/2005/Mar-13.html type inference engine], we are proud to say that such code now compiles in most cases. The inference engine will gather information about the type of ''x'' from the usage of ''fun''.
 
 
-'''What about "break" and "continue" in Nemerle ?'''
+'''Why aren't "break" and "continue" used in Nemerle ?'''
 
-These constructs are forms of "goto" and are generally discouraged by us and against Nemerle style. We encourage structuring your code into local functions. You can also use [[block]] feature, which gives more local and expression oriented way of breaking control flow. Finally, you can just import ''Nemerle.Imperative'' namespace and use "break" and "continue" as you like.
-
+These constructs are forms of "goto", and they don't stylistically fit into Nemerle. We encourage programmers to instead structure their code into local functions by using the [[Block]] construct. Blocks are a more local and expression oriented way of breaking control flow. Though we discourage it, you can alternatively just import the ''Nemerle.Imperative'' namespace and use "break" and "continue" as you like.
 
 '''How do you debug a Macro - is there anything like Lisp's macro-expand?'''
 
-There is a compiler switch -dt, that dumps typed trees (after macro expansion) of expressions.
+There is a compiler switch -dt, that dumps the typed trees (after macro expansion) of expressions.
 
+'''What are variants internally? Are they treated as structs or classes. Are they passed by value?'''
 
-'''What are variants internally? Are they treated as structs or classes, that is, are they passed by value?'''
-
-Variants are classes internally, so they are passed by reference. Each variant option is a nested class of variant class and inherits from it. This way you can have methods in variant, which work also for every variant option.
+Variants are classes internally. Reflecting this, they are passed by reference. Every variant option is itself a nested class extending the variant in which it resides. This allows methods which work with a variant to work with its options.
