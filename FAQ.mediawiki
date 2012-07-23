@@ -41,7 +41,7 @@ After a great deal of [http://www.nemerle.org/blog/archive/2004/Sep-07.html work
 
 '''Why aren't "break" and "continue" used in Nemerle ?'''
 
-These constructs are forms of "goto", and they don't stylistically fit into Nemerle. We encourage programmers to instead structure their code into local functions by using the [[Block]] construct. Blocks are a more local and expression oriented way of breaking control flow. Though we discourage it, you can alternatively just import the ''Nemerle.Imperative'' namespace and use "break" and "continue" as you like.
+These constructs are forms of "goto", and they don't stylistically fit into Nemerle. We encourage programmers to instead structure their code into local functions and use the [[Block]] construct. Blocks are a more local and expression oriented way of breaking control flow. Though we discourage it, you can alternatively just import the ''Nemerle.Imperative'' namespace and use "break" and "continue" as you like.
 
 '''How do you debug a Macro - is there anything like Lisp's macro-expand?'''
 
