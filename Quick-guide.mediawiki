@@ -1,410 +1,244 @@
-This is a small guide to nearly all Nemerle features, specially for people coming from C#:
+This is a quick guide covering nearly all of Nemerle's features. It should be especially useful to anyone who is already familiar with C# or a similar language:
 
 == Variables ==
-
 * <code>mutable a = 5;</code>: mutable variables can be changed later
 * <code>def b = 4;</code>: normal variables cannot be changed
-In all variables, type inference works
-* <code>def c : float = 4;</code>: a type annotation
+The type of the above variables is inferred by the compiler. This is the norm, rather than the exception.
 
-== Lists ==
+Variables can be manually assigned types as follows:
+<code>def c : float = 4;</code>
 
-* <code>def nil = [];</code>: the empty list is []
-* <code>def numbers = [1, 2, 3];</code>: generate a list with those values
-* <code>def more_numbers = 4 :: numbers</code>; : :: adds a new item to the list
+* <code>def f' = f.getDerivative();</code>: variable and type names using and starting with " ' " are valid in Nemerle
 
-=== List comprehensions ===
+== Operators ==
 
-* <code>$[ (x, y) | x in list1, y in list2, x < y]</code>: get all pairs on the lists for which the condition is true.
-* <code>$[1, 3 .. 8]</code>: range from 1 to 8 step 2 (3-1)
-* <code>$[1 .. 5]</code>: range from 1 to 5 step 1
-* <code>$[ (x, y) | x in [1 .. 3], y in [2, 4 .. 10] ]</code>: generate all pairs
-[[List comprehensions|more...]]
+* <code>a = b;</code>: assignment. This operator doesn't return a value, so <code>a = b = c</code> is not allowed
+** Compound assignment is allowed: <code>a += b;</code>
+* <code>+</code>: addition and string/list concatenation
+* <code>-, *, /, %</code>: subtraction/multiplication/division/modulo
+* <code>a <-> b;</code>: swap (exchanges the values of a and b)
+* <code>++, --</code>: adds/subtracts 1 to/from a value
 
-=== Useful methods on lists ===
+=== Logical Operators ===
 
-* <code>Length, Head, Tail, Last, Nth</code>
-* <code>FirstN</code>: return first N elements of the list
-* <code>ChopFirstN</code>: return the list without the first N elements
-* <code>LastN</code>: return the last N elements
-* <code>Reverse</code>
-* <code>Remove</code>: removes an element
-* <code>Contains</code>
-* <code>Iter (f : 'a -> void)</code>: executes the function in all elements
-* <code>Map (f : 'a -> 'b)</code>: returns a new list['b], executing the function in all elements of the list['a]
-* <code>Group (f : 'a * 'a -> int)</code>: return a list of lists, grouping the elements whose function returns the same value
-* <code>FoldLeft, FoldRight</code>: returns a result of executing the function recursively on the list, with a first element, in normal or reverse order
-* <code>ForAll (f : 'a -> bool)</code>: returns true if all elements return true
-* <code>Exists (f : 'a -> bool)</code>: returns true if at least one application of the function in the elements returns true
-* <code>Find (pred : 'a -> bool)</code>: finds the first element whose predicate is true
-* <code>Filter (pred : 'a -> bool)</code>: returns a new list containing all elements whose predicate is true
-* <code>Sort (cmp : 'a * 'a -> int)</code>: sorts the list based on the method. The reason underlying the fact that the function returns an int is that CompareTo functions in .NET return an int
-* <code>RemoveDuplicates</code>
-* <code>ToArray</code>
-Most of the BCL collection types have extended counterparts in Nemerle library, that add methods such as <code>Iter</code>, <code>Map</code> or <code>Fold</code>, for example, <code>Hashtable</code> (that extends <code>Dictionary</code>) or <code>LinkedList</code>.
+* <code>==, !=</code>: equal/not equal
+* <code>x.Equals(y)</code>: compares any two objects. <code>Equals()</code> checks by reference for reference types and by value for value types (including enums) by default. Types are allowed to provide their own override of the <code>Equals</code> method, and x and y may have different types.
+* <code>>, <;, >=, <=</code>: greater than/less than/greater than or equal to/less than or equal to
+* <code>&&</code>: logical AND
+* <code>||</code>: logical OR
+* <code>!</code>: not
+You can also use <code>and/or/not</code> by opening the <code>Nemerle.English</code> namespace
 
-== Arrays ==
+=== Bit Operators ===
 
-* <code>def a = array(3)</code>: specifies the number of elements
-* <code>def b = array(2, 3)</code>: multidimensional array construction
-* <code>def c = array[1, 2, 3]</code>: specifies the elements
-* <code>def d = array.[2] [ [1, 2, 3], [4, 5, 6] ]</code>: multidimensional array initialization
+* <code>&, |, ^</code>: bit-level and/or/xor operations
+* <code>%&&, %||, %^^</code>: bit-level and/or/xor, returning true if the result is non-zero
+* <code>>>, <<</code>: right/left bit-shifting
 
-You can also specify array type:
-```nemerle
-def a = array(3) : array[byte];
-def b = array[1 : byte, 2, 3];
+=== Type Casts/Conversions ===
+
+The implicit cast operator is used if a cast cannot fail (ie when casting to a supertype):
+```
+def x : int = 12;
+def y : long = x : long;
 ```
 
-== Tuples ==
-
-* <code>def t = (1, "one");</code>: a tuple is a set of values with no name to recognise them
-* <code>def fst = t[0];</code>: use 0-based index to get the items
-
-=== Nemerle.Utility.Pair ===
-
-This class contains three methods that work with pairs (tuples of two elements):
-* <code>First</code> and <code>Second</code> retrieve the first or second element of the tuple, respectively
-* <code>Swap</code> exchanges both elements of the pair
-
-== Decisions ==
-
-* <code>when (condition) code</code>: execute code if condition is true
-* <code>unless (condition) code</code>: execute code if condition is false
-* <code>if (condition) code1 else code2</code>: execute code1 if condition is true, code2 if it is false
-
-== Loops ==
-
-* <code>for (mutable i = 0; i < 10; i++) code</code>: for loop as of in C
-* <code>foreach (i in $[0..9]) code</code> like the above, using range
-* <code>foreach (i in $[9,8..0]) code</code> reverse order
-* <code>while (condition) code</code>: execute code while condition is true
-* <code>do code while (condition)</code>: the same as above, but checks the condition at the end of the code, so it is always run at least once
-* <code>foreach (x in list) code</code>: execute the code for every member x of the enumerable collection list
-* <code>foreach (x in list with index) code</code>: like the above with available collection index
-* <code>foreach (x when x != null in list) code</code>: like the above but only for not null members
-* <code>repeat (10) code</code>: repeats the code the specified number of times
-
-== Exceptions ==
-
-* <code>throw ArgumentException();</code>: throws a new exception of the desired type
-* Syntax for try-catch-finally handler resembles the one from C#, although catch handlers use a pattern matching-like syntax:
-```nemerle
-try {
-  code
-}
-catch {
-  | e is ArgumentNullException => ...
-  | e is OverflowException => ...
-  | e is MyException when e.Reason == Reason.Warn => ...
-  | _ => ...
-}
-finally {
-  // Finally code is always executed
-  // no matter an exception were thrown or not
-}
+The explicit cast operator is used if a cast may fail:
+```
+def x : int = 12;
+def y : char = x :> char;
 ```
 
-== Variants ==
+If an implicit cast is possible, the compiler will infer it and the use of the operator is not required.
 
-* Create a variant with empty options and options with extra information
-```nemerle
-variant Volume {
-  | Max
-  | Min
-  | Other { v : int }
-}
-```
-* <code>def v1 = Volume.Max ();</code>: an empty constructor is used for empty options
-* <code>def v2 = Volume.Other (5);</code>: the constructor for non-empty elements gets all fields as parameters, in the order they were written in code
-* You need to include <code>[XmlSerializable]</code> on top of the variant to make it serializable via XML
+== $-Notation ==
 
-=== Enums ===
+$-Notation is the simplest way of inserting variables' values into strings in Nemerle.
 
-As in C#, are just a good face for ints:
-```nemerle
-enum Seasons {
-  | Spring
-  | Autumn
-  | Winter
-  | Summer
-}
-```
-
-== Nullable types ==
-
-Value-types (structs) cannot be null (that's a platform requirement). However, sometimes you need nullable integers or booleans.
-* <code>def t : int? = 3;</code>: declare a new nullable int with a value
-* <code>def t : int? = null;</code>: declare a new nullable int with null value
-* <code>when (t != null) {...}</code>: boolean expressions are overloaded to check for values on nullable types. This is the same as saying <code>when (t.HasValue) {...}</code>
-* <code>a = b ?? -1;</code>: <code>a</code> gets the wrapped value of <code>b</code> if is isn't null. Otherwise, it gets the value after the two question marks
-* <code>a = b?.P;</code>: Returns <code>P</code> if <code>b</code> is not null, or default(<code>typeof(b.P)</code>) otherwise. Avoids NullReferenceException. The left side of the operator (<code>b</code>) must be a reference type.
-
-== Pattern Matching ==
-
-=== Literal matching ===
-
-* Numbers:
-```nemerle
-match (value) {
-  | 1 => "one"
-  | 2 => "two"
-  | _ => "more"
-}
-```
-
-* Strings:
-```nemerle
-match (value) {
-  | "one" => 1
-  | "two" => 2
-  | _ => 0
-}
-```
-* Enums:
-```nemerle
-match (value) {
-  | Seasons.Spring
-  | Seasons.Summer => "hot"
-  | _ => "cold"
-}
-```
-
-=== List matching ===
-```nemerle
-match (some_list) {
-  | [42, 42] => "two forty-two"
-  | [42, _] => "forty-two on first position of two-element list"
-  | [_, 42] => "forty-two on second position of two-element list"
-  | 42 :: _ => "forty-two on first position"
-  | _ :: 42 :: _ => "forty-two on second position"
-  | [] => "an empty list!"
-  | _ => "another list"
-}
-```
-
-=== Variable pattern ===
-
-Binds the variable names:
-```nemerle
-def display (l) {
-  match (l) {
-    | head :: tail =>
-      Write ($ "$head, ");
-      display (tail)
-    | [] =>
-      WriteLine ("end")
-  }
-}
-```
-
-=== Tuple pattern ===
-
-```nemerle
-match (tuple) {
-  | ( 42, _ ) => "42 on first position"
-  | ( _, 42 ) => "42 on second position"
-  | ( x, y ) => $"( $x, $y )"
-}
-```
-
-=== Type check ===
-
-Checks if the value is of given type, binding the new value with the new type
-```nemerle
-def check (o : object) {
-  match (o) {
-    | i is int => $"An int: $i"
-    | s is string => $"A string: $(s.ToUpper())"
-    | _ => "Object of another type"
-  }
-}
-```
-
-=== Record pattern === 
-
-Binds on field or properties
-```nemerle
-def check_class (c) {
-  match (c) {
-    | MyClass where (foo = 0) => true
-    | _ => false
-  }
-}
-```
-If the type is known to the compiler, the <code>where</code> clause is not needed
-```nemerle
-def check_class (c) {
-  match (c) {
-    | (foo = 0) => true
-    | _ => false
-  }
-}
-```
-
-=== as pattern ===
-
-Binds a value matched with an identifier
-```nemerle
-variant Foo {
-  | A { x : int; mutable y : string; }
-  | B
-}
- 
-match (some_foo ()) {
-  | A (3, _) as a =>
-    a.y = "three";
-  | _ => {}
-}
-```
-
-=== Type hint pattern ===
-
-Used to explicitly declare types where the compiler cannot infer it
-```nemerle
-def foo (l) {
-  | (s : string) :: _ => s [0]
-  | [] => '?'
-}
-```
-
-=== with clause ===
-
-Used to specify a default value in cases where we need to match both a small and a big structure with the same code.
-```nemerle
-def foo (_) {
-  | [x] with y = 3
-  | [x, y] => x * y
-  | _ => 42
-}
-```
-
-=== Regular Expressions match ===
-
-```nemerle
-regexp match (str) {
-  | "a+.*" => printf ("a\n");
-  | @"(?<num : int>\d+)-\w+" => printf ("%d\n", num + 3);
-  | "(?<name>(Ala|Kasia))? ma kota" =>
-     match (name) {
-       | Some (n) => printf ("%s\n", n)
-       | None => printf ("noname?\n")
-     }
-  | _ => printf ("default\n");
-}
-```
-
-you must add a reference to Nemerle.Text to use this functionality
-(using Nemerle.Text)
-
-== Yield ==
-
-* Works as in C#, used for enumerating sequences:
-```nemerle
-Range (from : int, to : int) : IEnumerable[int] {
-  for (mutable i = from; i <= to; i++)
-    yield i;
-}
-```
-
-== Imperative programming and Blocks == 
-To use <code>return</code>, <code>break</code> and <code>continue</code> we need to open the <code>Nemerle.Imperative</code> namespace:
-* <code>return x;</code>: cuts the execution of the function, method or property, stablishing x as the return value
-* <code>continue;</code>: on a loop, continues with the next iteration
-* <code>break;</code>: on a loop, cuts the execution of the loop and continues with the following code
-Blocks are a set of instructions, preceded with an identifier and a colon. The result of the block is the last value computed, except if the name of the block is used,along with the return value, to jump out the block.
-```nemerle
-def x =
-  foo: {
-    when (some_cond) foo (3); // if some_cond is true, the block will return 
-    qux ();
-    42 // else it will return 42
-  }
-```
-
-[[Block|more...]]
+* <code>def s = $"The number is $i";</code>: replaces $i with the string value of i
+* <code>def s = $"$x + $y = $(x+y)";</code>: replaces $(...) with the string value of whatever is inside the parentheses. Useful for accessing members, performing calculations, and placing text immediately next to variables
 
 == Functions ==
 
-* Functions can be declared inside methods, and type inference works for them:
-```nemerle
-public Greet (people : list[string]) : void {
-  def say_hello (s) {
-    System.Console.WriteLine ($"Hello $s");
-  }
+Functions in Nemerle are declared either locally or as methods and return the value of their final statement.  Regardless of how they are declared, they will generally look as follows:
 
-  foreach (person in people)
-    say_hello (person);
+```nemerle
+add(a : int, b : int) : int {
+  a + b; //This function returns a + b.
 }
 ```
-* <code>compute (f : int * int -> int, x : int, y : int) { ... }</code>: functions can be passes as parameters, whose types are divided by * and its return type is told after ->
-* <code>compute ( fun (x, y) { x + y }, 3, 4)</code>: anonymous functions can be created inline, just preceding them with fun and its list of parameters
-* <code>compute ( (x, y) => x + y, 3, 4)</code>: anonymous functions have multiple forms
-* <code>def addFive = compute (fun (x, y) { x + y }, _, 5)</code>: partial application, substitutes one or more parameters, then yielding another function with a smaller set of parameters
-* <code>def addFive = _ + 5;</code>: partial application substituting the parameter with _
-* <code>def name = _.Name;</code>: you can also use this type of partial application to access members
-* <code>lambda x -> Console.WriteLine (x)</code>: a easier construct to create a function with just one parameter
 
-== String formatting ==
+=== Methods ===
 
-* <code>def s = $"The number is $i";</code>: insert the value of the variable i where $i is placed
-* <code>def s = $"$x + $y = $(x+y)";</code>: $(...) can be used to make calculations or access members
+When declared as a method, a function's return and parameter types must be explicitly stated:
 
-=== print Functions ===
-These functions require opening the Nemerle.IO namespace:
-* <code>print (value), sprint, fprint</code>: substitutes variable names with $ notation in the string and returns it to Console, string or TextReader, respectively
-* <code>printf (value), sprintf, fprintf</code>: as above, but with formatting
-* <code>scanf (format), sscanf, fscanf</code>: returns a string extracted from console, string or TextReader that keeps the specified format
+```nemerle
+class Greeter{
+  public Greet (name : string) : void { //Note the explicit types.
+    System.Console.Write($"Hello $(name)!");
+  }
+}
+```
 
-== Type conversions ==
+=== Local Functions ===
 
-* <code>def s = n :> int;</code>: cast may fail with an InvalidCastException
-* <code>def s = n : int;</code>: cast cannot fail, only for supertypes
+Functions can be declared locally within methods and other functions. When declared locally, parameter and return types can be inferred.
+```nemerle
+class Greeter{
+  public GreetTwice (name : string) : void { //A function declared as a method. Types must be explicitly stated.
+    def sayHello(name) { //The types of this function are inferred
+      System.Console.Write($"Hello $(name)!");
+    }
 
-== Namespaces ==
+    sayHello(name);
+    sayHello(name);
+  }
+}
+```
 
-* <code>namespace NS { ... }</code>: declares a new namespace
-* <code>using System;</code>: open the namespace, that is, makes all members inside it not to requiere full qualifying. It also opens namespace inside it (different with C#)
-* <code>using System.Console;</code>: open the type, making its methods visible
-* <code>using C = System.Console;</code>: create an alias to refer the type or namespace
+=== Function Types ===
 
-== Classes and Modules == 
+Functions have types in Nemerle. Function types take the form of:
+
+```nemerle
+parameterTypes -> returnType
+```
+
+The type of the function
+```nemerle
+doSomething(i : int, c : char, s : string) : long {
+  //Or don't do something.
+}
+```
+is:
+
+```nemerle
+int*char*string -> long
+```
+
+Note that parameter types use the same notation as [[Quick-Guide#wiki-Tuples|tuple]] types.
+
+=== Functions as Parameters ===
+
+Functions may use other functions as parameters:
+```nemerle
+def compute(f : int*int -> int, x : int, y : int){
+  f(x,y)
+}
+
+def add(a, b){a + b}
+def mul(a, b){a * b}
+
+compute(add,2,3); //Returns 5
+compute(mul,2,3); // Returns 6
+```
+
+=== Anonymous Functions and Partial Applications ===
+
+All anonymous functions can be created using two different syntaxes:
+* <code>compute ( fun (x, y) { x + y }, 3, 4)</code>: The fun keyword.
+* <code>compute ( (x, y) => x + y, 3, 4)</code>: This alternate form.
+
+The following syntax can be used for single variable functions:
+```nemerle
+def addFive = _ + 5;
+addFive(10); // returns 15
+```
+
+It can also be used to access members:
+```nemerle
+def getName = _.name;
+getName(hasName); //returns hasName.name
+```
+
+A partial application replaces one or more parameters of a function with some known value and yields another function with fewer parameters:
+```nemerle
+def addFive = compute (fun (x, y) { x + y }, _, 5);
+addFive(6); // returns 11
+```
+
+=== Parameter Modifiers ===
+
+Methods (but not local functions) may be passed arguments by reference using the 'ref' and 'out' modifiers.
+
+Values passed using 'ref' must be initialized first:
+```nemerle
+public module Mod{
+  public static Main(): void{
+    mutable a = 3141, b = 2718;
+    Mod.swap(ref a, ref b);
+    System.Console.WriteLine($"a == $a and b == $b"); //Prints "a == 2718 and b == 3141"
+  }
+  
+  public swap(a : ref int, b : ref int) : void{
+    def temp = a;
+    a = b;
+    b = temp;
+  }
+}
+```
+
+Values passed using 'out' do not need to be initialized first:
+```nemerle
+public module Mod{
+  public static Main(): void{
+    mutable a, b;
+    Mod.init(out a, out b);
+    System.Console.WriteLine($"a == $a and b == $b"); //Prints "a == 2718 and b == 3141"
+  }
+  
+  public init(a : out int, b : out int) : void{
+    a = 2718;
+    b = 3141;
+  }
+}
+```
+
+=== Default Parameter Values/Passing Arguments By Name ===
+Parameters can be given default values, and arguments may be passed to functions using parameters' names:
+```nemerle
+def add(a = 4,b = 5){
+  a + b;
+}
+
+add() //returns 9
+add(10) //returns 15
+add(10,10) //returns 20
+add(b = 20) //returns 24
+add(b = 20, a = 30) //returns 50
+```
+
+== Classes and Modules ==
 
 * <code>class Example { ... }</code>: creates a class Example
-* <code>module Example { ... }</code>: creates a module Example, that is, a class with all members static
+* <code>module Example { ... }</code>: creates a module Example. A module is a class in which all members are static.
 
-=== Interfaces ===
+=== Access Modifiers ===
 
-Defines a set of public methods an adhering class must implement
-```nemerle
-interface IExample {
-  Method() : void;
-}
+* <code>public</code>: can be accessed from anywhere.
+* <code>private</code>: can only be accessed by the class itself.
+* <code>protected</code>: can be accessed by the class itself and child classes.
+* <code>internal</code>: public within the assembly (DLL or EXE) where it was defined, and inaccessible elsewhere.
+* <code>protected internal</code>: public within the assembly (DLL or EXE) where it was defined, and protected elsewhere.
 
-class Example : IExample {
-  public Method () : void { ... }
-}
-```
+=== Other Modifiers ===
 
-== Accessibility ==
+For Methods and Fields
+* <code>static</code>: Only a single instance exists. This instance is accessed statically: <code>ClassName.StaticMember()</code>
 
-* <code>public</code>: everyone can access
-* <code>internal</code>: only classes in the current assembly (DLL or EXE) can access
-* <code>private</code> only current type can access
-* <code>protected</code>: access is limited to current type and its derived types
-* <code>protected internal</code> means protected or internal - access limited to derived types or types in the current assembly
+Fields Only:
+* <code>mutable</code>: Makes a field modifiable. Fields are immutable (read-only) by default.
+* <code>volatile</code>: Specifies that the field must always be read-from/written-to memory. Useful for multithreaded programs.
 
-== Modifiers ==
+Methods Only:
+* <code>extern</code>: Used with <code>DllImportAttribute</code> to call native code.
 
-* <code>static</code>: no instance is needed for accessing
-* <code>mutable</code>: if not set for field, they are read-only
-* <code>volatile</code>: only for fields, it means that the field has to be always read from the memory, and written instantly. Useful for multithreaded programs
-* <code>extern</code>: used on methods, along with DllImport attributes to call out to native code
-* <code>partial</code>: only on type definitions, it means that a given type definition is split across several files
+Other:
+* <code>partial</code>: Only used with type definitions. Indicates a given type definition is split across several files.
 
-== Constructors ==
+=== Constructors ===
 
-* Take <code>this</code> as its name:
+Constructors look like methods but use <code>this</code> for their name:
 ```nemerle
 class Example {
   mutable Name : string;
@@ -413,9 +247,9 @@ class Example {
   }
 }
 ```
-* <code>def n = Example ("serras");</code>: no <code>new</code> keyword is used to create new objects
+* <code>def n = Example ("serras");</code>: creates a new instance. No 'new' keyword is required.
 
-=== Static Constructors ===
+==== Static Constructors ====
 
 Executed once per type. No parameters.
 ```nemerle
@@ -424,7 +258,7 @@ class Example {
 }
 ```
 
-=== [[Record] macro] ===
+==== [Record macro] ====
 
 Generates a constructor which assigns a value to every field:
 ```nemerle
@@ -442,74 +276,67 @@ class Point {
 }
 ```
 
-== Inheritance ==
+=== Inheritance ===
 
-* <code>class Human : Mammal { ... }</code>: class Human inherits from Mammal, or implements Mammal interface
+* <code>class Human : Mammal { ... }</code>: class Human inherits from Mammal or implements the interface Mammal 
 
-=== Modifiers ===
+==== Inheritance Modifiers ====
 
-* <code>abstract</code>: the method contains no actual implementation, that must be provided in child classes
-* <code>override</code>: redefinition of a virtual or abstract method
-* <code>virtual</code>: the most derived method will always be called
-* <code>new</code>: allows name redefinition in nested or derived classes
-* <code>sealed</code>: no derivation or redefinition is possible in derived classes
+* <code>abstract</code>: The method contains no actual implementation, and must be overridden by a child class.
+* <code>virtual</code>: The method may be overridden by child classes.
+* <code>override</code>: Indicates that the method redefines an abstract or virtual method.
+* <code>sealed</code>: Used in conjunction with override. Indicates that no further derivation or redefinition is possible.
+* <code>new</code>: Allows name redefinition in nested or derived classes.
 
-== Parameters ==
+==== Interfaces ====
 
-* <code>method (x : int, y : int, z : bool = false) { ... }</code>: default parameters
-* <code>method (i : ref int) { ... }</code>: passes the parameter by reference, that is, changing the actual value
-* <code>method (i : out int) { ... }</code>: specifies an out parameter, used for returning values
-* Values passed as <code>ref</code> or <code>out</code> parameters must be decorated with the <code>ref</code> or <code>out</code> keyword
-* <code>Write (method (3, z = true, y = 1));</code>: parameter names can be used, after unnamed ones
-
-== Properties ==
-
+Defines a set of public methods an adhering class must implement
 ```nemerle
-public Property : string {
-  get { property }
-  set { property = value }
+interface IExample {
+  Method() : void;
+}
+
+class Example : IExample {
+  public Method () : void { ... }
 }
 ```
 
-=== Property Accessors ===
+=== Properties ===
 
-* <code>[Accessor (Sum)] mutable sum : int;</code>: generate a public property with name Sum, getting the value from the field sum, with just a getter
-* <code>[Accessor (Sum, flags=Internal)] mutable sum : int;</code>: change the accessibility
-* <code>[Accessor (Sum, flags=WantSetter)] mutable sum : int;</code>: generate both getter and setter
-* <code>[Accessor] mutable sum_of_sam : int;</code>: property name used, capitalized and underscores removed : SumOfSam
+Properties are syntactic sugar for using setter/getter methods.
 
-[[Accessor-macros|more...]]
-
-=== Flag Accessors ===
-
-For setting individual bits of enumerations fields, making boolean propeties:
 ```nemerle
-[System.Flags] enum States {
-  | Working = 0x0001
-  | Married = 0x0002
-  | Graduate = 0x0004
-}
+class Example{
+  private mutable minutes: int;
 
-[FlagAccessor (Working, Married, Graduate, flags=WantSetter)]
-mutable state : States;
-```
+  public Hours : int {
+    get { minutes/60 }
+    set { minutes = 60*value }  //a setter can be excluded to create a read-only variable
+  }
 
-=== Indexers ===
-```nemerle
-class Table {
-  public Item [row : int, column : int] {
-    get { ... }
-    set { ... }
+  public Minutes: int {
+    get { minutes }
+    set { minutes = value }
   }
 }
 ```
 
-== Operator Overloading ==
+==== Property Accessors ====
 
+* <code>[Accessor (Sum)] mutable sum : int;</code>: generates a public property named <code>Sum</code>, getting the value from the field <code>sum</code>. Only a getter is generated.
+* <code>[Accessor (Sum, flags=Internal)] mutable sum : int;</code>: changes the accessibility
+* <code>[Accessor (Sum, flags=WantSetter)] mutable sum : int;</code>: generates both a getter and setter
+* <code>[Accessor] mutable sum_of_sam : int;</code>: generates the property <code>SumOfSam</code>
+
+[[Accessor-macros|more...]]
+
+=== Operator Overloading ===
+
+Operator overloads are defined using <code>@</code>: 
 ```nemerle
-[Record]
+[Record] //Creates a constructor which sets all fields in the order defined.
 class Vector {
-  [Accessor] x : double;
+  [Accessor] x : double; //Creates a property X
   [Accessor] y : double;
   [Accessor] z : double;
 
@@ -517,325 +344,836 @@ class Vector {
   public static @+ (v1 : Vector, v2 : Vector) : Vector {
     Vector (v1.X + v2.X, v1.Y + v2.Y, v1.Z + v2.Z)
   }
- 
-  // implicit cast operator
+
+  // Overrides the implicit cast operator to allow the conversion of a Point to a Vector.
   public static @: (p : Point) : Vector {
     Vector (p.X, p.Y, p.Z)
   }
 
-  // explicit cast operator
+  // Overrides the explicit cast operator to allow the conversion of a double to a Vector.
   public static @:> (p : double) : Vector {
     Vector (p, 0.0, 0.0)
   }
 }
 ```
 
-''':''' operator will be used by compiler to automatically convert from one value to another if it is needed, like passing object
-to method expecting some different type. Cast ''':>''' must be explicitly written by user, like ''def x = A() :> B;''
+Implicit casts (the ''':''' operator) will be automatically used by the compiler to convert from one type to another when assigning values or passing arguments to functions. Explicit casts (the ''':>''' operator) must be manually stated.
 
-== Delegates and Events ==
-
-* <code>delegate Foo (_ : int, _ : string) : void;</code>: creates a new delegate type
-* <code>def f1 = Foo (method);</code>: creates a delegate instance containing a reference to a method or function
-* <code>def f2 = Foo ( fun (i, s) { ... } );</code>: creates a delegate containing an anonymous function
-* <code>event MyEvent : Foo;</code>: creates an event field of delegate type Foo
-* <code>Foo += method;</code>: adds a method to the delegate
-* <code>Foo -= method;</code>: remove a method from the delegate
-* <code>Foo (2, "two");</code>: invokes a delegate, that is, calls all the methods in it, in the order they were added, passing these parameters
-
-== Genericity ==
-
-* A generic type:
+Hence:
 ```nemerle
-class Example[T] {
-  mutable item : T;
-  public foo [Z] () : void { }
-}
+needsVector(somePoint); //A Point can be passed to a function which needs a Vector without writing out a cast.
+needsVector(someDouble :> Vector); //A double must be explicitly converted
 ```
-* Generic functions, variants and methods use the same syntax
-* <code>def x = Example[int].foo.[string]();</code>: for rare cases where generic parameter cannot be inferred
 
-=== Constraints ===
-
-* <code>class Example['a] where 'a : IComparable['a] { ... }</code>: 'a must implement or inherit the class or interface stated
-* <code>class Example['a] where 'a : class {...}</code>: 'a must be a reference type
-* <code>class Example['a] where 'a : struct {...}</code>: 'a must be a value type
-* <code>class Example['a] where 'a : enum {...}</code>: 'a must be an enumeration type
-* <code>class Example['a] where 'a : new () {...}</code>: 'a must implement a parameterless constructor. That's the only way you can create instances of classes defined by type parameters
-
-=== Co- and contra-variance ===
-
-* <code>class Example[+T] { ... }</code>: makes the argument type covariant, that is, you can assign, to a variable of type <code>Example[T]</code> an instance of <code>Example[U]</code> if U subclasses T (for example, you could assign an instance of <code>Example[string]</code> to an <code>Example[object]</code> variable). Covariant type parameters can only be used as return types.
-* <code>class Example[-T] { ... }</code>: makes the argument type contravariant, that is, you can assign, to a variable of type <code>Example[T]</code> an instance of <code>Example[U]</code> if T subclasses U (for example, you could assign an instance of <code>Example[object]</code> to an <code>Example[string]</code> variable). Contravariant type parameters can only be used as argument types or in generic interfaces.
-
-== Extension methods ==
-
-* You can declare an extension method by adding <code>this</code> to the first parameter:
+=== Indexers ===
+Indexers allow access to an internal storage array within a class:
 ```nemerle
-namespace ExtensionExample {
-  class ExtensionClass {
-    public static PlusOne (this i : int) {
-      i + 1
-    }
+class Table [T]{
+  private storage : array[array[T]];
+  
+  this(width : int, height : int){
+    //initialize storage
+  }
+
+  public Item[row : int, column : int] : T {
+    get { storage[row][column]}
+    set { storage[row][column] = value;}
   }
 }
-```
-[[Extension methods|more...]]
 
-* You need to open the namespace to use the extension method as member methods:
-```nemerle
-using ExtensionExample;
-
-def n = 3;
-def m = n.PlusOne (); // that will call the extension method
+def someTable = Table(11,11);
+t[3,1] = 4159265;
 ```
 
-== Design by contract ==
+=== Design By Contract ===
 
-All types needed are included in the <code>Nemerle.Assertions</code> namespace. By default, if contract is violated a <code>Nemerle.AssertionException</code> is thrown. You can change it by means of <code>otherwise</code>
+==== With Methods ====
+Methods may use design by contract to check arguments and values before or after running. The namespace <code>Nemerle.Assertions</code> must be imported to do this.
 
 ```nemerle
-getfoo (i : int) : int
-requires i >= 0 && i < 5 otherwise throw
-  System.ArgumentOutOfRangeException ()
-{ ... }
-```
+using Nemerle.Assertions;
 
-=== Preconditions ===
-
-* On a method:
-```nemerle
-class String 
-{
-  public Substring (startIdx : int) : string 
-  requires startIdx >= 0 && startIdx <= this.Length
-  { ... }
+public class Example{
+  public DoSomething(mutable i : int) : int
+    requires 0 <= i && i <= 5 otherwise throw System.ArgumentException() //Checked before running.
+    ensures CleanUp() otherwise throw System.Exception("Clean Up failed.") //Checked after running.
+    {...}
 }
 ```
-* On a parameter:
+
+If otherwise is not included and a contract is violated, then a <code>Nemerle.AssertionException</code> will be thrown by default.
+
+Parameters may also be checked individually:
 ```nemerle
 ConnectTrees (requires (!tree1.Cyclic ()) tree1 : Graph,
               requires (!tree2.Cyclic ()) tree2 : Graph, 
-              e : Edge) : Graph 
+              e : Edge) : Graph
 { ... }
 ```
 
-=== Postconditions ===
-
+==== Using Invariants ====
+An invariant is a statement/function which should always evaluate to true. Classes declare invariants as follows:
 ```nemerle
-public Clear () : void
-ensures this.IsEmpty
-{ ... }
+using Nemerle.Assertions;
+
+class Example
+invariant IntegrityCheck() //A public function or one which uses expose can never be used here.
+{
+  mutable x : int;
+  mutable y : int;
+
+  private IntegrityCheck() : bool{
+    if(x>0)
+      x <= y && y <= 99
+    else
+      x != y
+  }
+}
 ```
 
-=== Class invariants === 
-
-* Assign class invariants:
-```nemerle
-class Vector [T]
-invariant position >= 0 && position <= arr.Length
-{ ... }
-```
-* Use <code>expose</code> to change the invariants
+Invariants will be evaluated when public functions return and whenever <code>expose</code> is used:
 ```nemerle
 expose (this) {
   x += 3;
   y += 3;
-}
+}//Invariants will be checked at the end of this block of code.
 ```
+
+An assertion exception is raised if an invariant returns false.
 
 [[Design by contract macros|more...]]
 
-== Lazy evaluation ==
+== Namespaces ==
 
-* <code>def l = lazy (MethodWithBigCost ());</code>: declares a variable whose value will be retrieved only when needed
-* <code>method ([Lazy] x : int, y : int) { ... }</code>: the parameter will only be fetched in rare cases
-* The field <code>Next</code> will only be evaluated when requested, because or its <code>LazyValue</code> type:
+Namespaces are objects which may hold classes, modules, and other namespaces.
+
+* <code>namespace SomeSpace { ... }</code>: declares a new namespace
+* <code>using SomeSpace;</code>: opens the namespace (All objects in <code>SomeSpace</code> are now in scope)
+* <code>using System.Console;</code>: opens the type, making its static methods visible
+* <code>using C = System.Console;</code>: creates an alias referring to a type/namespace
+
+=== Extension Methods ===
+
+Extension methods are syntactic sugar for using a method from a module in a namespace on an object:
+<code>MathSpace.Functions.Root(someInt)</code> could be shortened to <code>someInt.Root()</code> for example.
+
+To create extension methods, create a module inside of a namespace, and then add public methods whose first parameter is named 'this':
+```nemerle
+namespace ExtensionSpace {
+  module Extensions {
+    public PlusOne (this i : int) {
+      i + 1
+    }
+    public PlusOne (this i : string) {
+      i + "1"
+    }
+  }
+}
+```
+
+To use extension methods, simply import the namespace where they were defined:
+```nemerle
+using ExtensionSpace;
+
+def a = 3;
+def b = "string";
+WriteLine(a.PlusOne());
+WriteLine(b.PlusOne());
+```
+
+A class's public static members could also be used to create extension methods, but creating a separate module for them is clearer.
+
+[[Extension methods|more...]]
+
+== Generics ==
+
+An example of a generic class and methods:
+```nemerle
+public class Example[T] {
+  public mutable item : T;
+  public foo [Z] (val : Z) : Z {
+    val;
+  }
+  public bar [C] () : void {}
+}
+```
+
+Generic types can be inferred:
+```nemerle
+def a = Example(); //The class from above.
+a.item = "Using Nemerle prevents carpal tunnel syndrome!";
+System.Console.WriteLine(a.item);
+```
+
+* Generic functions, variants, and methods all use the same syntax.
+* <code>def x = Example[int].bar.[string]();</code>: explicitly sets types. For the rare cases in which generic parameters cannot be inferred
+
+=== Generic Type Constraints ===
+
+* <code>class Example[T] where T : IComparable[T] { ... }</code>: T must implement or inherit the class or interface stated
+* <code>class Example[T] where T : class {...}</code>: T must be a reference type
+* <code>class Example[T] where T : struct {...}</code>: T must be a value type
+* <code>class Example[T] where T : enum {...}</code>: T must be an enumeration type
+* <code>class Example[T] where T : new () {...}</code>: T must implement a parameterless constructor. This is the only way to create a new T within Example.
+
+=== Covariance and Contravariance ===
+
+* <code>class Example[+T] { ... }</code>: makes the argument type covariant. Covariant type parameters can only be used as return types.
+
+* <code>class Example[-T] { ... }</code>: makes the argument type contravariant. Contravariant type parameters can only be used as argument types or in generic interfaces.
+
+Covariance Defined: If Child extends Parent, an instance of <code>Example[Child]</code> could be assigned to a variable of type <code>Example[Parent]</code>. An instance of <code>Example[string]</code> could be assigned to an <code>Example[object]</code> variable.
+
+Contravariance Defined: If Child extends Parent, an instance of <code>Example[Parent]</code> could be assigned to a variable of type <code>Example[Child]</code>. An instance of <code>Example[object]</code> could be assigned to an <code>Example[string]</code> variable.
+
+== Reflection ==
+
+=== The 'is' Keyword ===
+
+Runtime type-checking can be performed using <code>is</code>:
+```nemerle
+def someObject = getSomeObject();
+when(someObject is string){
+  (someObject  :> string).ToUpper();
+}
+```
+The above can be done more efficiently with [[Quick Guide#wiki-Pattern_Matching | pattern matching]].
+
+==Standard Types==
+
+=== Lists ===
+
+* <code>def nil = [];</code>: an empty list
+* <code>def numbers = [1, 2, 3];</code>: creates a list with the values between the brackets
+* <code>def more_numbers = 4 :: numbers;</code> : :: adds a new item to the list
+* <code>def list3 = list1 + list2;</code> : :: concatenates two lists
+
+==== List Comprehensions ====
+
+* <code>$[ (x, y) | x in list1, y in list2, x < y]</code>: gets all pairs on the lists for which the condition is true.
+* <code>$[1 .. 5]</code>: integers 1 through 5 stepping by 1
+* <code>$[1, 3 .. 8]</code>: integers 1 through 8 stepping by 2 (3-1 = 2)
+* <code>$[ (x, y) | x in [1 .. 3], y in [2, 4 .. 10] ]</code>: generates all pairs
+[[List Comprehensions|more...]]
+
+==== Useful Properties on Lists ====
+* <code>Length : int</code>: the length of the list
+* <code>Head : T</code>: the first element in the list
+* <code>Last : T</code>: the last element in the list
+* <code>Tail : list[T]</code>: a new list starting at the old list's second element
+
+==== Useful Methods on Lists ====
+
+
+* <code>FirstN(int : n) : list[t]</code>: returns the first N elements of the list
+* <code>ChopFirstN(int : n) : list[t]</code>: returns the list without the first N elements
+* <code>LastN(int : n) : list[t]</code>: returns the last N elements of the list
+* <code>Reverse() : list[T]</code>: returns the reversed list
+* <code>Remove(item : T) : list[T]</code>: returns the list with all instances of <code>item</code> removed
+* <code>Contains(item : T) : bool</code> returns true/false if the list does/doesn't contain <code>item</code>
+* <code>Iter (f : T -> void) : void</code>: calls the given function using each element in the list as an argument
+* <code>Map (f : T -> T') : list[T']</code>: executes <code>f</code> using each element in the <code>list[T]</code> and returns the results as a new <code>list[T']</code>
+* <code>Sort (cmp : T * T -> int)</code>: returns a new sorted list. Equality is determined by <code>f</code>, a function which compares two <code>T</code>s and returns 1, 0, or -1 if the first T is greater than, equal to, or less than the second.
+* <code>Group (f : T * T -> int) : list[list[T]]</code>: Returns a <code>list[list[T]]</code> where each sub-list contains all elements which are considered equal. Equality is determined as in <code>Sort()</code>
+* <code>FoldLeft(acc : T', f : T*T' -> T') : T'</code>: returns the result of executing <code>f</code> recursively on the list. [[Fold Example | more details]]
+* <code>FoldRight(acc : T', f : T*T' -> T') : T'</code>: like <code>FoldLeft()</code>, but works through the list backwards.
+* <code>ForAll (f : T -> bool) : bool</code>: returns true if <code>f</code> returns true for all items in the list
+* <code>Exists (f : T -> bool) : bool</code>: returns true if <code>f</code> returns true for any item in the list
+* <code>Find (pred : T -> bool) : Option[T]</code>: returns, as an [[Quick-Guide#wiki-Options|option]], the first element <code>pred</code> returns true with
+* <code>Filter (pred : T -> bool) : list[T]</code>: returns a new list containing all elements <code>pred</code> returns true with
+* <code>RemoveDuplicates() : void</code>: removes duplicate elements
+* <code>ToArray() : array[T]</code>: returns the list as an array
+
+Most of the BCL collection types have extended counterparts in the Nemerle library which contain many of the above methods. <code>Nemerle.Collections.Hashtable</code> extends <code>System.Collections.Generic.Dictionary</code> for example.
+
+=== Arrays ===
+
+* <code>def a = array(3);</code>: specifies the number of elements
+* <code>def b = array[1, 2, 3]</code>: specifies the elements
+
+
+You can also specify array type:
+```nemerle
+def a = array(3) : array[byte];
+def b = array[1 : byte, 2, 3];
+mutable c : array[byte];
+```
+
+=== Tuples ===
+
+* <code>def t = (1, "one", 'c');</code>: a tuple is a set of values surrounded by parentheses
+* <code>int*string*char</code>: is the type of the above tuple
+* <code>def fst = t[0];</code>: tuples use a 0-based index to retrieve items
+
+==== Nemerle.Utility.Pair ====
+
+This class contains three methods that work with pairs (tuples of two elements):
+* <code>First</code> and <code>Second</code> retrieve the first or second element of the tuple, respectively
+* <code>Swap</code> exchanges both elements of the pair
+
+=== Variants ===
+
+* The following creates a variant with two empty options and one option with extra information:
+```nemerle
+variant Volume {
+  | Max
+  | Min
+  | Other { v : int }
+}
+```
+* <code>def v1 = Volume.Max ();</code>: an empty constructor is used for empty options
+* <code>def v2 = Volume.Other (5);</code>: the constructor for non-empty elements uses all fields as arguments (in the order they were written)
+* You need to include <code>[XmlSerializable]</code> on top of a variant to make it serializable via XML
+
+=== Enums ===
+
+As in C#, enums are just syntactic sugar for a list of ints:
+```nemerle
+enum Seasons {
+  | Spring
+  | Autumn
+  | Winter
+  | Summer
+}
+```
+
+==== FlagAccessor ====
+The FlagAccessor macro automatically creates boolean properties from an internal enumeration:
+```nemerle
+class Person{
+  [System.Flags] enum States {
+    | Working = 0x0001
+    | Married = 0x0002
+    | Graduate = 0x0004
+  }
+
+  [FlagAccessor (Working, Married, Graduate, flags=WantSetter)] //Will be read-only without flags=WantSetter
+  mutable state : States; //Value stored here.
+}
+
+def casey = Person()
+casey.Working = true;
+casey.Married = false;
+```
+
+=== Nullable Primitives and Options ===
+
+====Nullable Primitives====
+Primitives cannot be null (as a platform requirement). However, sometimes nullable integers or booleans are needed.
+* <code>def t : int? = 3;</code>: declares a new nullable int whose value is 3
+* <code>def t : int? = null;</code>: declares a new nullable int whose value is null
+* <code>when (t != null) {...}</code>: is the same as <code>when (t.HasValue) {...}</code>
+* <code>a = b ?? -1;</code>: <code>a</code> is set to the wrapped value of <code>b</code> if <code>b</code> isn't null. Otherwise, <code>a</code> is set to the value after the two question marks
+* <code>a = b?.P;</code>: Returns <code>P</code> if <code>b</code> is not null. Otherwise returns the default value of <code>P</code>)'s type. Avoids a NullReferenceException. <code>b</code> must be a reference type.
+
+==== Options ====
+
+Options are variants defined as follows:
+```nemerle
+public variant option[T]{ //A simplified version.
+    | None  //has no value saved
+    | Some { val : T; } //Has some saved value 'val'
+}
+```
+* <code>option.Value</code> is a property used to access <code>Some.val</code>. It will throw an exception if the option's type is None. 
+
+Options are useful when a function needs to return a value which signifies "No Result", but returning <code>null</code> doesn't make sense. For example:
+```nemerle
+def li = ["list","of","strings","with","no","null","values"];
+def li2 = ["list","with",null];
+li.Find(_ == null) //returns None // _ == null is the same as fun(x){x == null}
+li2.Find(_ == null).Value //returns null
+```
+
+
+== Control Flow ==
+
+===If-Statements And The Like===
+Nemerle if-statements are slightly different from (clearer than) most languages. All if statements must be followed by an else statement. To replace solitary if statements, the 'when' and 'unless' constructs have been added.
+
+* <code>when (condition) code</code>: if condition is true, then execute code
+* <code>unless (condition) code</code>: if condition is false, then execute code
+* <code>if (condition) code1 else code2</code>: if condition is true, then execute code1. Otherwise, execute code2
+
+=== Loops ===
+
+* <code>while (condition) code</code>: execute code while condition is true
+* <code>do code while (condition)</code>: the same as above, but checks the condition at the end of the code, so it is always run at least once
+
+* <code>for (mutable i = 0; i < 10; i++) code</code>: A standard C-style for-loop.
+* <code>foreach (i in $[0..9]) code</code> like the above, using a range
+* <code>foreach (i in $[9,8..0]) code</code> reverse order
+
+
+* <code>foreach (x in list) code</code>: execute the code for every member x of the enumerable collection list
+* <code>foreach (x in list with index) code</code>: like the above with available collection index
+* <code>foreach (x when x != null in list) code</code>: like the above but only for members which aren't null
+
+
+* <code>repeat (10) code</code>: repeats the code the specified number of times
+
+
+
+=== Pattern Matching ===
+
+Pattern matching checks if a variable or object matches a given pattern. If a match is found, then a specific bit of code is executed.
+```nemerle
+match(object)
+  | pattern1 => doSomething
+  | pattern2 when(someCondition) => doSomethingElse //when statements may optionally be used with a pattern
+  | pattern3
+  | pattern4 => doAnotherThing //Matching either pattern3 or pattern4 will execute this line.
+  | _ => doSomeOtherThing //Underscore represents a "wildcard". All variables will always match it.
+```
+
+Patterns are matched against from top to bottom and only one pattern can be matched.
+
+==== Matching By Object Value (Simple Equality) ====
+
+Pattern matching can most simply be used to check for equality. This functions much like a nicer looking switch statement:
+
+* Numbers:
+```nemerle
+match (value) {
+  | 1 => WriteLine("one");
+  | 2 => WriteLine("two");
+  | _ => WriteLine("more");
+}
+```
+
+* Strings:
+```nemerle
+match (value) {
+  | "one" => WriteLine(1);
+  | "two" => WriteLine(2);
+  | _ => WriteLine(0);
+}
+```
+* Enums:
+```nemerle
+match (value) {
+  | Seasons.Spring
+  | Seasons.Summer => WriteLine("hot");
+  | _ => WriteLine("cold");
+}
+```
+
+==== Matching By Type ====
+An object can also be matched against Types:
+```nemerle
+def check (o : object) {
+  match (o) {
+    | int => WriteLine("o is an int")
+    | string => WriteLine("o is a string");
+    | _ => WriteLine("o isn't an int or a string");
+  }
+}
+```
+
+==== Matching Using Object Members ====
+
+More advanced pattern matching can compare object members:
+```nemerle
+def killWhenFlanders (someone) {
+  match (someone) {
+    | Person where(name = "Flanders") => kill(someone)
+    | _ => () //Do nothing.
+  }
+}
+```
+
+If the type is known to the compiler (most of the time), the class name and <code>where</code> clause aren't needed
+```nemerle
+def killWhenFlanders (someone) {
+  match (someone) {
+    | (name = "Flanders") => kill(someone)
+    | _ => () //Do nothing.
+  }
+}
+```
+
+===== With List Members =====
+Lists can be matched against patterns resembling:
+```nemerle
+match (someList) {
+  | [42, 42] => WriteLine("This list has two elements which are both 42.")
+  | [42, _] => WriteLine("This list has two elements and the first is 42.")
+  | 42 :: _ => WriteLine("The first element in this list is 42.")
+  | _ :: 42 :: _ => WriteLine("The second element in this list is 42.")
+  | [] => WriteLine("The list is empty!")
+  | _ => WriteLine("The list doesn't fit any of these patterns")
+}
+```
+===== With Tuple Members =====
+Tuples can be matched against patterns like the following:
+```nemerle
+match (tuple) {
+  | ( 42, _ ) => "This tuple has 42 in the first position."
+  | ( _, 42 ) => "This tuple has 42 in the second position."
+}
+'''
+
+===== With Variants =====
+```nemerle
+variant Water{
+  | Liquid { depth : int; }
+  | Gas { density : float }
+  | Solid { pieces : int; volume : float }
+}
+ 
+match (someWater) {
+  | Liquid (1) => WriteLine("The water has a depth of 1.")
+  | Solid (4, _) => WriteLine("There are four pieces of ice.")
+  | Gas => WriteLine("Steam!")
+}
+```
+
+==== Binding Variables During Pattern Matching ====
+
+Objects may be bound to variables during pattern matching. This is especially useful when matching functions.
+
+===== Binding With 'as' =====
+The <code>as</code> keyword binds the object being matched to a new variable if it matches the adjacent pattern:
+```nemerle
+match (getPerson()) {
+  | (name = "Flanders") as ned => ned.die()
+  | _ as somePerson => WriteLine($"Hello, $(somePerson.name)!")
+}
+```
+
+===== Binding With 'is' =====
+The <code>is</code> keyword binds the object being matched to a new variable based on its type:
+```nemerle
+def check (o : object) {
+  match (o) {
+    | i is int => $"An int: $i"
+    | s is string => $"A string: $(s.ToUpper())"
+    | _ => "Object of another type"
+  }
+}
+```
+
+===== Binding Members =====
+Members of a some objects may also be bound to variables:
+```nemerle
+match (list) {
+| head :: tail => Write ($ "Head: $head, Tail: $tail")
+| [] => WriteLine ("empty")
+}
+```
+
+====== Binding Members Using 'with' ======
+
+<code>with</code> is used to specify a default value for a member in cases where we need to match similarly structured objects using the same code.
+```nemerle
+def getArea(_) {
+  | [x] with y = 0
+  | [x, y] => x * y
+  | _ => 0
+}
+```
+
+====== Binding Members Using Explicit Types ======
+
+If for some reason the compiler cannot infer the type of a member, it can be explicitly stated:
+```nemerle
+def foo (l) {
+  | (s : string) :: _ => s [0]
+  | [] => '?'
+}
+```
+
+==== Matching Regular Expressions ====
+
+[http://en.wikipedia.org/wiki/Regular_expression]
+```nemerle
+using Nemerle.Text// Nemerle.Text is required to use this functionality
+
+regexp match (str) {
+  | "a+.*" => printf ("a\n");
+  | @"(?<num : int>\d+)-\w+" => printf ("%d\n", num + 3);
+  | "(?<name>(Ala|Kasia))? ma kota" =>
+     match (name) {
+       | Some (n) => printf ("%s\n", n)
+       | None => printf ("noname?\n")
+     }
+  | _ => printf ("default\n");
+}
+```
+
+=== Exceptions ===
+* <code>throw ArgumentException();</code>: throws a new exception of the desired type
+
+==== Try/Catch/Finally ====
+* Nemerle's try-catch-finally syntax resembles that of C#. The major difference is that catch handlers use Nemerle's pattern matching syntax:
+```nemerle
+try {
+  code
+}
+catch {
+  | e is ArgumentNullException => ...
+  | e is OverflowException => ...
+  | e is MyException when e.Reason == Reason.Warn => ...
+  | _ => ...
+}
+finally {
+  // Finally code is always executed;
+  // whether an exception was thrown or not.
+}
+```
+
+==== Assertions ====
+
+* <code>assert (condition, "message");</code>: if <code>condition</code> is false, an AssertionException will be thrown
+
+=== Imperative Programming and Blocks === 
+To use <code>return</code>, <code>break</code> and <code>continue</code> the <code>Nemerle.Imperative</code> namespace must be used:
+* <code>return x;</code>: stops the execution of a function/method/property and returns x
+* <code>break;</code>: stops the execution of a loop and moves on to the next bit of code
+* <code>continue;</code>: skips to the next iteration of a loop
+
+Alternatively, "block" constructs may be used. A block is a set of instructions preceded with an identifier and a colon. The result of a block is either the last value computed or some value returned using the name of the block:
+```nemerle
+def x =
+  foo: {
+    when (some_cond) foo(3); // if some_cond is true, the block will return 3
+    qux ();
+    42 // else it will return 42
+  }
+```
+
+[[Block|more...]]
+
+== The Nemerle Standard Library ==
+
+=== Collection Classes ===
+
+The Nemerle Collection classes/interfaces are all contained in the <code>Nemerle.Collections</code> namespace.
+
+Many of these classes extend items from the .NET Collections library with useful methods like <code>Iter</code>, <code>Fold</code>, and <code>Map</code>:
+* <code>ICollection[T]</code>: extends <code>System.Collections.ICollection[T]</code>
+* <code>Hashtable[K, V]</code>: extends <code>System.Collections.Generic.Dictionary[K, V]</code>
+* <code>Stack[T]</code>: extends <code>System.Collections.Stack</code>
+* <code>LinkedList[T]</code>: extends <code>System.Collections.GenericLinkedList[T]</code>
+* <code>Queue[T]</code>: extends <code>System.Collections.Queue[T]</code>
+
+Others provide additional functionality:
+* <code>Tree</code> an implentation of the [http://en.wikipedia.org/wiki/Red%E2%80%93black_tree Red-Black tree] data structure
+* <code>RList</code> a [http://en.wikipedia.org/wiki/Linked_list#Random_access_lists Random Access List] (a purely functional data structure)
+* <code>Heap</code>: a [http://en.wikipedia.org/wiki/Heap_(data_structure) heap data structure]. Only the top of the heap can be accessed.
+* <code>Set[T]</code>: an implementation of mathematical sets. It has all of <code>list</code>'s operations as well as:
+** <code>Sum</code>: adds two sets yielding only one replica of each duplicated element
+** <code>Subtract</code>: returns all elements of the first set that are not in the second one
+** <code>Intersect</code>: return the elements that appear on both sets
+** <code>Xor</code>: return the elements that appear in one of the sets, but not in both
+
+=== Array and String Extensions ===
+
+Using the <code>Nemerle.Utility</code> namespace will allow the use of [[Quick-Guide#wiki-Extension_Methods | extension methods]] in the <code>Nemerle.Utility.NArray</code> and <code>Nemerle.Utility.NString</code> classes. The methods add <code>list</code>-like functionality to arrays and strings.
+
+=== Nemerle.IO ===
+
+The following functions are contained in the Nemerle.IO namespace.
+
+==== Print Functions ====
+
+* <code>print(str), sprint(str), fprint(str)</code>: use [[Quick-Guide#wiki-Notation | $-notation]] to substitute variable names with their values before printing to the Console, a string, or a TextReader (respectively)
+* <code>printf (value), sprintf, fprintf</code>: as above, but with C-Style formatting instead of $-notation
+* <code>scanf(format), sscanf(format), fscanf(format)</code>: returns a string extracted from the console, a string, or a TextReader with the specified format
+
+==== Input Stream Functions ====
+
+The Nemerle.IO namespace contains useful functions for handling an input stream: <code>ReadIntDigits, ReadRealDigits, ReadString, ReadChar, ConsumeWhiteSpace, and CheckInput</code>.
+
+== Other Constructs/Macros ==
+
+=== Lazy Evaluation ===
+
+* <code>def l = lazy( MethodWithBigCost() );</code>: declares a variable whose value will only be assigned if it is used
+*<code>someFunction([Lazy] x : int, y : int) { ... }</code>: if passed a lazy argument, the function will only evaluate it if it is used
+
+
+The field <code>Next</code> will only be evaluated when requested, because of its <code>LazyValue</code> type:
 
 ```nemerle
-class InfList {
+class InfiniteList {
   public Val : int;
-  public Next : LazyValue [InfList];
+  public Next : LazyValue [InfiniteList];
  
   public this (v : int) {
     Val = v;
-    Next = lazy (InfList (v + 1)); 
+    Next = lazy(InfiniteList(v + 1)); 
   }
 }
 ```
 
 [[Lazy evaluation|more...]]
 
-== Late Binding ==
+=== Late Binding ===
 
-Late expressions are executed dynamically at runtime, which makes it perfect for uses such as COM. No strict checks are done, so you must take care of calling the correct method on the correct instance and so on.
-* <code>late (expr)</code> or <code>late expr</code>: executes a valid Nemerle expression with late binding.
+Late expressions are executed dynamically at runtime (which makes them perfect for things like COM). No strict type-checks are done, so be wary.
+* <code>late(expr)</code> or <code>late expr</code>: executes a valid Nemerle expression with late binding.
 * <code>nolate (expr)</code> or <code>nolate expr</code>: allows executing a expression as if it wasn't late in a late binding environment.
-* <code>late obj.Length</code>: the <code>Length</code> property or field is retrieved at runtime, so you could use it over strings, lists, arrays... without worrying of the type. Of course, if the object does not contain a <code>Length</code> member, an exception will be thrown.
-* <code>late o.Name.[1]</code>: calls the default indexer on o.Name. You must be aware that calling <code>o.Name.Chars[1]</code> calls the indexer named <code>Chars</code> on <code>o.Name</code>.
+* <code>late obj.Length</code>: the <code>Length</code> property or field is retrieved at runtime and can be used with strings, lists, arrays, etc without worrying about their type. If the object does not contain a <code>Length</code> member, an exception will be thrown during runtime.
+* <code>late o.Name.[1]</code>: calls the default indexer on o.Name. You should be aware that calling <code>o.Name.Chars[1]</code> calls the indexer named <code>Chars</code> on <code>o.Name</code>.
 
 [[Late Binding Macro|more...]]
 
-== Aliases ==
+=== Aliases ===
 
-=== Type alias ===
+==== Type Alias ====
 
 * <code>type int = System.Int32;</code>: establishes an alias for the System.Int32 type. int can be used anywhere in code with the exact same meaning as System.Int32.
 
-=== Alias macro ===
-
+==== Alias Macro ====
+The alias macro will transform
 ```nemerle
 [Alias (F2, F3 ())]
-public static F1 () : int { System.Random ().Next () }
+public static F () : int { System.Random ().Next () }
 ```
-This code generates a <code>F2</code> property and a <code>F3</code> method with no arguments:
+into
 
 ```nemerle
-public F2 : int { get { System.Random.Next () } }
-public F3 () : int { System.Random.Next () }
+public static F () : int { System.Random ().Next () }
+public static F2 : int { get { System.Random.Next () } }
+public static F3 () : int { System.Random.Next () }
 ```
-----
+
+Method arguments used in the macro must match those in the method being aliased, though their order can be changed. Arguments not specified will pass <code>this</code>:
 ```nemerle
-[Alias (Hd, Head2 (), Head3 (l))]
-public static Head (l : list ['a]) : 'a { 
-  match (l) { ... }
+[Alias ( Add(b) )]
+public static Add (a : MyClass, b : MyClass) : MyClass { 
+  //return a new MyClass using the values 'a' and 'b'.
+}
+
+[Alias ( Root )]
+public static Root (a : MyClass) : MyClass { 
+  //return a new MyClass with the square root value of 'a'
 }
 ```
-Arguments not specified as treated as <code>this</code>. Method arguments must match the ones from the method being aliased, but their order can be changed. The previous code generates:
+Goes to:
 ```nemerle
-public Hd : 'a { get { def l = this; match (l) { ... } } }
-public Head2 () : int { def l = this; match (l) { ... } }
-public static Head3 (l) : int { match (l) { ... } }
+
+public static Add (a : MyClass, b : MyClass) : MyClass { 
+  //return a new MyClass using the values 'a' and 'b'.
+}
+public Add(b : MyClass) : MyClass{
+  def a = this;
+  //return a new MyClass using the values 'a' and 'b'.
+}
+
+public static Root (a : MyClass) : MyClass { 
+  //return a new MyClass with the square root value of 'a'
+}
+public Root : MyClass {
+  get{
+    def a = this; //return a new MyClass with the square root value of 'a'
+  }
+}
 ```
 
-== Operators ==
+=== Yield ===
 
-* <code>a = b;</code>: assignment. In Nemerle, this operator doesn't return a value, so multiple assignments are not allowed
-** Compound assignment is allowed: <code>a += b;</code>
-* <code>+</code>: number addition, string concatenation
-* <code>-, *, /, %</code>: number substraction, multiplication, division and modulo
-* <code>a &lt;-&gt; b;</code>: swap, exchanges values of a and b
-* <code>++, --</code>: adds or substract 1 to the value
-* <code>+, -</code>
-
-=== Logical Operators ===
-
-* <code>==, !=</code>: equal, not equal
-* <code>x.Equals(y)</code>: compare any two objects. x and y may have different types. Types are allowed to provide their own override of the <code>Equals</code> method, by default, it checks by reference in reference types and by value in value types (including enums)
-* <code>&gt;, &lt;, &gt;=, &lt;=</code>: greater than, less than, greater or equal to, less or equal to
-* <code>&&</code>: short-circuiting and
-* <code>||</code>: short-circuiting or
-* <code>!</code>: not
-You can also use <code>and, or, not</code> if you open the <code>Nemerle.English</code> namespace
-
-=== Bit Operators ===
-
-* <code>&, |, ^</code>: bit-level and, or and xor operations
-* <code>%&&, %||, %^^</code>: bit-level and, or and xor, returning true if the result is non-zero
-* <code>&gt;&gt;, &lt;&lt;</code>: right and left bitwise shift
-
-=== Checked and unchecked contexts ===
-
-* <code>unchecked { ... }</code>: any number operation that goes beyond the limits of the type will silently go into an overflow
-* <code>checked { ... }</code>: operations overflowing will throw a <code>OverflowException</code>
-
-== Some things inherited from C# ==
-
-* <code>using (resource) { ... }</code>: the resource must implement the IDisposable interface. This block assures the resource is correctly disposed even though an exception is thrown
-* <code>lock (object) { ... }</code>: for multithreaded application. Assures that no other code executes this block if the block object is being used
-
-== Logging ==
-
-All macros are inside the <code>Nemerle.Logging</code> namespace:
-* <code>[assembly: LogFunction (DoLog)]</code>: specifies a logging function
-* <code>[assembly: LogFunction (DEBUG => log4net_category.Debug, TRACE => log4net_category.Info)]</code>: specifies different logging functions for different compilation flags
-* <code>log (VERB, "example", 2)</code>: calls the logging function if the compilation flag is set, with those parameters
-* <code>whenlogging (VERB) { code }</code>: executes the code only if the compilation flag is set
-* <code>[assembly: LogFlag (VERB, true)]</code>: sets the compilation flag for VERB to true
-* <code>[assembly: LogCondition (EnableLogging), LogFlag (DEBUG, true)]</code>: add a condition that will be cheked each time the log function is called
-* <code>[assembly: LogFormat (PrependFlag)]</code>: prepend logging flag to each message
-
-[[Logging macros|more...]]
-
-=== Assertions ===
-
-* <code>assert (condition, "message");</code>: if condition is false, a AssertionException will be thrown, with the actual line and column number in the code file
-
-== Profiling macros ==
-
-* <code>[assembly: ProfSetup]</code>: add initial setup for profiling
-* <code>[Profile] foo () : int { ...}</code>: tell the profile to include this method
-* <code>[ProfDump] Dump () : void { }</code>: each call to this method will show the results of the profiling
-
-[[Profiling macros|more...]]
-
-== SQL macros ==
-
-* <code>[ConfigureConnection (connectionString, name)]</code>: applied to a class, tells the compiler about the connections used later in other SQL macros
-* <code>ExecuteNonQuery ("INSERT INTO employee VALUES ('John', 'Boo')", connection);</code>: executes the query returning no results, via the specified connection
-* <code>def count = ExecuteScalar ("SELECT COUNT FROM employee WHERE firstname = $myparm", connection);</code>: retrieves just one result, using the specified connection. See you can use the $ notation to substite variables
-* Execute a code for every returned result, binding the column names to variables. Beware that the code is just another parameter, so you need to end parenthesis after them
-
+* Works as in C#, used for enumerating sequences:
 ```nemerle
-ExecuteReaderLoop ("SELECT * FROM employee WHERE firstname = $myparm",
-dbcon, 
-{
-  Nemerle.IO.printf ("Name: %s %s\n", firstname, lastname)
-});
+Range (from : int, to : int) : IEnumerable[int] {
+  for (mutable i = from; i <= to; i++)
+    yield i;
+}
 ```
 
-[[SQL macros|more...]]
+=== Delegates and Events ===
 
-== Concurrency macros ==
+* <code>delegate Foo(_ : int, _ : string) : void;</code>: creates a new delegate type
+* <code>def f1 = Foo(f);</code>: creates a delegate containing the method/function <code>f</code>
+* <code>def f2 = Foo( fun(i, s) { ... } );</code>: creates a delegate containing an anonymous function
+* <code>event MyEvent : Foo;</code>: creates an event field of delegate type Foo
+* <code>Foo += method;</code>: adds a method to the delegate
+* <code>Foo -= method;</code>: removes a method from the delegate
+* <code>Foo(2, "two");</code>: invokes a delegate (calls all the methods in it, in the order they were added) with the given arguments
 
-All this macros are in <code>Nemerle.Concurrency</code> namespace
-* <code>async { ... }</code>: You can execute any block of code asynchronously:
-* Additionally, you can create a method that will always execute asynchronously: <code>async Read (s : string) { ... }</code>
+=== Concurrency ===
 
-=== Chords ===
+==== Lock ====
+* <code>lock (object) { ... }</code>: Synchronizes access to the block of code for <code>object</code>. <code>object</code> is usually <code>this</code>.
 
-Chords are sets of methods that only return a value when some exact amount of them are called in some order. This example states very well both the syntax and uses of chords:
+==== Concurrency Macros ====
+
+The following macros are contained in the <code>Nemerle.Concurrency</code> namespace:
+* <code>async { ... }</code>: executes a block of code asynchronously
+* <code>async Read (s : string) { ... }</code> creates a method that will always execute asynchronously
+
+===== Chords =====
+
+A "chord" is a method which will block (halt the execution of its thread) unless/until one of its "ChordMembers" has been called. Once a ChordMember has been called, the chord will execute some code associated with the member and return a value:
 ```nemerle
-class Buffer [T]
+//Any thread can access Add() and Mul(), but only threads which call CalculateNext() will do any processing.
+class ThreadedCalculator
 {
     [ChordMember]
-    public Put (msg : T) : void;
+    public Add (a : int, b : int) : void;
+    [ChordMember]
+    public Mul (a : int, b : int) : void;
 
-    public Get () : T
+    public CalculateNext () : int
     chord {
-      | Put => msg
+      | Add => a + b
+      | Mul => a * b
     }
 }
 ```
+
+Calls to ChordMembers are queued for the chord in a "Last In First Out" order.
+
+[[Interactive Chord Example]]
+
 More examples can be found at the [https://github.com/rsdn/nemerle/tree/master/snippets/concurrency/ SVN repository]
 
-== Nemerle Standard Library ==
+=== The using() Construct ===
 
-=== Collection classes ===
+* <code>using (resource) { ... }</code>: This block assures the resource is correctly disposed of even if an exception is thrown. The resource must implement the IDisposable interface.
 
-All in <code>Nemerle.Collections</code> namespace:
-* <code>ICollection['a]</code>: extends .NET <code>ICollection</code> by adding contract for mapping, folding, itering...
-* <code>Hashtable['a, 'b]</code>: extends <code>System.Collections.Generic.Dictionary[K, V]</code> by adding <code>Fold</code>, <code>Map</code> and <code>Iter</code> methods. <code>Hastable</code> saves items with an unique key
-* <code>Heap</code>: saves a list of objects, allowing only to extract the first removing (<code>ExtractFirst</code>) or not removing (<code>Top</code>) it. Like usual, allows <code>Map</code>, <code>Iter</code> and <code>Fold</code> operations.
-* <code>LinkedList['a]</code>: extends .NET generic <code>LinkedList</code>, adding some useful, list-like methods
-* <code>Queue['a]</code>: like always, extends .NET <code>Queue['a]</code> by adding the useful list-like methods like <code>Iter</code>, <code>Fold</code>, <code>Map</code>... Queues are data structures which only allow to add or remove items at the end or the start of them
-* <code>Set['a]</code>: an implementation of mathematical sets. It allows all normal operations on list plus:
-** <code>Sum</code>: adds two sets yielding only one replica of each duplicated element
-** <code>Substract</code>: returns all elements of the first set that are not in the second one
-** <code>Intersect</code>: return the elements that appear on both sets
-** <code>Xor</code>: return the elements that appear in one of the sets, but not in both
-* <code>Stack['a]</code>: extends .NET <code>Stack</code>, a class which allows to add or remove items only on the top of them
-* <code>Tree</code> contains an implentation of Red-Black trees, an useful structure
-* <code>RList</code> (Random Access List) is a purely functional data structure
+=== Unchecked Numeric Overflow ===
 
-=== Array and String extensions ===
+* <code>unchecked { ... }</code>: within the unchecked scope numerical operations will silently overflow
+* <code>checked { ... }</code>: operations will throw an <code>OverflowException</code> like they normally would. Can be used inside of an unchecked context.
 
-This methods live in <code>Nemerle.Utility</code> namespace, in <code>NArray</code> and <code>NString</code> classes, but can be used in arrays and string in code in a normal way. The methods adds functionality a la list for these two types.
+=== Logging Macros ===
 
-=== Nemerle.IO ===
+All logging macros/functions are inside the <code>Nemerle.Logging</code> namespace:
+* <code>[assembly: LogFunction (DoLog)]</code>: specifies a logging function
+* <code>[assembly: LogFunction (DEBUG => log4net_category.Debug, TRACE => log4net_category.Info)]</code>: specifies different logging functions for different compilation flags
+* <code>log (VERB, "example", 2)</code>: calls the logging function, if the compilation flag is set, with the given parameters
+* <code>whenlogging (VERB) { code }</code>: executes the code only if the compilation flag is set
+* <code>[assembly: LogFlag (VERB, true)]</code>: sets the compilation flag for VERB to true
+* <code>[assembly: LogCondition (EnableLogging), LogFlag (DEBUG, true)]</code>: add a condition that will be checked each time the log function is called
+* <code>[assembly: LogFormat (PrependFlag)]</code>: prepends a flag to each message
 
-Contains helper functions for handling an input stream: <code>ReadIntDigits, ReadRealDigits, ReadString, ReadChar, ConsumeWhiteSpace and CheckInput</code>.
+[[Logging macros|more...]]
 
-=== Option ===
+=== Profiling Macros ===
 
-The type <code>option['a]</code> allows to save values that can be null. <code>option.None</code> tells that it has no value. <code>option.Some (value)</code> saves a value. You can also use the nullable types (discussed above), but they are limited to valuetypes.
+* <code>[assembly: ProfSetup]</code>: initializes the profiler
+* <code>[Profile] foo () : int { ...}</code>: tells the profiler to include <code>foo</code>
+* <code>[ProfDump] Dump () : void { }</code>: each call to this method will show the profiler's results
+
+[[Profiling macros|more...]]
+
+=== SQL Macros ===
+
+* <code>[ConfigureConnection (connectionString, name)]</code>: is applied to a class. It tells the compiler about the connections used later on in other SQL macros
+* <code>ExecuteNonQuery ("INSERT INTO employee VALUES ('John', 'Boo')", connection);</code>: executes a query returning no results, via the specified connection
+* <code>def count = ExecuteScalar ("SELECT COUNT FROM employee WHERE firstname = $myparm", connection);</code>: retrieves a query with one result, using the specified connection. Notice how [[Quick-Guide#wiki-Notation | $-notation]] is used to substitute variables
+* The following executes the given code using every returned result:
+
+```nemerle
+ExecuteReaderLoop (
+    "SELECT * FROM employee WHERE firstname = $myparm",
+    dbcon, 
+    {
+      WriteLine($"Name: $firstname $lastname")
+    }
+);
+```
+
+[[SQL macros|more...]]
