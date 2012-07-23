@@ -1133,7 +1133,7 @@ More examples can be found at the [https://github.com/rsdn/nemerle/tree/master/s
 
 === The using() Construct ===
 
-* <code>using (resource) { ... }</code>: This block assures the resource is correctly disposed of even if an exception is thrown. The resource must implement the IDisposable interface.
+* <code>using (resource) { ... }</code>: This block assures that <code>resource</code> is correctly disposed of even if an exception is thrown. <code>resource</code> must implement the <code>IDisposable</code> interface.
 
 === Unchecked Numeric Overflow ===
 
