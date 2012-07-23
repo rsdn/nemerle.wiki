@@ -39,14 +39,14 @@ You can also use <code>and/or/not</code> by opening the <code>Nemerle.English</c
 
 The implicit cast operator is used if a cast cannot fail (ie when casting to a supertype):
 ```
-def x : int = 12;
-def y : long = x : long;
+def x : int = 12; //Declaring a variable.
+def y : long = x : long; //Casting it to something else.
 ```
 
 The explicit cast operator is used if a cast may fail:
 ```
-def x : int = 12;
-def y : char = x :> char;
+def x : int = 12; //Declaring a variable.
+def y : char = x :> char; //Casting it to something else.
 ```
 
 If an implicit cast is possible, the compiler will infer it and the use of the operator is not required.
