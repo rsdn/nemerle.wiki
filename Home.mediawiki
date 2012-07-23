@@ -1,42 +1,43 @@
 == Documentation ==
 
-* '''[[What is Nemerle]]'''
+* '''[[What Is Nemerle]]'''
 * '''[[FAQ]]'''
-* '''[[Quick guide]]'''
-* '''[[CSharp similarities and differences|C# differences]]'''
+* '''[[Quick Guide]]'''
+* '''[[CSharp Similarities and Differences|C# Differences]]'''
 * '''[[Sample pack]]'''
-* '''[[Tutorials and examples]]'''
-** [[The basics (tutorial)|The basics]]
-** [[Common code patterns - tutorial|Common code patterns]]
-** [[Gtk text editor (tutorial)|Gtk text editor]]
-** [[ASP.NET (tutorial)|ASP.NET]]
+* '''[[Tutorials and Examples]]'''
+** [[The Basics (Tutorial)|The Basics]]
+** [[Common Code Patterns - Tutorial|Common Code Patterns]]
+** [[Gtk Text Editor (tutorial)|Gtk Text Editor]]
+** [[ASP.NET (Tutorial)|ASP.NET]]
 * '''Courses'''
 ** [[Grokking Nemerle]]
-** [[Nemerle for OOP Programmers Table of Contents|Nemerle for OOP Programmers]]
+** [[Nemerle for OOP Programmers Table of Contents|Nemerle For OOP Programmers]]
 ** [[Articles]]
 * '''[[Macros]]'''
 ** [[MacroUse]]
-** [[Macro tips]]
-** [[Syntax extensions]]
-** [[Partial evaluation]]
-* '''[[Class and macro library|Libraries]]'''
-** Standard library
+** [[Macro Tips]]
+** [[Syntax Extensions]]
+** [[Partial Evaluation]]
+* '''[[Class and Macro library|Libraries]]'''
+** Standard Library
 ***[http://nemerle.org/doc/Nemerle.Collections.html Nemerle.Collections]
 ***[http://nemerle.org/doc/Nemerle.Core.html Nemerle.Core]
 ***[http://nemerle.org/doc/Nemerle.Extensions.html Nemerle.Extensions]
 ***[http://nemerle.org/doc/Nemerle.Utility.html Nemerle.Utility]
-** Macro library
-*** [[Accessor macros]]
-*** [[Design by contract macros]]
-*** [[Design patterns]]
-*** [[Logging macros]]
-*** [[SQL macros]]
-*** [[XML literals]]
-*** [[PEG - parser generator|http://rsdn.ru/article/nemerle/PegGrammar-en.xml]]
-*** [[Computation-Expression-macro|Computation expressions]]
-* '''Compiler and tools'''
-** [[Compiling programs]] (outdated)
-** [[Compile C# using Nemerle]]
+** Macro Library
+*** [[Accessor Macros]]
+*** [[Design By Contract Macros]]
+*** [[Design Patterns]]
+*** [[Logging Macros]]
+*** [[SQL Macros]]
+*** [[XML Literals]]
+*** [[PEG - Parser Generator | http://rsdn.ru/article/nemerle/PegGrammar-en.xml]]
+*** [[Computation-Expression-macro | Computation Expressions]]
+
+* '''Compiler and Tools'''
+** [[Compiling Programs]] (outdated)
+** [[Compile C# Using Nemerle]]
 ** [[Editors]]
 ** [[Hacking]] (outdated)
 ** [[Warnings]]
@@ -45,5 +46,5 @@
 
 * [[License]]
 * [[Why did you...]]
-* [[Editing this wiki]]
-* [[Runtime issues]]
+* [[Editing This Wiki]]
+* [[Runtime Issues]]
