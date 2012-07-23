@@ -2,7 +2,7 @@
 
 Syntactically, especially in terms of object-oriented programming, Nemerle resembles and largely functions as a superset of C#. However, Nemerle goes beyond C# by incorporating the functional concepts of algebraic data-types and pattern matching; a system of type inference which greatly simplifies the declaration of complex objects; and an implementation of Lisp-like, macro-based, metaprogramming which enables the creation of new language constructs, partial evaluation, and the embedding of domain specific languages.
 
-You can see some of Nemerle's most appealing features in action here: [[Features|Features]].
+You can see some of Nemerle's most appealing features in action here: [[Features|Features]]
 
 == What Isn't Nemerle? ==
 
