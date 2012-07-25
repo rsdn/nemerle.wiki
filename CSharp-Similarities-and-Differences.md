@@ -54,7 +54,7 @@ var y; y = "foo";//Won't compile.
 </td><td>
 ```nemerle
 def = 3;//Will compile!
-def y; y = "foo";//Will compile!
+mutable y; y = "foo";//Will compile!
 ```
 </td><td>
 Nemerle's type inference is lightyears ahead of C#'s. If there is clear evidence of a variable's type, there's a 99% chance Nemerle will infer it.
