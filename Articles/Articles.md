@@ -6,4 +6,6 @@
 
 [[Nemerle macros intro]]
 
+[[Nemerle language (part 6)]]
+
 [[PegGrammar Macro]]
