@@ -1,15 +1,11 @@
-## The Nemerle language
+[[Nemerle language]]
 
-[[1. Introduction (part 1)]]
+[[Nemerle language (part 2)]]
 
-[[2. Introduction (part 2)]]
+[[Nemerle language (part 3)]]
 
-[[3. Introduction (part 3)]]
+[[Nemerle macros intro]]
 
-[[5. Macros]]
-
-[[6. Syntax]
-
-## Other articles
+[[Nemerle language (part 6)]]
 
 [[PegGrammar Macro]]
