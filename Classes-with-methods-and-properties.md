@@ -29,20 +29,35 @@ class Circle2
   public override ToString() : string {$"Circle = $Radius"}
 }
 
-    def c1 = Circle2(2.0);
-    def c2 = Circle2("10,0");
-    def c3 = Circle2();
+class Test
+{
+  // Property with default initializer, you can use any valid expression.
+  public DefInit : double { get; default 10 }
+
+  // Parenthesis can be omitted with single expression
+  public OtherProperty : double { get DefInit; set WriteLine($"Set $value"); }
+}
+
+def c1 = Circle2(2.0);
+def c2 = Circle2("10,0");
+def c3 = Circle2();
     
-    WriteLine($"c1.Area = $(c1.Area) = $c1");
-    WriteLine($"c2.Area = $(c2.Area) = $c2");
-    WriteLine($"c3.Area = $(c3.Area) = $c3");
-    c1.Radius = 5.0;
-    c2.Radius *= 10;
-    WriteLine($"c1.Area = $(c1.Area) = $c1");
-    WriteLine($"c2.Area = $(c2.Area) = $c2");
+WriteLine($"c1.Area = $(c1.Area) = $c1");
+WriteLine($"c2.Area = $(c2.Area) = $c2");
+WriteLine($"c3.Area = $(c3.Area) = $c3");
+c1.Radius = 5.0;
+c2.Radius *= 10;
+WriteLine($"c1.Area = $(c1.Area) = $c1");
+WriteLine($"c2.Area = $(c2.Area) = $c2");
     
-    def circumference = c1.CalculateCircumference();
-    WriteLine($"circumference $circumference");
+def circumference = c1.CalculateCircumference();
+WriteLine($"circumference $circumference");
+
+def t = Test();
+WriteLine($"t.DefInit = $(t.DefInit)");
+WriteLine($"t.OtherProperty = $(t.OtherProperty)");
+t.OtherProperty = 100;
+
 ```
 
 - Execution Result:
@@ -54,7 +69,9 @@ c3.Area = 3,14159265358979 = Circle = 1
 c1.Area = 78,5398163397448 = Circle = 5
 c2.Area = 31415,9265358979 = Circle = 100
 circumference 31,4159265358979
-
+t.DefInit = 10
+t.OtherProperty = 10
+Set 100
 ```
 
 ***
