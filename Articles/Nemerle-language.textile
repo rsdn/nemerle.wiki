@@ -1,6 +1,6 @@
 h2. Nemerle language
 
-Author:	Chistyakov Vladislav Yuryevich  
+Author:	Chistyakov Vladislav
 Original: "http://rsdn.ru/article/Nemerle/TheNemerleLanguage.xml":http://rsdn.ru/article/Nemerle/TheNemerleLanguage.xml
 Translator: Alexey Badalov
 
@@ -82,13 +82,17 @@ h4. First example – “Hello, World!”
 As fairly noted in the “C Programming Language” (which largely inspired me for this work and serves as a prototype), “the only way learn a new programming language is by writing programs in it. The first program to write is the same in all languages: print the words “hello, world”.
 You have to create a file with a “.n” extension (without the quotation marks) and an appropriate name (such as “HelloWorld.n”). Paste the following code into it (program text is called code or source code):
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 
 WriteLine("Hello, World!");
+```
 
 p. Call the compiler with the file name and the necessary compilation keys:
 
-bc. ncc -no-color HelloWorld.n -out:HelloWorld.exe
+```bat
+ncc -no-color HelloWorld.n -out:HelloWorld.exe
+```
 
 p. And execute the resulting program “HelloWorld.exe”.
 
@@ -120,10 +124,12 @@ You can write your own functions (more on this later) or use libraries (written 
 Functions and other actions can be executed sequentially. In this case, the separate actions (expressions or function calls) should be separated by “;” (semicolon). This behaviour is analogous to the Pascal programming language. Although, you can write the “;” sign at the end of each action (as it is commonly done in C-like languages, such as C#, Java, and C++). 
 Next example:
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 
 WriteLine("Hello, World!");
 WriteLine("World! Hello!");
+```
 
 p. outputs:
 
@@ -137,11 +143,13 @@ Try to omit the semicolon from the first or the second line and see what the com
 
 At the same time, let’s look at another console function: Write. The difference is that it does not end the output with a newline, which makes subsequent output begin exactly where the previous output ends. The following example demonstrates this:
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 
 Write("Hello");
 Write(", World");
 WriteLine("!");
+```
 
 p. outputs the following line, same as the initial example:
 
@@ -160,7 +168,9 @@ h4. Namspaces and types
 
 I think, everything in this example should be clear, except for the line:
 
-bc. using System.Console;
+```nemerle
+using System.Console;
+```
 
 p. If you remove this line, the compiler will give you the error message:
 
@@ -173,7 +183,9 @@ Functions can be declared in types (such as modules) or inside other functions. 
 In general, it is important for you to remember that namespaces serve to prevent name conflicts, while types serve to group functions (and other elements).
 The line “using System.Console;” opens, so to speak, the type “System.Console”. After this, the contents of this type can be used directly. In principle, we could reach the necessary functions without opening any types or namespaces. The initial example could be rewritten in the following manner:
 
-bc. System.Console.WriteLine("Hello, World!");
+```nemerle
+System.Console.WriteLine("Hello, World!");
+```
 
 p. This way of writing names is called *fully qualified*.
 
@@ -182,9 +194,11 @@ I will use bold italic to highlight new terms, memorizing which could be a good 
 
 In addition, you can partially qualify names. For example, let’s take the initial example and rewrite it to use a partially qualified name:
 
-bc.. using System;
+```nemerle
+using System;
 
 Console.WriteLine("Hello, World!");
+```
 
 p. The previous two examples will have the same console output as the very first one.
 
@@ -195,9 +209,11 @@ h4. Arithmetic
 Nemerle lets you perform arithmetic computations almost the same way you used to write them in your school notebook.
 For example, to convert 40 degrees Fahrenheit to Celsius (using the formula “C = 5/9 * (F – 32)”), we could write the following program:
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 
 WriteLine(5.0 / 9.0 * (40.0 - 32.0));
+```
 
 p. Place it into the file f2c.n, compile it, and execute (you should be able to do this by now).
 This code outputs the following to the console:
@@ -206,9 +222,11 @@ bc. 4.44444444444444
 
 It might seem strange that numbers are written with “.0”. This is necessary, because in Nemerle, like all other C-like languages, integer numbers are written differently from floating-point numbers. Moreover! Their division and multiplication are done differently. If you divide an integer number by another integer, you only get a third integer. The fractional part is lost. So, if you divide 5 / 9:
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 
 WriteLine(5 / 9);
+```
 
 p. you get 0, not 0.555555!
 
@@ -226,8 +244,8 @@ h4. Local functions
 Functions are convenient for putting some part of a computation into a “black box” that can then be used without looking inside it. Function use in Nemerle (and in the other languages) is one of the most important ways of dealing with the potential complexity of large programs. If functions are organized the right way, they make it possible to ignore how the job is done and focus on what they do. Nemerle is not called a functional language for nothing. Function use in it is tuned to perfection. It is not only easy and convenient to create functions (same as in C), but it is just as easy to manipulate them. They can be passed into other functions, stored as variables, and even combined into new functions from several others. You might often encounter functions of only several lines called just once. They are created to clarify some parts of the program. The function name alone can be quite descriptive. Combined with a list of parameters, a function can be an invaluable source of information about the program.
 Thus, it is not a very good idea to write formulas in the same place you need to do the computation. It is much better to place the formula into a function. The following program does exactly this:
 
-
-bc.. using System.Console;
+```nemerle
+using System.Console;
 
 def fahrenheitToCelsius(fahrenheit)
 {
@@ -235,6 +253,7 @@ def fahrenheitToCelsius(fahrenheit)
 }
 
 WriteLine(fahrenheitToCelsius(40));
+```
 
 p. 
 
@@ -261,7 +280,8 @@ bc. Fahrenheit:   40 Celsius:   4.4
 
 The following example does this:
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 
 def fahrenheitToCelsius(fahrenheit)
 {
@@ -270,11 +290,12 @@ def fahrenheitToCelsius(fahrenheit)
 
 WriteLine("Fahrenheit: {0, 4} Celsius: {1, 5:##0.0}", 40, 
   fahrenheitToCelsius(40));
+```
 
 p. 
 
 bq. *A little bit about formatted output"*
-As you can see, “40” is being output in place of “{0, 4}” and “4.4” instead of “{1, 5:##0.0}, with the numbers being right-aligned. This is called formatted output. Each pair of brackets inside the string describes a placeholder, which is then replaced by WriteLine parameters following the format string. The parameter the value of which is substituted for a placeholder is determined by the first number. “0” means that the value of the second (first after the format string) parameter will be used, “1” — third parameter, and so on. The subsequent placeholder fields are optional, but we need them. After the comma, we specify field alignment. Unused symbols from the number written after the comma are filled with spaces. Colon begins the format string section (also optional). I will not describe all the possible formats, since there is quite a few of them. Everything to do with the format can be foud in MSDN (Microsoft’s general documentation) in "the notes for the string.Format function notes":http://msdn.microsoft.com/en-us/library/fht0f5be.aspx. I will only say that the format of the second placeholder lets us omit unnecessary decimal places and output only one place.
+As you can see, “40” is being output in place of “{0, 4}” and “4.4” instead of “{1, 5:##0.0}, with the numbers being right-aligned. This is called formatted output. Each pair of brackets inside the string describes a placeholder, which is then replaced by WriteLine parameters following the format string. The parameter the value of which is substituted for a placeholder is determined by the first number. “0” means that the value of the second (first after the format string) parameter will be used, “1” — third parameter, and so on. The subsequent placeholder fields are optional, but we need them. After the comma, we specify field alignment. Unused symbols from the number written after the comma are filled with spaces. Colon begins the format string section (also optional). I will not describe all the possible formats, since there is quite a few of them. Everything to do with the format can be foud in MSDN (Microsoft’s general documentation) in the notes for the "String.Format function":http://msdn.microsoft.com/en-us/library/fht0f5be.aspx. I will only say that the format of the second placeholder lets us omit unnecessary decimal places and output only one place.
 
 bq. *WARNING*
 Nemerle (and in .NET in general) starts numbering from zero. Beware!
@@ -301,12 +322,14 @@ Fahrenheit:  300 Celsius: 148,9
 
 Of course, we could simply copy this line sixteen times:
 
-bc. WriteLine("Fahrenheit: {0, 4} Celsius: {1, 5:##0.0}", 40, 
-  fahrenheitToCelsius(40));
+```nemerle
+WriteLine("Fahrenheit: {0, 4} Celsius: {1, 5:##0.0}", 40, fahrenheitToCelsius(40));
+```
 
 and change temperature values in Fahrenheit. But seeing 16 nearly identical copies of text might hurt the fragile spirit of the developer striving towards harmony in everything to do with code. Instead, it is better to write another function, which will output strings with the necessary step. Any function can call any other function, including itself. This lets us create a cycle or, to be exact, recursion. Here is how it looks:
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 
 def fahrenheitToCelsius(fahrenheit)
 {
@@ -315,13 +338,13 @@ def fahrenheitToCelsius(fahrenheit)
 
 def loop(fahrenheit)
 {
-  WriteLine("Fahrenheit: {0, 4} Celsius: {1, 5:##0.0}", 
-    fahrenheit, fahrenheitToCelsius(fahrenheit));
+  WriteLine("Fahrenheit: {0, 4} Celsius: {1, 5:##0.0}", fahrenheit, fahrenheitToCelsius(fahrenheit));
 
   loop(fahrenheit + 20);
 }
 
 loop(0);
+```
 
 p. Pay special attention to the highlighted line. This is a recursive function call (i.e. the function calling itself).
 
@@ -336,7 +359,8 @@ If you know any other programming languages, then you have probably guessed that
 On the other hand, Nemerle has the operator match. This is the so-called pattern matching operator. It lets you compare a value with one or more pattern and perform some actions when a pattern matches the value.
 Here is how the correct version of our example looks using this operator:
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 
 def fahrenheitToCelsius(fahrenheit)
 {
@@ -345,8 +369,7 @@ def fahrenheitToCelsius(fahrenheit)
 
 def loop(fahrenheit)
 {
-  WriteLine("Fahrenheit: {0, 4} Celsius: {1, 5:##0.0}", 
-    fahrenheit, fahrenheitToCelsius(fahrenheit));
+  WriteLine("Fahrenheit: {0, 4} Celsius: {1, 5:##0.0}", fahrenheit, fahrenheitToCelsius(fahrenheit));
 
   match (fahrenheit)
   {
@@ -356,6 +379,7 @@ def loop(fahrenheit)
 }
 
 loop(0);
+```
 
 p. The way the operator works is very simple. It takes a value as its only parameter and its body (consisting of a block) contains a list of patterns. Each pattern begins with the symbol “|” and is comprised of a single pattern expression. It can be followed by another pattern or by “=>”. The “=>” is then followed by expressions/actions (one or more), which are computed, if one of the patterns preceding the “=>” matches the value (the one in the parentheses following the keyword “match”).
 In our program, the fahrenheit parameter is the matched expression, while the expressions “300” and “_” are the patterns. The underscore — “_” — is something special in Nemerle. It is called the *wildcard* symbol. When the wildcard is used as a pattern, it matches any value. This way, if we put "| _" first in the pattern list, it will always be matched, while the other patterns never. But the Nemerle compiler is not so dumb as to permit such a situation. The compiler will see that all of the patterns except the first are meaningless and emit the corresponding warning. On the other hand, if the wildcard pattern is placed at the end of the list, it will only match the value when none of the preceding patterns do. Hence, the order of patterns in the match statement can be very important (later we will see cases, in which it is not important).
@@ -376,7 +400,8 @@ The job is done, but there are some nuances. The code of our function presumes t
 For this, we can use the “greater”/”less” comparison operators and one more “match” operator:
 
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 
 def fahrenheitToCelsius(fahrenheit)
 {
@@ -385,8 +410,7 @@ def fahrenheitToCelsius(fahrenheit)
 
 def loop(fahrenheit)
 {
-  WriteLine("Fahrenheit: {0, 4} Celsius: {1, 5:##0.0}", 
-    fahrenheit, fahrenheitToCelsius(fahrenheit));
+  WriteLine("Fahrenheit: {0, 4} Celsius: {1, 5:##0.0}", fahrenheit, fahrenheitToCelsius(fahrenheit));
 
   match (match (fahrenheit >= 0) { | true  => fahrenheit < 300 | false => false })
   {
@@ -396,10 +420,13 @@ def loop(fahrenheit)
 }
 
 loop(400);
+```
 
 p. Lets pick the nested match operator apart:  
 
-bc.. match (fahrenheit >= 0) { | true  => fahrenheit < 300 | false => false }
+```nemerle
+match (fahrenheit >= 0) { | true  => fahrenheit < 300 | false => false }
+```
 
 bq. *HINT*
 Nemerle operators can be written in one line or several. The way they are laid out and their indentation are needed only to make the code more readable and depend on the programmer’s preferences and (possibly) the coding standards in the group of programmers to which the programmer belongs. 
@@ -434,16 +461,19 @@ If fahrenheit is greater than or equal to zero, the “>=” operator returns �
 This way, if the value of fahrenheit is greater than or equal to zero and less than three hundred, the match will return “true”, otherwise it will return “false”.
 Some might consider this expression to be unwieldy. I gladly agree! As people nowadays say: TL/DR. After all, we only need to connect two operators with an “and”. In our code, it would make sense to use the appropriate operator taking two logical values and returning “true” only when both are “true” and returning “false” otherwise. This operator – “&&” – is built into all C-like languages (C, C#, Java, and C++), but Nemerle does not have it. Compare:
 
-bc. match (fahrenheit >= 0)
+```nemerle
+match (fahrenheit >= 0)
 {
   | true  => fahrenheit < 300
   | false => false
 }
+```
 
 and
 
-bc. fahrenheit >= 0 && fahrenheit < 300
-
+```nemerle
+fahrenheit >= 0 && fahrenheit < 300
+```
 
 Of course, Nemerle code is more verbose and, therefore, less expressive! 
 But there is also a benefit. The language has fewer constructs, and is thus easier to understand and remember.
@@ -454,14 +484,16 @@ Niklaus Wirth — the creator of the famous Pascal programming language (as well
 But such an advantage can only be enjoyed for a short while. Later on, it becomes a serious detriment! If the language could not be extended, then many (including me) would have considered such simplicity a serious flaw in the language (as happens in practice with Wirth’s later creations: languages Oberon and Oberon 2). Fortunately, Nemerle is an extensible language, and the main extension tool is – macros! They let us kill two birds with one stone: have a simple and concise basic language, while still allowing Nemerle programmers to use the most convenient constructs (for specific applications). But, all in due time – soon I will show you how to be more expressive with macros. For now, let’s look at some more code.
 If the match results in value “true”, control flow reaches the pattern:
 
-bc.     | true  => loop(fahrenheit + 20);
-
+```nemerle
+    | true  => loop(fahrenheit + 20);
+```
 
 of the outer match operator. This causes a recursive call of the loop function.
 However, if the value of the nested operator is “false”, then the following pattern is reached:
 
-bc.     | false => ()
-
+```nemerle
+    | false => ()
+```
 
 which leads to the end of the loop function’s execution and, therefore, the whole program. 
 This way, an error in the argument (value 400, instead of 0) will not lead to an infinite loop. It will simply produce the following value once:
@@ -471,14 +503,15 @@ bc. Fahrenheit  400 Celsius 204,4
 
 Notice that the last pattern does not use the wildcard “_” and that the pattern’s type is different. In the first example, it was an integer value, but in this one it is a boolean (logical). This is another built-in data type in Nemerle (and .NET). It can take one of only two values: “true” and “false”. This data type is not compatible with any other. So, if you try to enter an expression of another type, such as:
 
-bc. ...
+```nemerle
+  ...
   match (fahrenheit)
   {
     | true  => loop(fahrenheit + 20);
     | false => ()
   }
-...
-
+  ...
+```
 
 the compiler will tell you that it expected something other than what it was given:
 
@@ -542,7 +575,8 @@ h4. Type inference and explicit specification
 Types can be inferred by the compiler or explicitly specified by the programmer.
 It is usually unnecessary to explicitly specify types for local functions and inside function bodies. However, it is sometimes helpful. However, global functions need their types to be specified. How is it done? Why, very simply. Here is the example from a previous section, in which parameter types are explicitly stated:
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 
 def fahrenheitToCelsius(fahrenheit : int) : double
 {
@@ -551,8 +585,7 @@ def fahrenheitToCelsius(fahrenheit : int) : double
 
 def loop(fahrenheit : int) : void
 {
-  WriteLine("Fahrenheit: {0, 4} Celsius: {1, 5:##0.0}", 
-    fahrenheit, fahrenheitToCelsius(fahrenheit));
+  WriteLine("Fahrenheit: {0, 4} Celsius: {1, 5:##0.0}", fahrenheit, fahrenheitToCelsius(fahrenheit));
 
   match (match (fahrenheit >= 0)
          {
@@ -566,6 +599,7 @@ def loop(fahrenheit : int) : void
 }
 
 loop(0);
+```
 
 p. 
 
@@ -576,11 +610,12 @@ Take a look. The nested match operator is formatted differently. It is still an 
 If a type is specified explicitly, the compiler will use it, instead of trying to infer a type from initialization or usage. This can improve error messages and sometimes makes it easier to find type-related errors.
 In addition, Nemerle lets you state types not only for function parameters and variables, but for any expressions. For example, if you need to use the floating point constant “5.0”, you can state the type in the corresponding expression part:
 
-
-bc. def fahrenheitToCelsius(fahrenheit : int) : double
+```nemerle
+def fahrenheitToCelsius(fahrenheit : int) : double
 {
   (5 : double) / 9 * (fahrenheit - 32)
 }
+```
 
 The type specification syntax is “expression : type”. 
 
@@ -595,7 +630,6 @@ Situations demanding type specification are very rare, but they exist. They are 
 
 
 
-
 h3. Macros
 
 h4. First macro
@@ -603,26 +637,33 @@ h4. First macro
 In the beginning of this article, I mentioned that the first examples might not be very expressive, but we would improve them as we go. In the temperature conversion example I used a nested match operator. Along the way, I noted that our code was less expressive than analogous code in C-like languages and promised to improve it. Now is the time to do this.
 To start, let’s compile that program of ours, which displayed a temperature conversion table, forcibly disabling the macros included in the standard library. For this, we need to add the compiler key “-nostdmacros”. Do this and run the program. The command line should look something like this:
 
-bc. ncc -nostdmacros -no-color f2c.n -out: f2c.exe
+
+```bat
+ncc -nostdmacros -no-color f2c.n -out: f2c.exe
+```
 
 bq. *HINT*
 By the way, you can simplify compilation by creating a batch file to call the compiler and, should compilation succeed, run the program. If you use Windows, you need to create a file with the extension “.cmd”, such as “c.cmd”, and the following content:
 
-bc. @echo off
+```bat
+@echo off
 ncc -nostdmacros -no-color %1.n -out:%1.exe
 if %errorlevel% == 0 %1.exe
+```
 
 The program no longer works correctly? Don’t worry, this is only due to operator priorities, which are specified in the standard library. In order to correct the mistake, you merely have to put the expression “5.0 / 9” in parentheses:
 
-bc. (5.0 / 9) * (fahrenheit - 32)
+```nemerle
+(5.0 / 9) * (fahrenheit - 32)
+```
 
 
 Do this and try to compile the code again. Does it work? Then let’s move on.
 Now we have to create another source file for our macros. Let’s name it “MyMacros.n”. 
 The macro implementing the operator “&&” from other C-like languages will look like this:
 
-
-bc.. macro @&& (e1, e2) 
+```nemerle
+macro @&& (e1, e2) 
 {
   <[ 
     match ($e1)
@@ -632,10 +673,13 @@ bc.. macro @&& (e1, e2)
     }
   ]>
 }
+```
 
 p. Write this in MyMacros.n and compile it as a library. The command line should look something like this:
 
-bc. ncc -no-color -target:library MyMacros.n -ref:Nemerle.Compiler.dll -out:MyMacros.dll
+```bat
+ncc -no-color -target:library MyMacros.n -ref:Nemerle.Compiler.dll -out:MyMacros.dll
+```
 
 What changed in the command line, besides the source file name (MyMacros.n)? 
 First, we added the key “-target:library”. It tells the compiler to generate a "library":http://en.wikipedia.org/wiki/Library_(computing), instead of an executable file. Second, we changed the output file’s extension (to dll, which stands for Dynamic Link Library). Third, we added the key “-ref:Nemerle.Compiler.dll”, which tells the compiler to add a reference to the “Nemerle.Compiler.dll” library. Nemerle.Compiler.dll is a library implementing the Nemerle compiler. The ncc.exe tool, which we have been using to compile our programs all this time, is merely a command line interface. All of the compiler’s internal logic is implemented in Nemerle.Compiler.dll, which is what ncc.exe uses.
@@ -649,13 +693,15 @@ So, if you did everything right, running the aforementioned command should creat
 Now, let’s add this assembly to our temperature conversion program.
 In order to do this, add the key “-macros:MyMacros.dll” to the command line compiling the program. The command line should look something like this:
 
-
-bc. ncc -nostdmacros -no-color f2c.n -macros:MyMacros.dll -out: f2c.exe
+```bat
+ncc -nostdmacros -no-color f2c.n -macros:MyMacros.dll -out: f2c.exe
+```
 
 bq. *HINT*
 Once again, it would make sense to create a batch file to compile MyMacros.dll, then build the program, then run it. Here is the “c.cmd” batch file for doing this:
 
-bc.. @echo off
+```bat
+@echo off
 set PATH=%ProgramFiles%\Nemerle;%PATH%
 
 rem %1 – program file name
@@ -682,6 +728,7 @@ exit /B 0
 rem Output batch file usage
 :usage
 echo usage: c.cmd ProgramFileName MacrosFileName
+```
 
 p. 
 
@@ -692,7 +739,8 @@ bc. c f2c MyMacros
 
 Now we can use the “&&” macro in our program. Replace the nested match in the following way:
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 
 def fahrenheitToCelsius(fahrenheit)
 {
@@ -701,8 +749,7 @@ def fahrenheitToCelsius(fahrenheit)
 
 def loop(fahrenheit)
 {
-  WriteLine("Fahrenheit: {0, 4} Celsius: {1, 5:##0.0}", 
-    fahrenheit, fahrenheitToCelsius(fahrenheit));
+  WriteLine("Fahrenheit: {0, 4} Celsius: {1, 5:##0.0}", fahrenheit, fahrenheitToCelsius(fahrenheit));
 
   match (fahrenheit >= 0 && fahrenheit < 300)
   {
@@ -712,6 +759,7 @@ def loop(fahrenheit)
 }
 
 loop(0);
+```
 
 p. Let’s now compile the program. Don’t forget to first compile the macro assembly with the “&&” macro source code. The MyMacros.dll assembly should be in the same folder as the source file f2c.n. The easiest way to do this is to use the batch file shown previously.
 Unfortunately, you get an error message:
@@ -721,13 +769,15 @@ System.Boolean is not a subtype of System.Int32 [simple require]
 
 The problem is again with operator priorities. In order to get the code to compile, enclose the comparison operators in parentheses:
 
-bc.   match ((fahrenheit >= 0) && (fahrenheit < 300))
-
+```nemerle
+match ((fahrenheit >= 0) && (fahrenheit < 300))
+```
 
 Now, if you compile the example and run it, it works as it should.
 The priority problem can be solved by adding the following lines at the beginning of the MyMacros.n file:
 
-bc.. using Nemerle.Internal;
+```nemerle
+using Nemerle.Internal;
 
 [assembly: OperatorAttribute("Nemerle.Core", "*",  false, 260, 261)]
 [assembly: OperatorAttribute("Nemerle.Core", "/",  false, 260, 261)]
@@ -752,6 +802,7 @@ macro @&& (e1, e2)
     }
   ]>
 } 
+```
 
 p. This is an operator priority description set using the global attribute OperatorAttribute. We will talk about attributes in later chapters. For now, it is not important. You only need to understand what the parameters of this attribute mean. The first parameter sets the namespace, in which the operators are declared. “Nemerle.Core” is the system namespace, open by default. The second parameter is the operator name. The third says, whether the operator is unary (true) or binary (false). A unary operator has only one argument. For example, if we need to change the sign of a number, we write “-x”. The minus in this case is a unary operator. On the other hand, if we are subtracting one number from another (“2 – 1”), then we use a binary operator. The next two parameters set the priority operand priority (right and left) — the lower the number, the lower the priority. This way, we give the lowest priority (150) to the operator “||” and the highest priority to “*” and “/”. This is why the operators “*” and “/” have equal priority.
 
@@ -764,7 +815,8 @@ h4. Delving into the first macro
 
 Let’s figure out our first macro:
 
-bc.. macro @&& (e1, e2) 
+```nemerle
+macro @&& (e1, e2) 
 {
   <[ 
     match ($e1)
@@ -774,6 +826,7 @@ bc.. macro @&& (e1, e2)
     }
   ]>
 }
+```
 
 p. What is a macro? What is it made of? What does it do?
 A macro is a function that received code fragments as its parameters and returns (generates) another code fragment. The returned fragment is usually made from templates stored in the macro and fragments received as parameters.
@@ -781,31 +834,39 @@ The only obvious difference between a macro and a function is that a macro is pr
 The macro body (traditionally enclosed in a block) can contain any Nemerle expressions, including those using other macros (compiled and available during this macro’s compilation).
 In our case, the macro’s body consists of the expression:
 
-bc..   <[ 
+```nemerle
+  <[ 
     match ($e1)
     {
       | true  => $e2
       | false => false
     }
   ]>
+```
 
 p. There is some magic in this expression! The thing is that code (the match operator, in this case) enclosed in brackets “<[ ]>” is not interpreted by the compiler as code to be converted into executable bits, but as a sort of code template to be converted into special internal representation used by the compiler. This representation is called AST (Abstract Syntax Tree). This is the type of macro parameters and the type of the value it returns. 
 Such a template is called quotation in Nemerle. It is like we are quoting code. You probably noticed that there are expressions “$e1” and “$e2” in the quotation. These refer to the corresponding macro parameters (“e1” and “e2”). The “$” symbol is needed to tell the compiler that this is not quoted code, but outside references. These expressions are substituted into the quotation (in the place they are referenced) and thus form the resulting code.
 The program code feeds two expressions into the macro:
 
-bc. fahrenheit >= 0 
+```nemerle
+fahrenheit >= 0 
+```
 
 and
 
-bc. fahrenheit < 300
+```nemerle
+fahrenheit < 300
+```
 
 They are substituted in place of “$e1” and “$e2” and form the following code:
 
-bc..     match (fahrenheit >= 0)
+```nemerle
+    match (fahrenheit >= 0)
     {
       | true  => fahrenheit < 300
       | false => false
     }
+```
 
 p. This is exactly the code that we used to have to write by hand. 
 This way, one could say that a macro is a kind of syntactic sugar for converting one (usually simpler) syntax into another.
@@ -824,9 +885,11 @@ Compiling a Nemerle program creates a so-called assembly, which contains not onl
 When it comes to operators, the compiler views all sequences of symbols: '=', '<', '>', '@', '^', '&', '-', '+', '|', '*', '/', '$', '%', '!', '?', '~', '.', ':', and '#' operator names. Secondly, the compiler lets you use macros with one or two parameters as operators. This way, you can create operators with word names (such as “and” and “or”).
 Any macro can be used as a function (using the function call syntax). This way, we could have used our “&&” macro like this:
 
-bc. ...
+```nemerle
+  ...
   match (@&&(fahrenheit >= 0,  fahrenheit < 300))
-...
+  ...
+```
 
 The compiler would have understood us.
 
