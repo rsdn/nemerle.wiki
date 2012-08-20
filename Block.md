@@ -7,7 +7,6 @@ any comments.
 
 The block construct looks like this: 
 
-
 ```nemerle
  foo: {
    ...
@@ -86,7 +85,6 @@ int foo()
 
 While the following: 
 
-
 ```nemerle
  break: 
  {
@@ -101,7 +99,6 @@ While the following:
 ```
 
 simulates: 
-
 
 ```csharp 
 while (cond) 
