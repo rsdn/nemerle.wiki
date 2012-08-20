@@ -7,6 +7,7 @@ any comments.
 
 The block construct looks like this: 
 
+
 ```nemerle
  foo: {
    ...
@@ -70,6 +71,7 @@ For example the following Nemerle code:
 
 simulates the following C\# code: 
 
+
 ```csharp 
 int foo() 
 {
@@ -83,6 +85,7 @@ int foo()
 ```
 
 While the following: 
+
 
 ```nemerle
  break: 
@@ -99,6 +102,7 @@ While the following:
 
 simulates: 
 
+
 ```csharp 
 while (cond) 
 {
@@ -109,8 +113,10 @@ while (cond)
 } 
 ```
 
+
 As you can see we have used here the void literal. It is however also
 possible to return some more meaningful value:
+
 
 ```nemerle
  def has_negative =
@@ -122,7 +128,6 @@ possible to return some more meaningful value:
 
            false
          }
-
 ```
 
 which give us possibility to have localized *return*-like statement
@@ -133,6 +138,7 @@ inside the expressions.
 Special implicit blocks are created around functions and loops. After
 importing the Nemerle.Imperative namespace, you have access to regular
 `break, continue` and `return` known from C.
+
 
 ```nemerle
 using Nemerle.Imperative;
