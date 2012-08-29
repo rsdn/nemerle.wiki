@@ -1,4 +1,3 @@
-
 This page is a part of the [[Grokking Nemerle]] tutorial.
 
 Variants (called data types or sum types in [http://www.smlnj.org SML] and [http://www.ocaml.org/ OCaml]) are forms of
