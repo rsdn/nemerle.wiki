@@ -1,22 +1,23 @@
 This page is a part of the [[Grokking Nemerle]] tutorial.
 
-Variants (called data types or sum types in [http://www.smlnj.org SML] and [http://www.ocaml.org/ OCaml]) are forms of
+Variants (called data types or sum types in [SML](http://www.smlnj.org "SML") and [OCaml](http://www.ocaml.org/ "OCaml") are forms of
 expressing data of several different kinds.
 
 Matching is a way of destructuring complex data structures, especially
 variants.
 
-== Variants ==
+## Variants ##
 
 The simplest example of variants are enum types known from C.
 
-<c>// C
+```c
+// C
 enum Color {
   Red, 
   Yellow, 
   Green 
 }
-</c>
+```
 
 ```nemerle
 //  Nemerle
@@ -95,7 +96,7 @@ need to use lots of runtime type checks.
 On the other hand, Nemerle provides an easy and convenient method of
 dealing with variants -- pattern matching.
 
-== Matching ==
+## Matching ##
 
 '''Pattern matching''' is accomplished with the match expression. Its
 semantics are to check each pattern in turn, from top to bottom, and
@@ -142,7 +143,7 @@ pattern looks the same -- it binds actual values of <code>red</code>,
   | Color.Different (red = r, green = g, blue = b) => $"rgb($r, $g, $b)"
 ```
 
-== Other patterns ==
+## Other patterns ##
 
 We have already seen a so called '''"constructor pattern"''' in action. It
 is used to match over variants. The constructor pattern consists of
@@ -284,7 +285,7 @@ match (some_value) {
 }
 ```
 
-== Using variants as trees ==
+## Using variants as trees ##
 
 The example above, while simple, is not the best usage of
 variants. Variants are best at handling tree-like data structures. A
@@ -338,7 +339,7 @@ Contains (t : Tree, e : int) : bool
 }
 ```
 
-== XML trees ==
+## XML trees ##
 
 As you can see binary trees are not very interesting, so we will go to
 XML. Whether XML is interesting remains a doubtful question, but at least it is
@@ -482,9 +483,9 @@ The second interesting thing is that we throw an exception in case of
 problems. We will talk about it later, for now assume, it just terminates
 the program with an error message.
 
-== Exercises ==
+# Exercises #
 
-<b>2.2</b> (2 points). Write a function that reads XML from specified
+**2.2** (2 points). Write a function that reads XML from specified
 files and puts it into the <code>Node</code> variant defined above. Then write a
 function to dump your data in a lispy format, something like:
 
@@ -513,7 +514,8 @@ For an extra point implement indentation of output.
 Then copy the Parser functions from above, fix any errors you find in
 them and try to parse the following file:
 
-<xml><?xml version='1.0' encoding='utf-8' ?>
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
 <refrigerator>
   <minimal-temperature>-3.0</minimal-temperature>
   <beer>
@@ -533,10 +535,10 @@ them and try to parse the following file:
   </chips>
   <ketchup/>
 </refrigerator>
-</xml>
+```
 
 Warning: you do not need to write the XML parser. You should not do
-it, actually. Use the [http://msdn.microsoft.com/library/en-us/cpref/html/frlrfsystemxml.asp System.Xml] namespace from the .NET Framework. In
+it, actually. Use the [System.Xml](http://msdn.microsoft.com/de-de/library/system.xml.aspx)(http://msdn.microsoft.com/de-de/library/system.xml.aspx) namespace from the .NET Framework. In
 order to link with the System.Xml library you need to compile with the
 <code>-r:System.Xml</code> option. For example:
 
