@@ -539,7 +539,7 @@ them and try to parse the following file:
 ```
 
 Warning: you do not need to write the XML parser. You should not do
-it, actually. Use the [System.Xml](http://msdn.microsoft.com/de-de/library/system.xml.aspx)(http://msdn.microsoft.com/de-de/library/system.xml.aspx) namespace from the .NET Framework. In
+it, actually. Use the [System.Xml](http://msdn.microsoft.com/de-de/library/system.xml.aspx) namespace from the .NET Framework. In
 order to link with the System.Xml library you need to compile with the
 <code>-r:System.Xml</code> option. For example:
 
