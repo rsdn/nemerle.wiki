@@ -665,7 +665,7 @@ function to dump your data in a lispy format, something like:
 
 Then you can implement indentation of output.
 
-Con
+```
 (tree
   (branch
     (leaf))
@@ -709,5 +709,5 @@ order to link with the System.Xml library you need to compile with the
 
 should do.
 
-[[Nemerle for OOP Programmers Table of Contents|ToC] ] | [[Nemerle for OOP Programmers Week 4|Week 4]]
+[[Nemerle for OOP Programmers Table of Contents|ToC]] | [[Nemerle for OOP Programmers Week 4|Week 4]]
 
