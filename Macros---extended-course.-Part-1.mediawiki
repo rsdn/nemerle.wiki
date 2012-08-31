@@ -89,7 +89,8 @@ To enable debugging, one should do the following:
 | At this time, the dialog for editing "Nemerle Integration in VS" expands $(...) constructs when project settings are opened. Hence, all paths written with the use of $(...) constructs are expanded into full paths. We will try to remove this problem in the near future, but right now it is possible to edit the macro project file directly in a text editor. Tags responsible for debugging in the project might look like this:
 |}
 
-<xml><PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+```xml
+<PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
   <StartProgram>$(ProgramFiles)\Nemerle\NCC.exe</StartProgram>
   <WorkingDirectory>
     $(MSBuildProjectDirectory)\..\MacroTestConsoleApplication
@@ -97,7 +98,8 @@ To enable debugging, one should do the following:
   <CmdArgs>
     Main.n -m:$(MSBuildProjectDirectory)\bin\Debug\MyMacroLibrary.dll
   </CmdArgs>
-</PropertyGroup></xml>
+</PropertyGroup>
+```
 
 If you set everything up correctly, then you can set a debugging break in the body of a macro, press F5, then debug the macro step by step.
 

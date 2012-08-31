@@ -184,7 +184,7 @@ match (color) {
 ```
 
 The '''tuple pattern''' consists of one or more patterns separated by commas
-and surrounded by parens. We have already used them in the [[Grok Various data structures|section about tuples]] above. There they were used in 
+and surrounded by parens. We have already used them in the [[section about tuples|Grok Various data structures]] above. There they were used in 
 <code>def</code> expressions.
 
 ```nemerle
@@ -361,13 +361,14 @@ This variant defines a simplistic data structure to hold XML trees. An XML
 node is either a text node with a specified text inside, or an element
 node, with a name and zero or more children. A sequence of children
 is represented as a Nemerle list data structure (Nemerle has even
-a [[Grok Various data structures|special syntax for lists]]). The type is
+a [[special syntax for lists|Grok Various data structures]]). The type is
 written here <code>list [Node]</code> -- a list of nodes. We will learn more about
 polymorphic variants later.
 
 For example the following tree:
 
-<xml><tree>
+```xml
+<tree>
   <branch>
     <leaf/>
   </branch>
@@ -375,7 +376,7 @@ For example the following tree:
     Foo
   </branch>
 </tree>
-</xml>
+```
 
 would be represented by:
 

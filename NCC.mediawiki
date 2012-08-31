@@ -12,7 +12,8 @@ directory and will be automatically loaded by it.
 
 So, to build your project with nant you must only create the ''project.build'' file with 
 
-<xml><project default="build">
+```xml
+<project default="build">
     <target name="build">
        <ncc target="exe"  output="hello.exe">
          <sources>
@@ -21,7 +22,7 @@ So, to build your project with nant you must only create the ''project.build'' f
        </ncc>
      </target>
 </project>
-</xml>
+```
 
 and then type:
 
@@ -33,7 +34,8 @@ If your nant defaults to mono-2.0 profile and building fails with strange messag
 
 A more involved build example:
 
-<xml><?xml version="1.0"?>
+```xml
+<?xml version="1.0"?>
 <project name="example" default="all" >
   <target name="all">
     <ncc target="library" output="Nemerle.NAnt.Tasks.dll">
@@ -50,6 +52,6 @@ A more involved build example:
     </ncc>
   </target>
 </project>
-</xml>
+```
 
 Please refer to csc task documentation in your nant distribution -- most options there should be also supported by the ncc task.

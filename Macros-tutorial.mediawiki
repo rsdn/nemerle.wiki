@@ -379,14 +379,15 @@ s.Serialize ();
 
 And the output is
 
-<xml><a>4</a>
+```xml
+<a>4</a>
 <my>
   <a>5</a>
   <my>
     <null/>
   </my>
 </my>
-</xml>
+```
 
 The macro modifies type S at compile-time and adds some code to it. 
 Also inheritance relation of given class is changed, by making it 
