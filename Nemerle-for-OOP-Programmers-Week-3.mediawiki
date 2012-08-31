@@ -676,6 +676,7 @@ Then you can implement indentation of output.
 Then copy the refridgerator variants from the above, fix any errors you find in
 them and try to parse the following file:
 
+```xml
 <xml><?xml version='1.0' encoding='utf-8' ?>
 <refrigerator>
   <minimal-temperature>-3.0</minimal-temperature>
@@ -697,6 +698,7 @@ them and try to parse the following file:
   <ketchup/>
 </refrigerator>
 </xml>
+```
 
 Warning: you do not need to write the XML parser. You should not do
 it, actually. Use the [http://msdn.microsoft.com/library/en-us/cpref/html/frlrfsystemxml.asp System.Xml] namespace from the .NET Framework. In
@@ -707,5 +709,5 @@ order to link with the System.Xml library you need to compile with the
 
 should do.
 
-[[Nemerle for OOP Programmers Table of Contents] ToC] | [[Nemerle for OOP Programmers Week 4] Week 4]
+[[Nemerle for OOP Programmers Table of Contents|ToC] ] | [[Nemerle for OOP Programmers Week 4|Week 4]]
 

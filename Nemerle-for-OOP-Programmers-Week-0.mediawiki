@@ -422,4 +422,4 @@ to this program so the user can choose which operation to
 perform. Implements separate methods for reading numbers and displaying
 the menu.
 
-[[Nemerle for OOP Programmers Table of Contents] ToC] | [[Nemerle for OOP Programmers Week 1] Week 1]
+[[Nemerle for OOP Programmers Table of Contents|ToC]] | [[Nemerle for OOP Programmers Week 1|Week 1]]

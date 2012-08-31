@@ -921,4 +921,4 @@ Write the following tail recursive functions:
 === Three ===
 Rewrite the functions above (except for Map) to use <code>FoldLeft</code>.
 
-[[Nemerle for OOP Programmers Table of Contents] ToC] | [[Nemerle for OOP Programmers Week 5] Week 5]
+[[Nemerle for OOP Programmers Table of Contents|ToC]] | [[Nemerle for OOP Programmers Week 5|Week 5]]

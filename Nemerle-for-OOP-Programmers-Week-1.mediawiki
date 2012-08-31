@@ -672,4 +672,4 @@ Find out a little about XML Serialization (check MSDN, or Monodoc in
 the <code>System.Xml.Serialization</code> namespace), and write a method
 for opening and saving a contact.
 
-[[Nemerle for OOP Programmers Table of Contents] ToC] | [[Nemerle for OOP Programmers Week 2] Week 2]
+[[Nemerle for OOP Programmers Table of Contents|ToC]] | [[Nemerle for OOP Programmers Week 2| Week 2]]

@@ -603,4 +603,4 @@ Keep two things in mind when using events:
 * An event can only be invoked within the class that exposes it. If you need any other kind of functional values that interoperate well on .NET languages, use fields of delegate types.
 * Events without any method attached are considered null values, and trying to invoke them will throw an <code>NullReferenceException</code>. So before using the method syntax for invoking an event, first check whether it is null.
 
-[[Nemerle for OOP Programmers Table of Contents] ToC]
+[[Nemerle for OOP Programmers Table of Contents|ToC]]

@@ -589,4 +589,4 @@ Take the [http://nemerle.org/~malekith/temp/chasing.n Star Wars example] from
 the previous week, possibly enriched with your Imperial Trooper and modify
 it to hold a lists of persons instead of 3 persons.
 
-[[Nemerle for OOP Programmers Table of Contents] ToC] | [[Nemerle for OOP Programmers Week 3] Week 3]
+[[Nemerle for OOP Programmers Table of Contents|ToC]] | [[Nemerle for OOP Programmers Week 3|Week 3]]
