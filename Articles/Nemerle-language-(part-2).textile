@@ -9,7 +9,8 @@ h3. Variables
 
 Variables are used for storing intermediate results of calculations. For example, consider the code below, which is the program from the previous section converting temperature from Celsius into Fahrenheit:
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 
 def fahrenheitToCelsius(fahrenheit)
 {
@@ -29,10 +30,12 @@ def loop(fahrenheit)
 }
 
 loop(0);
+```
 
-p. It can be rewritten to use a new variable, e.g., fahrenheit:
+It can be rewritten to use a new variable, e.g., fahrenheit:
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 
 def fahrenheitToCelsius(fahrenheit)
 {
@@ -57,41 +60,52 @@ def loop()
 }
 
 loop();
-
-p. 
+```
 
 bq. *WARNING*
 Besides replacing an argument by the variable we also moved the WriteLine call (for console output) inside the first pattern of the match operator. This does not change the behavior unless the program gets an input number which lies outside of the 0..300 range. Nothing will be printed in that case.
 
 In the example above, the variable "farenheit" is ''mutable''. It is ''declared'' in the following line:
 
-bc.       mutable fahrenheit = 0;
+```nemerle
+    mutable fahrenheit = 0;
+```
 
 and can be used in the subsequent code. The ''modifier'' mutable implies that the value of the variable can be changed repeatedly after the initial assignment.
 Type of the new variable can be specified at the declaration time:
 
-bc.       mutable fahrenheit : int = 0;
+```nemerle
+    mutable fahrenheit : int = 0;
+```
 
 If the type is not specified the compiler will attempt to infer it based on how the variable is initialized or used (the same is true for arguments of local functions). In the above example the variable is initialized with 0 so its type is inferred as int.
 In our example the variable is initialized at the declaration time, however, uninitialized variables can also be declared:
 
-bc.       mutable fahrenheit;
+```nemerle
+    mutable fahrenheit;
+```
 
 Such variables are initialized implicitly based on the default value for the inferred type. In our example the variable is used as an integer so its initial value will be 0, which is the default value for int.
 Explicit type specification and initialization are orthogonal, so any combinations are possible.
 Consider the following line of code:
 
-bc. fahrenheit = fahrenheit + 20;
+```nemerle
+    fahrenheit = fahrenheit + 20;
+```
 
 Here the *variable's value is changed*. The variable is assigned the value of the expression on the right hand-side. Since the same variable also occurs in that expression it is substituted for the previous value (the one stored before the assignment). If, for example, the variable fahrenheit was previously zero, its value will be changed to 20 as after this expression is evaluated. If it was 20, it will become 40 and so forth.
 All  assignment expressions have type "void". One consequence of this is that Nemerle does not allow assigning the result of the same expression to multiple variables (this is allowed in various C-like languages, e.g., C, C++, C#, etc.). An attempt to compile the following code:
 
-bc. mutable x : int;
+```nemerle
+mutable x : int;
 x = fahrenheit = fahrenheit + 20;
+```
 
 will lead to the following compile time error:
 
-bc. Error: expected int, got void in assigned value: void is not a subtype of int
+```nemerle
+Error: expected int, got void in assigned value: void is not a subtype of int
+```
 
 This happens simply because the expression "fahrenheit = fahrenheit + 20" has type "void".
 
@@ -100,7 +114,8 @@ h4. Variable Scope
 
 Any variable is visible starting from its declaration and until the end of that block of code (recall that each block is encompassed in curly brackets). Consider the sample of ''pseudo-code'' (i. e., not a real code, just its prototype) below which illustrates visibility of the variable "x":
 
-bc.. "x" is NOT visible
+```nemerle
+"x" is NOT visible
 {
 "x" is NOT visible
   mutable x = 0;
@@ -115,6 +130,7 @@ bc.. "x" is NOT visible
   "x" is visible
 }
 "x" is NOT visible
+```
 
 p. Variables declared in a block are visible inside ''any nested expressions'' including ''local functions''. Therefore, functions can access not only values passed through their arguments but also variables declared in outer blocks.
 
@@ -125,8 +141,10 @@ h4. The "while" Macro
 
 Our examples use recursion for iterating over data, but most programming languages provide special constructs for this task, called loops. The most basic kind of loop in C-like languages is "while". Its syntax and semantics are very simple:
 
-bc. while (condition)
+```nemerle
+while (condition)
   body
+```
 
 Here "condition" is a Boolean expression (i.e., an expression with the type bool) and "body" is an expression which is going to be evaluated as long as the condition is true. The body expression can be a block which allows for combining multiple expressions inside a loop.
 Body expressions in Nemerle must have the type void since loops cannot have return values.
@@ -134,7 +152,8 @@ As mention above, there are no loops as basic syntactic constructs in Nemerle, h
 Having rewritten the example for translating Celcius into Fahrenheit using a variable, we essentially converted the loop function into a kind of loop. Therefore we now can easily extract the looping code and put it into a new macro.
 Open the file MyMacroses.n, which you created when following the examples from the previous article, and copy into it the following code:
 
-bc.. public macro While(condition, body)
+```nemerle
+public macro While(condition, body)
 syntax ("while", "(", condition, ")", body)
 {
   <[
@@ -153,12 +172,14 @@ syntax ("while", "(", condition, ")", body)
         loop();
   ]>
 }
+```
 
 p. The quasi-quoting code is very similar to the previous example with two exceptions. First, the condition in the match operation is replaced by "$condition : bool". Second, the code responsible for modifying the variable fahrenheit and printing it to the screen is replaced by "$body". Arguments of the While macro are actual values of "condition" and "body" placeholders. As you remember from the previous article, such values are expressions which are inserted into the quasi-quotation wherever the placeholders are references in the code (two such places are highlighted in red in the above example).
 So, as you can see, all works the same as in the example with the && operator. Except that this macro actually introduces new syntax! Here is what this means.
 We said above that applying a macro in the code may look either like a function or an operator call. Here we obviously prefer the former since loops have nothing to do with operators. However, if we rewrite this macro in a straightforward way, i.e., by using the macro While without the syntactic extension, it will look not quite the way we want it to:
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 def fahrenheitToCelsius(fahrenheit)
 {
   5.0 / 9 * (fahrenheit - 32)
@@ -170,10 +191,13 @@ While(fahrenheit >= 0 && fahrenheit < 300,
         fahrenheit, fahrenheitToCelsius(fahrenheit));
   fahrenheit = fahrenheit + 20;
 });
+```
 
 p. Instead, we would much prefer to mimic the C-like syntax as closely as possible. This is exactly what is achieved by adding the following declaration for extending the syntax:
 
-bc. syntax ("while", "(", condition, ")", body)
+```nemerle
+syntax ("while", "(", condition, ")", body)
+```
 
 The declaration consists of the syntax keyword which is followed by the description of the new syntax. Such descriptions may include static constructs, like "while" and the curly brackets in this example, as well as arguments of the macro which are treated as sub-expressions. String literals, e.g., "while", used to describe new syntax become new language keywords. In particular, this means that declaring variables or functions with the same name in the same scope will not be permitted.  
 
@@ -182,19 +206,24 @@ Using macros requires that its namespace (i.e., the namespace in which the macro
 
 Thus, the following syntax description:
 
-bc.         syntax ("while", "(", condition, ")", body)
+```nemerle
+    syntax ("while", "(", condition, ")", body)
+```
 
 introduces new syntax which is precisely identical to the classical syntax of while loops:
 
-bc. while (condition)
- body
+```nemerle
+while (condition)
+  body
+```
 
 
 h4. Using the "while" macro
 
 After compiling the new macro (file MyMacroses.n) and adding the new assembly (file MyMacroses.dll) to the main program, we may use the new syntax to rewrite our temperature conversion example in the following way:
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 def fahrenheitToCelsius(fahrenheit)
 {
   5.0 / 9 * (fahrenheit - 32)
@@ -206,6 +235,7 @@ while (fahrenheit >= 0 && fahrenheit < 300)
         fahrenheit, fahrenheitToCelsius(fahrenheit));
   fahrenheit = fahrenheit + 20;
 }
+```
 
 p. This code is eventually translated into a recursive function but, from the end programmer perspective, it simply uses a loop which looks exactly the same as the familiar  while loop in C or C++.
 Clearly, it could be quite tedious to define such common constructs as the operators && and ||, the while loop and so on. Fortunately,  they are included in the standard macro library NemerleMacros.dll which ships with the compiler. The source code is available for downloading "here":http://nemerle.googlecode.com/svn/nemerle/trunk/macros.
@@ -221,7 +251,8 @@ Nemerle supports special kinds of literals for initializing arrays and instances
 
 The following code is yet another version of our evergoing temperature conversion example , but this time it is based on lists:
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 def fahrenheitToCelsius(fahrenheit)
 {
   5.0 / 9 * (fahrenheit - 32)
@@ -238,13 +269,16 @@ def fahrenheits = [0, 20, 40, 60, 80, 100, 120, 140, 160, 180,
                        200, 220, 240, 260, 280, 300];
 def celsiuses = convertFsToCs(fahrenheits);
 WriteLine(celsiuses);
+```
 
 p. This program outputs only the resulting temperature values in Fahrenheit:
 
-bc.. [-17,7777777777778, -6,66666666666667, 4,44444444444444, 15,5555555555556,
+```nemerle
+[-17,7777777777778, -6,66666666666667, 4,44444444444444, 15,5555555555556,
   26,6666666666667, 37,7777777777778, 48,8888888888889, 60, 71,1111111111111,
   82,2222222222222, 93,3333333333333, 104,444444444444, 115,555555555556,
   126,666666666667,  137,777777777778, 148,888888888889]
+```
 
 p. As you can see,  the output is not pretty-printed but no worries, we will fix it later. Now, let's dig deeper into the example.
 The fahrenheitToCelsius function has not changes so it can be skipped. The  convertFsToCs function is responsible for converting a list of integers (temperature values in Fahrenheit) into a list of reals (temperature values in Celsius). We will first examine how this function is used and then proceed to its implementation.
@@ -253,8 +287,10 @@ h4. Immutable variable
 
 The following line defines an *immutable variable* referencing the list of temperature values (in Fahrenheit):
 
-bc..         def fahrenheits = [0, 20, 40, 60, 80, 100, 120, 140, 160, 180,
-                       200, 220, 240, 260, 280, 300];
+```nemerle
+def fahrenheits = [0, 20, 40, 60, 80, 100, 120, 140, 160, 180,
+                   200, 220, 240, 260, 280, 300];
+```
 
 p. The def keyword in front of a variable's name, e.g., fahrenheits, designates that the variable is immutable. Such variables can be thought of as names associated with values of corresponding expressions, e.g., the list expression.
 
@@ -264,9 +300,11 @@ In this example, as well as in most other cases, we could have used a mutable va
 Values of immutable variables are set at initialization and remain constant during their lifetime. However, it is important to realize that it is the variable that remains constant, not the object that it points to. If the object permits modifications, then it could be changed even if referenced via an immutable variable.
 It is possible to indicate type when declaring a new immutable variable. In the following example we declare and initialize the new variable y of type double.
 
-bc.            def y : double = 10;
+```nemerle
+    def y : double = 10;
+```
 
-It is initialized with 10. The literal 10 has type int but, since it is assigned to a variable of type double, it is implicitly casteded to double. Such type conversion are always performed in compile time which means that first, there is no overhead at run time, and second, the compiler guarantees safety, i.e., all type errors are reported during compilation.
+It is initialized with 10. The literal 10 has type int but, since it is assigned to a variable of type double, it is implicitly casted to double. Such type conversion are always performed in compile time which means that first, there is no overhead at run time, and second, the compiler guarantees safety, i.e., all type errors are reported during compilation.
 
 
 h4. Variable, function, and macro names
@@ -295,29 +333,41 @@ Lists can be constructed in the following ways:
 Concatenation allows for prepending single elements to the beginning of a list. Concatenation always returns values of the type list which allows for using it several times in a single expression.
 For example, consider the list with three elements: 1, 2, and 3. It can be constructed via the following list literal:
 
-bc. [1, 2, 3]
+```nemerle
+[1, 2, 3]
+```
 
 Or by using the list constructor:
 
-bc. 1 :: 2 :: 3 :: []
+```nemerle
+1 :: 2 :: 3 :: []
+```
 
 The last construct [] is a literal describing the empty list. Empty lists can only be represented via literals or by explicitly invoking list[T].Nil(). We will describe the latter option after we have introduced objects.
 The list constructor is *right associative*, so the example above is equivalent to the following:
 
-bc. 1 :: (2 :: (3 :: []))
+```nemerle
+1 :: (2 :: (3 :: []))
+```
 
 as opposed to:
 
-bc. ((1 :: 2) :: 3) :: []
+```nemerle
+((1 :: 2) :: 3) :: []
+```
 
 This is quite important since internally lists are implemented as "singly linked lists":http://en.wikipedia.org/wiki/Linked_list in which every element points to the next. The last element points to a special object denoted as [].
 In the next example we define another immutable variable (celsiuses) that references a list of temperature values (in Celsius) constructed by applying the  fahrenheitToCelsius function to all elements of the fahrenheits list which is passed as an argument.
 
-bc. def celsiuses = convertFsToCs(fahrenheits);
+```nemerle
+def celsiuses = convertFsToCs(fahrenheits);
+```
 
 Finally, the line
 
-bc. WriteLine(celsiuses);
+```nemerle
+WriteLine(celsiuses);
+```
 
 simply prints the list to console (this function must be familiar by now so we omit the details).
 
@@ -326,7 +376,8 @@ h4. Function convertFsToCs
 
 Now we move to the most interesting (and difficult) part of this example, convertFsToCs function, as shown below:
 
-bc.. def convertFsToCs(fahrenheits)
+```nemerle
+def convertFsToCs(fahrenheits)
 {
   match (fahrenheits)
   {
@@ -334,34 +385,44 @@ bc.. def convertFsToCs(fahrenheits)
         | _                                     => []
   }
 }
+```
 
-p. 
 bq. *HINT*
 Take a deep breath before moving forward if you have no experience with other functional languages. You are going to explore a few concepts which might appear bizarre not only to amateurs but even developers with fair experience in imperative programming, e.g., writing code in C, C++, C#, Java, Pascal, etc. The function being described uses the familiar match operator, however, in a bit more advanced way.
 
 Here we the list constructor :: in the pattern. The following pattern:
 
-bc. | headFahrenheit :: tailFahrenheits =>
+```nemerle
+    | headFahrenheit :: tailFahrenheits =>
+```
 
 means that the list is treated as if it contains *at least* one *head* element (headFahrenheit) and the *tail*, which is also a list (tailFahrenheits). The tail is just an arbitrary list, for example, It could well be empty []. Consequently, the pattern matches all lists containing at least one element and binds its head and tail to the variables headFahrenheit and tailFahrenheits respectively.
 In other words, this pattern ''decomposes'' the list. This is in a sense the inverse of list construction since applying the constructor to the decomposed version restores the original list (see the example below).
 
-bc. | headFahrenheit :: tailFahrenheits => headFahrenheit :: tailFahrenheits
+```nemerle
+    | headFahrenheit :: tailFahrenheits => headFahrenheit :: tailFahrenheits
+```
 
 bq. *NOTE*
 The power of the pattern matching operator (match) mostly stems from the fact that it is capable of matching various object types based on patterns specified in their constructors. In other words, it describes an object which is then used for matching other objects. In later sections we will this operator for dealing with a number of different types and patterns to illustrate its capabilities.
 
 Thus, the following pattern:
 
-bc. | headFahrenheit :: tailFahrenheits =>
+```nemerle
+    | headFahrenheit :: tailFahrenheits =>
+```
 
 matches any non-empty list, binds it head to the variable headsFahrenheit and its tail (i.e., the remainder) to tailFahrenheits. This enables application of the conversion function, i.e., fahrenheitToCelsius, to the head of the list and the following recursive application of convertFsToCs to its tail.
 
-bc. fahrenheitToCelsius(headFahrenheit) :: convertFsToCs(tailFahrenheits)
+```nemerle
+    fahrenheitToCelsius(headFahrenheit) :: convertFsToCs(tailFahrenheits)
+```
 
 On the next iteration the variable fahrenheits will refer to the tail of the list and the same pattern will be matched. The process will continue until the list is empty. At that point the pattern  headFahrenheit :: tailFahrenheits will not match the list so the next one, namely,
 
-bc. | _ =>
+```nemerle
+    | _ =>
+```
 
  will be tried. This pattern, as you already know, matches any expression, so the empty list [] will be returned.
 That is to say, the function  fahrenheitToCelsius is consequently applied to every element of the original list and its return value is prepended to the list constructed as a result of applying  convertFsToCs to the tail of fahrenheits. Therefore the overall result is again a list whose length is that of the original list and each element is the converted into Celsius value of the corresponding element in fahrenheits.
@@ -376,43 +437,63 @@ Few more words about expressiveness.
 
 The example is already quite short but can still be improved. First, we can slightly change the representation of the list by moving from
 
-bc.               def fahrenheits = [0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300];
+```nemerle
+    def fahrenheits = [0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300];
+```
 
 to:
 
-bc.              def fahrenheit = $[0, 20 .. 300];
+```nemerle
+    def fahrenheit = $[0, 20 .. 300];
+```
 
 The construct $[0, 20 .. 300] belongs to the list comprehensions family. List comprehensions is a macro that helps to simplify list generation and processing. In this particular example we use list comprehensions expression which generates the sequence of numbers by following a given pattern. This pattern works only for lists containing numbers. The first number in the expression defines the first element, the second number defines the second element as well as the difference between two consecutive elements. Finally, the number following .. defines a stopping condition, i.e., the value which the last element must not exceed. For example, consider the following expression:
 
-bc. $[1, 3 .. 10]
+```nemerle
+    $[1, 3 .. 10]
+```
 
 It will generate the following list:
 
-bc. [1, 3, 5, 7, 9]
+```nemerle
+    [1, 3, 5, 7, 9]
+```
 
 while the expression
 
-bc. $[1, 3 .. 11]
+```nemerle
+    $[1, 3 .. 11]
+```
 
 will produce
 
-bc. [1, 3, 5, 7, 9, 11]
+```nemerle
+    [1, 3, 5, 7, 9, 11]
+```
 
 If the second element is omitted then the difference of 1 will be used, so the expression
 
-bc. $[1 .. 5]
+```nemerle
+    $[1 .. 5]
+```
 
 generates
 
-bc. [1, 2, 3, 4, 5]
+```nemerle
+    [1, 2, 3, 4, 5]
+```
 
 Generation of decreasing sequences is equally simply: the second argument must be less than the first and the last number must be less than the second. For instance, the expression shown below
 
-bc. $[5, 4 .. -5]
+```nemerle
+    $[5, 4 .. -5]
+```
 
 will produce
 
-bc. [5, 4, 3, 2, 1, 0, -1, -2, -3, -4, -5]
+```nemerle
+    [5, 4, 3, 2, 1, 0, -1, -2, -3, -4, -5]
+```
 
 This looks quite similar to what most of you must have learned about number sequences in middle school.
 
@@ -420,7 +501,8 @@ h4. Types used in convertFsToCs function
 
 Let us explicitly specify all types used in the convertFsToCs function for better understanding.
 
-bc.. def convertFsToCs(fahrenheits : list[int]) : list[double]
+```nemerle
+def convertFsToCs(fahrenheits : list[int]) : list[double]
 {
   match (fahrenheits)
   {
@@ -430,10 +512,12 @@ bc.. def convertFsToCs(fahrenheits : list[int]) : list[double]
         | [] => [] : list[double]
   }
 }
+```
 
-p. For clarity we will put some type qualifications in parentheses as shown below:
+For clarity we will put some type qualifications in parentheses as shown below:
 
-bc.. def convertFsToCs(fahrenheits : list[int]) : list[double]
+```nemerle
+def convertFsToCs(fahrenheits : list[int]) : list[double]
 {
   match (fahrenheits)
   {
@@ -443,17 +527,22 @@ bc.. def convertFsToCs(fahrenheits : list[int]) : list[double]
         | [] => [] : list[double]
   }
 }
+```
 
 p. The first thing which might confuse you is the construct like list[int] or list[double]. In the both cases the first token is a *type name* ("list") while the one enclosed in the brackets is a *type argument*. The type list has a single argument which defines the type of stored elements.
 One list cannot store elements of more than one type, e.g., numbers and strings, or numbers and floats. This restriction helps to avoid bugs and maximize runtime performance.
 Type arguments are also types. Each type can have multiple arguments. In most cases Nemerle's compiler can infer types for arguments. For instance, it was able to infer all types in the original examples in which no type was specified explicitly.
 Also, Nemerle allows *partial* specification of types for local functions and variables. In particular, it is permitted to use the placeholder _ instead of a type. For example, one may specify a type while omitting a type argument:
 
-bc. expression : list[_]
+```nemerle
+    expression : list[_]
+```
 
 It is quite convenient when in those cases when the concrete type is unknown but the compiler should expect a type with single type argument. The following example is of the same kind but with three type arguments:
 
-bc. expression : X[_, _, _]
+```nemerle
+    expression : X[_, _, _]
+```
 
 The compiler will attempt to infer types for all placeholders but will raise an error if the structure of the type being inferred (i.e., the number of arguments) does not match the structure specified in the code. In addition, using placeholders allows for giving hints to the compiler without listing type arguments explicitly. This may help it to distinguish between types with the same name but with different number of arguments.
 
@@ -461,7 +550,8 @@ h4. Using "match" within functions
 
 If the body of a function is just a single match expression and all arguments are passed inside that match then the match operator can be omitted. This means that the original implementation of  convertFsToCs (see below):
 
-bc.. def convertFsToCs(fahrenheits)
+```nemerle
+def convertFsToCs(fahrenheits)
 {
   match (fahrenheits)
   {
@@ -471,16 +561,19 @@ bc.. def convertFsToCs(fahrenheits)
         | _ => []
   }
 }
+```
 
 p. can be simplified to:
 
-bc.. def convertFsToCs(fahrenheits)
+```nemerle
+def convertFsToCs(fahrenheits)
 {
   | headFahrenheit :: tailFahrenheits =>
         fahrenheitToCelsius(headFahrenheit) :: convertFsToCs(tailFahrenheits)
    
   | _ => []
 }
+```
 
 p. The compiler should realize what is going on here and generate the same code as with explicit match. Therefore the latter example is just a terser equivalent of the former.
 
@@ -494,7 +587,8 @@ In mathematics such operations are often called mappings (of one list into anoth
 
 Next we will create a universally applicable analogue of convertFsToCs function. It will accept the conversion function as an argument (the same way as a list in the convertFsToCs function in the example above).
 
-bc.. def convertFsToCs(fahrenheits, elementConverter)
+```nemerle
+def convertFsToCs(fahrenheits, elementConverter)
 {
   match (fahrenheits)
   {
@@ -504,10 +598,12 @@ bc.. def convertFsToCs(fahrenheits, elementConverter)
         | _ => []
   }
 }
+```
 
 p. Now it makes sense to rename the function, its arguments, and local variables to reflect its more general nature. Here is the updated version:
 
-bc.. def convert(sourceList, elementConverter)
+```nemerle
+def convert(sourceList, elementConverter)
 {
   match (sourceList)
   {
@@ -515,13 +611,15 @@ bc.. def convert(sourceList, elementConverter)
         | _                => []
   }
 }
+```
 
 bq. *HINT*
 The generic version may well appear easier to understand. This could be due to shorter (but no less meaningful) argument and variable names, as well as its declarative nature. The function is now separated from any of the use cases which clarifies its behavior.
 
 p. The next listing demonstrates how the generic function could be used in the original example:
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 def convert(sourceList, elementConverter)
 {
   match (sourceList)
@@ -537,8 +635,9 @@ def fahrenheitToCelsius(fahrenheit)
 def fahrenheits = $[0, 20 .. 300];
 def celsiuses   = convert(fahrenheits, fahrenheitToCelsius);
 WriteLine(celsiuses);
+```
 
-p. Note the second argument of the "convert" function. It is used to pass a reference to the conversion function "fahrenheitToCelsius".
+Note the second argument of the "convert" function. It is used to pass a reference to the conversion function "fahrenheitToCelsius".
 
 bq. *NOTE*
 We deliberately declared the "convert" function before the "fahrenheitToCelsius" function in order to prevent the first one to invoke the second one directly.
@@ -550,17 +649,20 @@ Functions which take other functions as input (or return other functions) are ca
 
 However, an attempt to use the same function for the inverse transformation (Fahrenheit to Celsius) leads to an error saying that actual argument type (list[double]) does not match the declared type (list[int]). See the example:
 
-bc.. def fahrenheits = $[0, 20 .. 300];
+```nemerle
+def fahrenheits = $[0, 20 .. 300];
 def celsiuses   = convert(fahrenheits, fahrenheitToCelsius);
 def celsiusToFahrenheit(celsius)
 {
   celsius * 9.0 / 5 + 32
 }
 def fahrenheits2 = convert(celsiuses, celsiusToFahrenheit);
+```
 
 p. The problem might be easier to understand when all types (which are normally inferred by the compiler) are specified explicitly:
 
-bc.. def convert(sourceList : list[int], elementConverter : int -> double) : list[double]
+```nemerle
+def convert(sourceList : list[int], elementConverter : int -> double) : list[double]
 {
   match (sourceList)
   {
@@ -568,6 +670,7 @@ bc.. def convert(sourceList : list[int], elementConverter : int -> double) : lis
         | _                => []
   }
 }
+```
 
 bq. *NOTE*
 One question you may ask here is "how does the compiler infer types if there is no type information in the function's body?" In such cases the compiler infers arguments' types and the return value's type based on how the function is first invoked. It searches through the source code for the first occurrence of the function, analyzes types of the passed arguments and uses that information to make inferences.
@@ -576,7 +679,8 @@ The first thing to note is the construct "int -> double" which specifies *the ty
 The issue here is that the original list storing values in Celsius has the type list[int] while the resulting list is a list of doubles (list[double]). We cannot pass the resulting list back to the function convert, nor can we pass a function of type  double -> double or double -> int as the second argument. Does this mean we will be forced to create multiple versions of the same function, one for each combination of list types?
 Fortunately not since Nemerle supports *generic programming*. This allows to abstract from concrete types by introducing a type parameter of a function (or a type). An example is shown below:
 
-bc.. def convert[TInputElem, TOutputElem](
+```nemerle
+def convert[TInputElem, TOutputElem](
   sourceList           : list[TInputElem],
   elementConverter : TInputElem -> TOutputElem
 ) : list[TOutputElem]
@@ -587,6 +691,7 @@ bc.. def convert[TInputElem, TOutputElem](
         | _                => []
   }
 }
+```
 
 p. Let's take this to pieces. Enclosed in the square brackets is the specification of two type parameters,  TInputElem and TOutputElem. Those are abstract type names which can be used in place of actual types in the function declaration. Each type name can be substituted by a single type. Type parameters can be arbitrary token; the only thing to be ensured is their uniqueness, i.e., they should not match any other types visible at the point of declaration.
 
@@ -595,7 +700,8 @@ It was necessary to use two type parameters for convert function because element
 
 Generic functions can be used in exactly the same way as other functions:
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 def convert[TInputElem, TOutputElem](
   sourceList           : list[TInputElem],
   elementConverter : TInputElem -> TOutputElem
@@ -614,11 +720,13 @@ def fahrenheitToCelsius(fahrenheit)
 def fahrenheits = $[0, 20 .. 300];
 def celsiuses = convert(fahrenheits, fahrenheitToCelsius);
 WriteLine(celsiuses);
+```
 
 p. A compiler will infer types for type parameters for all invocations of the convert function.
 The next example shows that this generic function can be used for lists of any types. Here we add the inverse conversion (i.e., Fahrenheit to Celsius) to the previous example:
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 def convert[TInputElem, TOutputElem](
   sourceList           : list[TInputElem],
   elementConverter : TInputElem -> TOutputElem
@@ -645,15 +753,18 @@ def celsiusToFahrenheit(celsius)
 def fahrenheits2 = convert(celsiuses, celsiusToFahrenheit);
 WriteLine(fahrenheits2); // Celsius list converted back to Fahrenheit
 WriteLine(fahrenheits);   // The original list (compare them!)
+```
 
 p. This code will print the following:
 
-bc.. [-17,7777777777778, -6,66666666666667, 4,44444444444444, 15,5555555555556,
+```nemerle
+[-17,7777777777778, -6,66666666666667, 4,44444444444444, 15,5555555555556,
  26,6666666666667, 37,7777777777778, 48,8888888888889, 60, 71,1111111111111,
  82,2222222222222, 93,3333333333333, 104,444444444444, 115,555555555556,
  126,666666666667, 137,777777777778, 148,888888888889]
 [0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300]
 [0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300]
+```
 
 bq. *NOTE*
 Note the text following the double slash. This is an example of single line comments, which begin after a double slash and continue till the end of the line. As in other languages, a compiler will ignore such strings so they can safely be used for commenting the code or for temporary exclusion of certain blocks of code.
@@ -675,7 +786,8 @@ h4. Module NList (Nemerle.Collections.NList)
 Functions similar to convert are commonly used in Nemerle, so the language developers had taken them out into a separate library Nemerle.dll, which is automatically linked to all Nemerle programs. The analogue of convert provided by that library is called Map. It is a global function defined in the module NList which belongs to Nemerle.Collections namespace.
 The listing below shows our temperature conversion code which now uses the library function Map.
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 using Nemerle.Collections;
 def fahrenheitToCelsius(fahrenheit)
 {
@@ -684,13 +796,15 @@ def fahrenheitToCelsius(fahrenheit)
 def fahrenheits = $[0, 20 .. 300];
 def celsiuses = NList.Map(fahrenheits, fahrenheitToCelsius);
 WriteLine(celsiuses);
+```
 
 h4. List methods
 
 The module NList provides a variety of functions which simplify manipulations of lists (list[T]). Most of them are implemented either as global functions or as "methods":http://en.wikipedia.org/wiki/Method_(computer_programming) while some are available as methods only.
 The principal difference between a method and function is that the former belongs to a type and is invoked via that type (i.e., using the "type_name.method_name" convention). Our example can be adapted to use a method as follows:
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 def fahrenheitToCelsius(fahrenheit)
 {
   5.0 / 9 * (fahrenheit - 32)
@@ -698,6 +812,7 @@ def fahrenheitToCelsius(fahrenheit)
 def fahrenheits = $[0, 20 .. 300];
 def celsiuses = fahrenheits.Map(fahrenheitToCelsius);
 WriteLine(celsiuses);
+```
 
 p. Here the list is passed to the method as an implicit parameter.
 It is common to say that an object *provides* methods. For example, a list object provides Map as well as many other methods.
@@ -716,7 +831,8 @@ h4. Fixing quality of the output
 You may have noticed that readability of the output declined quite substantially since we started using lists in our example. Now it is time to fix it without giving up on lists.
 All we need to do is to union both lists (Celsius and Fahrenheit) into a new list, iterate over the latter, and print its elements to console in the same way as in the previous article.  This is done in the example below:
 
-bc.. def fahrenheitToCelsius(fahrenheit)
+```nemerle
+def fahrenheitToCelsius(fahrenheit)
 {
   5.0 / 9 * (fahrenheit - 32)
 }
@@ -724,6 +840,7 @@ def fahrenheits = $[0, 20 .. 300];
 def celsiuses = fahrenheits.Map(fahrenheitToCelsius);
 foreach ((fahrenheit, celsius) in fahrenheits.Zip(celsiuses))
   WriteLine("Fahrenheit: {0, 4} Celsius: {1, 5:##0.0}", fahrenheit, celsius);
+```
 
 bq. *WARNING*
 This example requires the standard macro library to compile, so you cannot use the compiler option "-nostdmacros". The library provides the macros && and while so you also cannot use our library MyMacroses.dll which contains macros with the same names. To sum up, the command line for compiling this example should be "ncc -no-color f2c.n -out:f2c.exe".
@@ -733,11 +850,15 @@ The code appears to be very similar to the previous version but that is deceptiv
 *Second*, the list returned by Zip is made up of tuples, the type we have not used so far. "Tuple" is an *immutable data type* which allows storing two or more values of different types. Unlike lists tuple's length is constant and each tuple is treated as a single value. It is not allowed to change its components or their types. You may think of a tuple as of an argument list of a function.
 Consider the following example which builds a tuple of two values (a pair). The first value is an integer while the second is a string.
 
-bc. (123, "String")
+```nemerle
+    (123, "String")
+```
 
 The next example shows a tuple of three values:
 
-bc. (1, 1, 2.2)
+```nemerle
+    (1, 1, 2.2)
+```
 
 The type of a tuple is Cartesian product of the types of its components. For instance, the type of the tuple above is "int * int * double" while of the previous one is "int * string".
 Zip function creates one tuple of the type "int * double" for each pair of elements in the lists fahrenheits / celsiuses and adds it to the resulting list of tuples.
@@ -745,20 +866,26 @@ Zip function creates one tuple of the type "int * double" for each pair of eleme
 *Third*, note that a new kind of loop, namely, foreach, is used in this example. Similarly to other kinds of loops foreach is implemented as a macro. The standard implementation provided by the Nemerle macro library is quite flexible so we will not try to create anything near it at this point. Instead of implementing a simpler version (which would be much like the while loop described earlier) we will take a close look at how this loop works.
 The syntax of "foreach" looks as follows:
 
-bc.. foreach (current_element in collection)
-  body
+```nemerle
+    foreach (current_element in collection)
+      body
+```
 
 p. where "collection" can be any object  in Nemerle (and, more generally, in .Net) that could be iterated over. In our case it is the list of tuples that plays the role of such collection. "current element" stands for a variable name which every element in the collection binds to. There we use the pattern (fahrenheit, celsius) which is also new. The pattern decomposes 2-tuples (pairs) onto their elements so that the value of the first element binds to the name fahrenheit while the second element binds to celsius.
 This decomposition is yet another illustration of pattern matching in Nemerle even though there is no explicit match operator. However, keep in mind that foreach is a macro so there is a lot of flexibility in how it can process its arguments. For instance, it may generate code involving the match operator and use to match patterns passed as input arguments. This is precisely how foreach works.
 Any Nemerle expression, including blocks (expressions in curly brackets), can be used as the loop's body. The current element is accessible inside the body which is evaluated at every iteration.
 Consider the following example:
 
-bc.. foreach ((fahrenheit, celsius) in fahrenheits.Zip(celsiuses))
-  WriteLine("Fahrenheit: {0, 4} Celsius: {1, 5:##0.0}", fahrenheit, celsius);
+```nemerle
+    foreach ((fahrenheit, celsius) in fahrenheits.Zip(celsiuses))
+      WriteLine("Fahrenheit: {0, 4} Celsius: {1, 5:##0.0}", fahrenheit, celsius);
+```
 
 p. Here the expression
 
-bc. WriteLine("Fahrenheit: {0, 4} Celsius: {1, 5:##0.0}", fahrenheit, celsius);
+```nemerle
+WriteLine("Fahrenheit: {0, 4} Celsius: {1, 5:##0.0}", fahrenheit, celsius);
+```
 
 is evaluated for every tuple in the list produced by the expression fahrenheits.Zip(celsiuses). The first element in every tuple is bound to the name fahrenheit while the second goes to celsius.
 
@@ -776,7 +903,8 @@ h4. Getting input from the console
 
 The following code waits for user input and echoes it back to console:
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 def readInput()
 {
   def result = ReadLine();
@@ -789,22 +917,27 @@ def readInput()
   }
 }
 readInput();
+```
 
 p. There are two unfamiliar things used in this example. The first if the function ReadLine which belongs to the module System.Console. It waits for user input and returns it as soon as Enter has been pressed. The second is the unless operator. Implemented as a macro in the standard macro library it checks the boolean value of the expression passed as the input argument (in our case it is result == "") and, if it is *false*, it evaluates the expression which immediately follows the closing parenthesis. In the example above that expression is a block.
 The implementation of unless is shown below:
 
-bc.. macro @unless(cond, body)
+```nemerle
+macro @unless(cond, body)
 syntax ("unless", "(", cond, ")", body)
 {
   <[ match ($cond) { | false => $body : void | _ => () } ]>
 }
+```
 
 p. This must look familiar since the macro simply delegates all the job to the match operator.
 So this program invokes the function readInput which reads user input as a string, stores that string in the variable results, checks whether it is empty, and (if not) outputs two other string back to console: "You have entered:" and the entered string. Finally, the function recursively calls itself thus creating an infinite loop. If the user entered the empty string, i.e., pressed Enter without entering a symbol, the function does nothing so the program terminates.
 If you compile and run the program, enter, say, "1+1", and press Enter, the function outputs the following two lines back to console:
 
-bc.. You have entered:
+```nemerle
+You have entered:
 1 + 1
+```
 
 p. This can be repeated as many times as you wish. To terminate the program simply press Enter without typing anything.
 
@@ -828,12 +961,14 @@ If you have a past experience with either VB or COM, be careful not to confuse v
 
 *Variant* is an example of a user-defined type. "User-defined" simply means that the type is introduced by a developer for their own purpose. We will use the following variant type Token:
 
-bc.. variant Token
+```nemerle
+variant Token
 {
   | Number   { value : int; }
   | Operator { name  : string; }
   | Error
 }
+```
 
 p. Each instance of Token can store a single value of one of the following types:
 - Number,
@@ -843,22 +978,29 @@ p. Each instance of Token can store a single value of one of the following types
 We will use the type Number to store integer values extracted from the input while Operator will store parsed arithmetic operations as strings, i.e., "+", "-" and so on. Error cannot store anything but is handy to indicate erroneous tokens. Each of the types Number, Operator, and Error is called an *option* of the variant. Each option's description begins with "|" followed by the name of the option.
 The string shown below:
 
-bc.  | Number   { value : int; }
+```nemerle
+    | Number   { value : int; }
+```
 
 describes the option for Number. It declares one immutable field value of type int. Each field is a variable stored inside an object of some explicitly specified type. Analogously, the following string:
 
-bc.  | Operator { name  : string; }
+```nemerle
+    | Operator { name  : string; }
+```
 
 describes the option for Operator which has a single field name of the type string. Finally, the line
  
-bc.  | Error  
+```nemerle
+    | Error
+```
 
 is the option for Error having no values at all.
 
 Option's fields, if any, are enclosed in curly brackets which immediately follow the name. An option can have arbitrary many names. Their order is important since it determines the order of arguments passed into a constructor of the option. Constructors are created automatically based on the option's description.
 Next, consider the function lexer which performs lexical analysis of an input string and returns a value of the type list[Token]. The code is shown below:
 
-bc.. def lexer(text : string) : list[Token]
+```nemerle
+def lexer(text : string) : list[Token]
 {
   mutable index = 0;
  
@@ -907,11 +1049,13 @@ bc.. def lexer(text : string) : list[Token]
  
   loop([])
 }
+```
 
 p. The function deserves a more close attention.
 At the beginning, the function defines a mutable variables called index and two auxiliary functions: peek and read:
 
-bc..  mutable index = 0;
+```nemerle
+mutable index = 0;
  
   def peek() : char
   {
@@ -924,6 +1068,7 @@ bc..  mutable index = 0;
           index++;
         ch
   }
+```
 
 p. The variable index stores the index of the current symbol in the input string. The index is incremented as the analysis proceeds.
 The function peek looks one symbol ahead in the string being analyzed. Note that it is declared inside another function (lexer). This enables peek to access to the arguments of the outer function as well as to variables declared prior to itself. In particular, it uses the argument "text" captured from the outer function. It stores the value of the input string.
@@ -938,7 +1083,8 @@ h4. "if" macro
 
 "if" is yet another macro based on match operator. Its definition is shown below:
 
-bc.. macro @if (cond, e1, e2)
+```nemerle
+macro @if (cond, e1, e2)
 syntax ("if", "(", cond, ")", e1, Optional (";"), "else", e2)
 {
   <[
@@ -949,11 +1095,14 @@ syntax ("if", "(", cond, ")", e1, Optional (";"), "else", e2)
         }
   ]>
 }
+```
 
 p. As you can see, if the expression cond enclosed in the curly brackets is true then the expression e1, which  goes right after the closing bracket, is evaluated and returned as a result of if. Otherwise, the expression that follows else, i.e., e2, is evaluated and returned.
 As an example, consider the following expression:
 
-bc. if (index >= text.Length) '\0' else text[index]
+```nemerle
+    if (index >= text.Length) '\0' else text[index]
+```
 
 Its value is '\0' if index is greater than or equal to the length of the string (i.e., when the expression  index >= text.Length is true) and is the value of  text[index] otherwise.
 
@@ -963,14 +1112,18 @@ The string '\0' is an example of a character literal. They describe single chara
 As in string literals, you may use escape sequences in character literals. The sequence '\0' denotes the character having the code 0 (do not confuse it the character 0 whose code is actually 48). This character is also known as the "zero-character". The same value can be obtained using the type specification: 0 : char.
 Consider the following simple illustration of the difference between the character "0" and the zero-character:
 
-bc.. using System.Console;
+```nemerle
+using System.Console;
 WriteLine('0'  : int);
 WriteLine('\0' : int);
+```
 
 p. Here is the output:
 
-bc.. 48
+```nemerle
+48
 0
+```
 
 bq. *HINT*
 All escape sequences which can be used in character literals will be listed in a later section.
@@ -987,7 +1140,9 @@ Analogously, the expression text[index] allows for getting a character with the 
 The function peek does not change the value of index or modify the state of the outer function, so it can be used an arbitrary number of times.
 Now, since we covered every single bit of the expression
 
-bc. if (index >= text.Length) '\0' else text[index]
+```nemerle
+if (index >= text.Length) '\0' else text[index]
+```
 
 And it is time to explain its role in the larger context of the program.
 This expression returns either the next character to be analyzed or the zero-character. Checking that the index remains within the the bounds is necessary since otherwise the expression text[index] will throw an exception as soon as the index becomes equal to the length of the string. Throwing and not handling an exception will, of course, abort the program's execution.
@@ -998,13 +1153,15 @@ Index-based access is a potentially unsafe operation which may, if performed car
 In our case the local function read and peek encapsulate the logic of iterating over characters in a string. As soon as the process hits the end of the string (variable text) the functions begin returning the zero-character thus signaling that it is time to stop. That allows the main algorithm to abstract away from such details as controlling the index. All that is important is that the function peek can be used to get the current character being analyzed while the function read will get the next character and move the current position in the string one step forward.
 Next, let us have a look at the implementation of read:
 
-bc.. def read() : char
+```nemerle
+def read() : char
 {
   def ch = peek();
   when (index < text.Length)
         index++;
   ch
 }
+```
 
 p. First, the function uses peek to get the next character and stores it in the immutable variable ch. The variable is needed to return the read character at the end of the function.
 As you may well guess, when is yet another macro from the standard macro library (it is also based on the match operator). The macro allows for evaluating an expression, e.g., index++ above, if the expression in parentheses, e.g., index < text.Length, is true.
@@ -1014,8 +1171,10 @@ bq. *NOTE*
 There is also the inverse macro "--" which decrements variables.
 Therefore, the expression below:
 
-bc..  when (index < text.Length)
-        index++;
+```nemerle
+    when (index < text.Length)
+      index++;
+```
 
 p. increments the value of the variable index and then checks whether it is still less than the length of the string stored in the variable text. Thus, the value of index stops incrementing as soon as it gets out of the bounds.
 Since the function read uses peek to read the current character, it also begins returning the zero-character as soon as the end of the string has been reached.
@@ -1030,12 +1189,16 @@ h4. The "isDigit" function
 
 The following expression can be used to check if a character  is a digit:
 
-bc. ch >= '0' && ch <= '9'
+```nemerle
+    ch >= '0' && ch <= '9'
+```
 
 Here ch is a variable (or an argument) having the type char while '0' and '9' are  literals which correspond to characters "0" and "9". The expression uses the fact that characters that stand for digits in Unicode follow one another in the natural order (i.e., two characters are arranged in the same relative order as the corresponding digits).
 In principle, there is nothing wrong with using the expression above whenever required to check if a character represents a digit. However, it is a little clumsy and, more a way importantly, requires that everyone who happens to read that code understands to the expression is doing. Therefore, it is preferable to take it out into a separate function with clear semantics:
 
-bc.            def isDigit(ch) { ch >= '0' && ch <= '9' }
+```nemerle
+    def isDigit(ch) { ch >= '0' && ch <= '9' }
+```
 
 Now, wherever this function is used, the intent is immediately clear.
 
@@ -1047,7 +1210,8 @@ h4. The "loop" function
 
 "loop" is a function that is responsible for most of the lexical analysis. First, we neglect both its local functions and consider its body at a high level.
 
-bc.. def loop(resultTokens : list[Token]) : list[Token]
+```nemerle
+def loop(resultTokens : list[Token]) : list[Token]
 {
   def number(ch : char, accumulator : int = 0) : int { ... }
   def error() { ... }
@@ -1062,16 +1226,21 @@ bc.. def loop(resultTokens : list[Token]) : list[Token]
         | _                         => error()
   }
 }
+```
 
 p. The function is recursive where each recursive step reads and analyzes the current character in the string.
 The argument resultTokens is used to accumulate the result. It stores a list of tokens that have been parsed up to the current point. The function receives the empty list when called by the function lexer for the first time. As it progresses along the string, it adds new tokens to the list.
 The next line reads the current character from the input string:
 
-bc.  def ch = read();
+```nemerle
+    def ch = read();
+```
 
 That character is then passed on to the match operator for analysis. If the character is a whitespace (space of tab) then the following expression is executed:
 
-bc.        | ' ' | '\t'                => loop(resultTokens) // skipping whitespaces
+```nemerle
+    | ' ' | '\t'                => loop(resultTokens) // skipping whitespaces
+```
 
 bq. *NOTE*
 "\t" is an escape-sequence which represents tabulation.
@@ -1083,62 +1252,86 @@ Numbers are parsed inside a special function called number which does not skip o
 
 If the current character turns out to be an arithmetic operation (i.e., +, -, *, or /), then the following expression is evaluated:
 
-bc.        | '+' | '-' | '*' | '/' => loop(Token.Operator(ch.ToString()) :: resultTokens)
+```nemerle
+    | '+' | '-' | '*' | '/' => loop(Token.Operator(ch.ToString()) :: resultTokens)
+```
 
 It can be broken down into a set of simpler steps. First, the current character is converted into a string using the method ToString:
 
-bc. ch.ToString()
+```nemerle
+    ch.ToString()
+```
 
 "ToString" method is supported by all and every .Net object and produces a string representation of the objects. In the case of a character, the method returns a string which contains that single character. For example, '+'.ToString() will return "+".
 The string produced in that way is passed on to the constructor of the option Operator in the variant Token:
         
-bc. Token.Operator(ch.ToString())
+```nemerle
+    Token.Operator(ch.ToString())
+```
 
 You may wonder where that argument came from but recall how that option was described earlier:
 
-bc.  | Operator { name  : string; }
+```nemerle
+    | Operator { name  : string; }
+```
 
 A single argument is created for every field of the option so the line:
 
-bc. Token.Operator("+")
+```nemerle
+    Token.Operator("+")
+```
 
 *instantiates* the option Operator with the value of name equal to "+". The instantiated token is placed in the head position of the list resultTokens:
 
-bc. Token.Operator(...) :: resultTokens
+```nemerle
+    Token.Operator(...) :: resultTokens
+```
 
 The resulting list is next passed on to the next recursive invocation of loop:
 
-bc. loop(Token.Operator(...) :: resultTokens)
+```nemerle
+    loop(Token.Operator(...) :: resultTokens)
+```
 
 Let us rewrite the expression to make it more salient. Instead of
 
-bc. loop(Token.Operator(ch.ToString()) :: resultTokens)
+```nemerle
+    loop(Token.Operator(ch.ToString()) :: resultTokens)
+```
 
 we may use an equivalent expression which involves a number of intermediate variables with specified types:
 
-bc.. def operatorStr   : string             = ch.ToString();
+```nemerle
+def operatorStr   : string             = ch.ToString();
 def operatorToken : Token.Operator = Token.Operator(operatorStr);
 def token             : Token              = operatorToken;
 def newRes            : list[Token]        = token  :: resultTokens;
 loop(newRes)
+```
 
 bq. *HINT*
 The space *padding* above is used solely to improve readability. The program will compile and run without it but this tabular style makes it easier to read and understand the code.
 
 At this point you should be able to understand all the lines in the example above. The only possible exception is the following:
 
-bc.            def token : Token = operatorToken;
+```nemerle
+    def token : Token = operatorToken;
+```
 
 This only thing going on here is an implicit conversion from the option Token.Operator into the type Token (i.e., into  a variant). Variant's options are compatible with the variant type which defines them. This allows for storing values of the type Token.Operator in the list of the type list[Token]. Furthermore, a single list can contain elements of different options, e.g., Token.Number and Token.Error.
 If the current character is '\0', then the following match option is evaluated:
 
-bc.        | '\0'                      => resultTokens.Reverse()
+```nemerle
+    | '\0'                      => resultTokens.Reverse()
+```
 
 As you remember, the zero-character indicates that the end of the input string has been reached. Tokens were always prepended to the head of the list, so the resulting list is reversed. The Reverse method is used to reverse the list back to restore the original order of the tokens. Finally, the list is returned as the result of the function loop.
 Note that there is no further recursive call on the last iteration. In other words, the zero-character is an indication to stop the recursion.
 If the current character is a digit, then the following option is evaluated:
 
-bc.        | _ when isDigit(ch)        => loop(Token.Number(number(ch)) :: resultTokens)
+```nemerle
+    | _ when isDigit(ch)        => loop(Token.Number(number(ch)) :: resultTokens)
+```
 
 It calls the local function number which is responsible for parsing numbers. Each parsed number is passed to the constructor of the option Token.Number and the resulting value is added to the beginning of the token list. The list is again passed as the argument of loop.
 This match option looks similarly to the one dealing with operators but with two distinctions. First, it uses one unfamiliar syntactic  feature of the when... pattern, namely ''guards'', and second, the function number deserves a special attention. We will consider the guard first.
@@ -1147,56 +1340,76 @@ h4. Pattern guards of the "match" operator
 
 Let's once again consider the following option:
 
-bc. | _ when isDigit(ch) => ...
+```nemerle
+    | _ when isDigit(ch) => ...
+```
 
-As you already know, the underscore symbol specifies the pattern that matches every expression. However, it is now followed by the construct <nemerle>when isDigit(ch)</nemerle>. What does that mean?
+As you already know, the underscore symbol specifies the pattern that matches every expression. However, it is now followed by the construct @when isDigit(ch)@. What does that mean?
 Such constructs are called pattern guards. They always begin with the when keyword which is followed by a single Boolean expression (''guard condition''). A guard can be added to any pattern (not necessarily to _) and is used to apply and additional check. In that case the expression is evaluated when first, the pattern is matched and second, the guard condition is true. In our case the condition is the function that checks if the variable ch stores a digit or not:
 
-bc. isDigit(ch)
+```nemerle
+    isDigit(ch)
+```
 
 Guard conditions can use any variables or functions visible in the scope where the match is defined as well as all bound variables introduced in the pattern which owns the guard. For example, the option
 
-bc. | _ when isDigit(ch) => ...
+```nemerle
+    | _ when isDigit(ch) => ...
+```
 
 can be rewritten to
 
-bc. | x when isDigit(x) => ...
+```nemerle
+    | x when isDigit(x) => ...
+```
 
 Here the guard introduces a new variable x which is bound to the expression passed into match as the argument. In our case introducing a new variable probably does not make much sense (since ch has been defined) but it could be useful in some situations. For example, it would have been handy had we directly used the value of the read function in the match operator:
 
-bc.. match (read())
+```nemerle
+  match (read())
   {
         ...
         | ch when isDigit(ch)        => loop(Token.Number(number(ch)) :: resultTokens)
+```
 
 p. This would allow us to access the value of read via the variable ch (highlighted in the example). In essence, the pattern _ is no more than a special case of variable patterns.
 The order of patterns is generally important in match operators (since they are matched in the order they are defined) but it is even more significant for patterns with guards. For example, swapping the patterns
 
-bc. | _ when isDigit(ch)        => loop(Token.Number(number(ch)) :: resultTokens)
+```nemerle
+    | _ when isDigit(ch)        => loop(Token.Number(number(ch)) :: resultTokens)
+```
 
 and
 
-bc. | _                         => error()
+```nemerle
+    | _                         => error()
+```
 
 the first pattern (which will become the second) will never be matched because the _ will match all values so the guard's condition will never be evaluated.
 The last option of the match operator is the following:
 
-bc. | _                         => error()
+```nemerle
+    | _                         => error()
+```
 
 It simply invokes the local function error declared at the end of loop.
 
 h4. The "error" function
 
-bc.. def error()
+```nemerle
+    def error()
         {
           WriteLine(string(' ', index - 1) + "^");
           WriteLine("a number or an operator expected");
           (Token.Error() :: resultTokens).Reverse()
         }
+```
 
-p. The role of this function is to output a user-friendly error message which points to the lexically incorrect place. Its first line outputs a string of the form
+The role of this function is to output a user-friendly error message which points to the lexically incorrect place. Its first line outputs a string of the form
 
-bc.             ^
+```nemerle
+    ^
+```
 
 where the symbol @^@ points to the position in the input string which is considered invalid by the lexical analyzer. The string is created by *concatenating* the number of spaces equal to error position minus one with the symbol "^". It is then printed to the console so "^" acts as an arrow which point to the error in the above line (i.e., the input string).
 Next, the function prints another line with the message "a number or an operator expected".
@@ -1207,7 +1420,8 @@ h4. The "number" function
 
 The "number" function shown below parses a part of the string which contains an integer.
 
-bc.. def number(ch : char, accumulator : int = 0) : int
+```nemerle
+def number(ch : char, accumulator : int = 0) : int
 {
   def highOrderValue        = accumulator * 10; // values of higher decades
   def currentOrderValue = ch - '0' : int; // value of the current decade
@@ -1218,16 +1432,21 @@ bc.. def number(ch : char, accumulator : int = 0) : int
   else
         currentValue
 }
+```
 
 h5. Default values of the "number" function
 
 The first thing to note is the argument accumulator which has a *default value*. Such arguments need not be specified when invoking function so if the function is called as follows:
 
-bc. number('1')
+```nemerle
+    number('1')
+```
 
 the value of accumulator will be zero while the following call:
 
-bc. number('1', 5)
+```nemerle
+    number('1', 5)
+```
 
 will set it to 5.
 
@@ -1238,55 +1457,77 @@ h5. The algorithm of the "number" function
 
 All operators used in this function should look familiar but we will nonetheless take into pieces. The first three lines:
 
-bc.. def highOrderValue        = accumulator * 10;
+```nemerle
+def highOrderValue        = accumulator * 10;
 def currentOrderValue = ch - '0' : int;
 def currentValue          = highOrderValue + currentOrderValue;
+```
 
 p. calculate the current value of the number being parsed. The number can have several decades (each of which is character) so the parsing is performed via recursion on the length of the string.
 The accumulator argument contains the value of the number computed on the previous recursive step (or 0, if it is the first invocation). Multiplying that value by 10 gives us the value of the higher decades of the number:
 
-bc. def highOrderValue        = accumulator * 10;
+```nemerle
+    def highOrderValue        = accumulator * 10;
+```
 
 The current decade's value can be obtained from the code of the current character (the one stored in the variable ch) simply by subtracting the code of '0':
 
-bc. def currentOrderValue = ch - '0' : int;
+```nemerle
+    def currentOrderValue = ch - '0' : int;
+```
 
 As it is said earlier, numerical codes for the characters representing digits go in an ascending order such that each next code is equal to the previous plus one. Therefore, subtracting the code of '0' from the code of any digit X results in the value of X. For example, the result of
 
-bc. '2' - '0' : int
+```nemerle
+    '2' - '0' : int
+```
 
 is simply "2". The type specification is necessary here since the subtraction operator is undefined for chars so the values need to be converted into int. This is precisely what happens when the type int is specified for any of the operands. The compiler can then infer the type for the second operand so the operation is carried out over integers.
 The next step is to add the value of the current decades to the accumulated higher decades:
 
-bc. def currentValue          = highOrderValue + currentOrderValue;
+```nemerle
+    def currentValue          = highOrderValue + currentOrderValue;
+```
 
 Now the variable currentValue stores the value of parsed part of the number.
 Let's consider a simple example illustrating the process. Assume that the number function is being used to parse the number of 12. On the first recursive step the value of accumulator is zero while the argument ch is equal to '1'. Multiplying accumulator by 10 still gives zero (in the code below the argument accumulator is replaced by its current value):
 
-bc. def highOrderValue = 0 * 10;
+```nemerle
+    def highOrderValue = 0 * 10;
+```
 
 As you can see the variable highOrderValue is going to contain zero.
 The current value of ch is '1'. We then subtract the code of '0' from it
 
-bc. def currentOrderValue = '1' - '0' : int;
+```nemerle
+    def currentOrderValue = '1' - '0' : int;
+```
 
 and result, i.e., "1", is stored in the variable currentOrderValue. Adding 0 to 1 is 1 which is stored in the variable currentValue:
 
-bc. def currentValue          = highOrderValue + currentOrderValue;
+```nemerle
+    def currentValue          = highOrderValue + currentOrderValue;
+```
 
 The next step is to heck if the next character is a digit or not:
 
-bc. if (isDigit(peek()))
+```nemerle
+    if (isDigit(peek()))
+```
 
 In our example the next character is '2' so the condition, i.e., the return value of isDigit, is true. This leads to the recursive call of the number function whose arguments are now '2' (ch) and 1 (accumulator):
 
-bc. number('2', 1) // arguments are replaced by their respective values
+```nemerle
+    number('2', 1) // arguments are replaced by their respective values
+```
 
 The function again performance the same sort of calculations:
 
-bc.. def highOrderValue        = accumulator * 10;
+```nemerle
+def highOrderValue        = accumulator * 10;
 def currentOrderValue = ch - '0' : int;
 def currentValue          = highOrderValue + currentOrderValue;
+```
 
 p. Now the value of accumulator is 1 and the result of ch - '0' : int is 2, so the resulting value of currentValue is 12. The next character of the input string is not a digit and the isDigit function returns false. Therefore the function is going to stop the sequence of recursive calls and return the value of 12.
 
