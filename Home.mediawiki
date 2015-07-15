@@ -20,11 +20,6 @@
 ** [[Syntax Extensions]]
 ** [[Partial Evaluation]]
 * '''[[Class and Macro library|Libraries]]'''
-** Standard Library
-***[http://nemerle.org/doc/Nemerle.Collections.html Nemerle.Collections]
-***[http://nemerle.org/doc/Nemerle.Core.html Nemerle.Core]
-***[http://nemerle.org/doc/Nemerle.Extensions.html Nemerle.Extensions]
-***[http://nemerle.org/doc/Nemerle.Utility.html Nemerle.Utility]
 ** Macro Library
 *** [[Accessor Macros]]
 *** [[Design By Contract Macros]]
