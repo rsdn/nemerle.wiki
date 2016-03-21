@@ -191,7 +191,7 @@ new Class {
 </pre>
 </td><td>
 <pre lang="nemerle">
-Class() <- {
+Class() &lt;- {
   Property1 = 1; 
   Property2 = "string"
 }
