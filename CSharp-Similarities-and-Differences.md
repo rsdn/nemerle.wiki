@@ -12,13 +12,13 @@ form. If you know Java or C++ it should still be fairly helpful.
 
  
 <tr><td>
-<pre>
+<pre lang="csharp">
 const int x = 3;
 const string y = "foo";
 readonly Object obj = getObject();
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 def x : int = 3;
 def y : string = "foo";
 def obj : Object = getObject();
@@ -29,13 +29,13 @@ Variables defined with <code>def</code> cannot be changed once defined. This is 
 </tr>
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 int x = 3;
 string y = "foo";
 Object obj = getObject();
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 mutable x : int = 3;
 mutable y : string = "foo";
 mutable obj : Object = getObject();
@@ -47,12 +47,12 @@ Variables defined with <code>mutable</code> can be changed once defined. Most va
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 var = 3; //Will compile.
 var y; y = "foo";//Won't compile.
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 def = 3;//Will compile!
 mutable y; y = "foo";//Will compile!
 </pre>
@@ -63,11 +63,11 @@ Nemerle's type inference is lightyears ahead of C#'s. If there is clear evidence
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 int a = b = c;
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 def a = c;
 def b = c;
 </pre>
@@ -77,11 +77,11 @@ def b = c;
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 value = cond ? var1 : var2;
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 value = if(cond) var1 else var2
 </pre>
 </td><td>No ternary operator is needed as everything is an expression in Nemerle. The 'else' branch is mandatory here! (Don't panic! if-without-else has its own keyword.)
@@ -90,11 +90,11 @@ value = if(cond) var1 else var2
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 Class myClass = new Class(parms);
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 def myClass = Class(parms);
 </pre>
 </td><td> Nemerle doesn't require <code>new</code> when calling a constructor.
@@ -103,11 +103,11 @@ def myClass = Class(parms);
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 Book[] books = new Book[size];
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 def books = array(size) : array[Book];
 </pre>
 </td>
@@ -116,12 +116,12 @@ def books = array(size) : array[Book];
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 Book[] books = new Book[size];
 books[0] = new Book();
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 def books = array(size);
 books[0] = Book();
 </pre>
@@ -130,11 +130,11 @@ books[0] = Book();
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 int[] numbers = {1, 2, 3};
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 def numbers = array[1, 2, 3];
 </pre>
 </td><td> Initializing an array. Without the <code>array</code> keyword this would create a list.
@@ -143,11 +143,11 @@ def numbers = array[1, 2, 3];
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 int[,] numbers = new int[2,3];
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 def numbers = array(2,3) : array.[2][int];
 </pre>
 </td><td> Multidimensional array constructor. The type can usually be inferred from use and not declared.
@@ -156,11 +156,11 @@ def numbers = array(2,3) : array.[2][int];
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 int[,] numbers = { {1,2,3}, {1,4,9} };
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 def numbers = [ [1,2,3], [1,4,9] ];
 </pre>
 </td><td> Multidimensional array initialization.
@@ -169,11 +169,11 @@ def numbers = [ [1,2,3], [1,4,9] ];
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 new {Prop1 = 1; Prop2 = "string"}
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 using Nemerle.Extensions;
 new (Prop1 = 1, Prop2 = "string")
 </pre>
@@ -183,14 +183,14 @@ new (Prop1 = 1, Prop2 = "string")
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 new Class {
   Property1 = 1; 
   Property2 = "string"
 }
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 Class() <- {
   Property1 = 1; 
   Property2 = "string"
@@ -202,13 +202,13 @@ Class() <- {
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 if(cond) 
   answer = 42;
 ...
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 when(cond) 
   answer = 42;
 ...
@@ -219,13 +219,13 @@ when(cond)
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 if(!cond) 
   answer = 42;
 ...
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 unless(cond) 
   answer = 42;
 ...
@@ -236,14 +236,14 @@ unless(cond)
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 if (cond) 
   return foo;
 do_something ();
 return bar;
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 match(cond){ 
 | true => foo
 | _ => {doSomething(); foo}
@@ -255,14 +255,14 @@ match(cond){
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 if (cond) 
   return foo;
 do_something ();
 return bar;
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 using Nemerle.Imperative;
 when(cond) 
   return foo
@@ -275,13 +275,13 @@ return bar;
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 try {...} 
 catch (FooException e) { ... }
 catch (BarException e) { ... }
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 try {...} 
 catch {
   | e is FooException => ...
@@ -294,11 +294,11 @@ catch {
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 (type) expr
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 expr :> type
 </pre>
 </td><td> Runtime type cast, allows for downcasts and upcasts.
@@ -306,11 +306,11 @@ expr :> type
 </tr>
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 (type) expr
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 expr : type
 </pre>
 </td><td> Static cast, only upcasts are allowed.
@@ -319,7 +319,7 @@ expr : type
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 using System;
 using SWF = System.Windows.Forms;
 using System.Xml;
@@ -329,7 +329,7 @@ SWF.Form x = new SWF.Form();
 XmlDocument doc = new XmlDocument();
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 using System;
 using System.Console;
 using SWF = System.Windows.Forms;
@@ -345,7 +345,7 @@ In Nemerle, you can apply the <code>using</code> directive to classes as well as
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 using System.Windows.Forms;
 
 Button button = control as Button;
@@ -356,7 +356,7 @@ else
   ...
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 match (control) {
   | button is Button => ...
   | listv is ListView => ...
@@ -370,12 +370,12 @@ match (control) {
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 int y = x++;
 ++x;
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 def y = x;
 x++;
 ++x;
@@ -395,12 +395,12 @@ x++;
  </tr>
  
 <tr><td>
-<pre>
+<pre lang="csharp">
 static int foo (int x, string y) 
 { ... }
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 static foo (x : int, y : string) : int 
 { ... }
 </pre>
@@ -410,14 +410,14 @@ static foo (x : int, y : string) : int
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 class Foo {
   public Foo (int x) 
   { ... }
 }
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 class Foo {
   public this (x : int) 
   { ... }
@@ -429,14 +429,14 @@ class Foo {
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 class Foo {
   ~Foo () 
   { ... }
 }
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 class Foo {
   protected override Finalize () : void
   { ... }
@@ -448,14 +448,14 @@ class Foo {
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 class Foo : Bar {
   public Foo (int x) : base (x) 
   { ... }
 }
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 class Foo : Bar {
   public this (x : int) { 
     base (x); 
@@ -469,13 +469,13 @@ class Foo : Bar {
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 class Foo {
   int x;
 }
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 class Foo {
   mutable x : int;
 }
@@ -485,14 +485,14 @@ class Foo {
 </tr>
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 class Foo {
   readonly int x;
   const int y = 10;
 }
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 class Foo {
   x : int;
   y : int = 10;
@@ -504,13 +504,13 @@ class Foo {
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 class Foo {
   static int x = 1;
 }
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 class Foo {
   static mutable x : int = 1;
 }
@@ -520,7 +520,7 @@ class Foo {
 
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 class Foo { 
   static readonly int x; 
   static int method() { ... } 
@@ -528,7 +528,7 @@ class Foo {
 </pre>
 </td>
 <td>
-<pre>
+<pre lang="nemerle">
 module Foo { 
   x : int; 
   method() : int { ... } 
@@ -539,7 +539,7 @@ module Foo {
 </tr>
 
 <tr><td>
-<pre>
+<pre lang="csharp">
 using System.Runtime.CompilerServices.CSharp;
 
 class C {
@@ -552,7 +552,7 @@ class C {
 }
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 class C {
   public Item [i : int] : object 
   { ... }
@@ -576,7 +576,7 @@ class C {
 </td>
 </tr>
 <tr><td>
-<pre>
+<pre lang="csharp">
 interface SpeaksEnglish{
     void Speak();
 }
@@ -591,7 +591,7 @@ class GermanTransfer : SpeaksEnglish, SpeaksGerman{
 }
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 interface SpeaksEnglish{
     Speak() : void;
 }
@@ -617,11 +617,11 @@ class GermanTransfer : SpeaksEnglish, SpeaksGerman{
  </tr>
  
 <tr><td>
-<pre>
+<pre lang="csharp">
 class A <T> { T x; }
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 class A [T] { x : T; }
 </pre>
 </td><td> Type parameters are written in square brackets [...].
@@ -629,11 +629,11 @@ class A [T] { x : T; }
 </tr>
  
 <tr><td>
-<pre>
+<pre lang="csharp">
 typeof(A<,>);
 </pre>
 </td><td>
-<pre>
+<pre lang="nemerle">
 typeof(A[_,_]);
 </pre>
 </td><td>typeof expression
