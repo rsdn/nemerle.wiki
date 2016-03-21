@@ -48,12 +48,12 @@ Variables defined with <code>mutable</code> can be changed once defined. Most va
 
 <tr><td>
 <pre lang="csharp">
-var = 3; //Will compile.
+var x = 3; //Will compile.
 var y; y = "foo";//Won't compile.
 </pre>
 </td><td>
 <pre lang="nemerle">
-def = 3;//Will compile!
+def x = 3;//Will compile!
 mutable y; y = "foo";//Will compile!
 </pre>
 </td><td>
