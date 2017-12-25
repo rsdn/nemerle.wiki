@@ -2,5 +2,5 @@
 2. Uninstall Nemerle if it was installed from msi installer (Control Panel\Programs\Programs and Features).
 3. Uninstall Nemerle VS integration plugin if it was by previous build process (menu Tools\Extensions and Updates).
 ![](https://raw.githubusercontent.com/rsdn/nemerle/master/doc/BuildProcess/UninstallNemerlePlugin.png)
-4. Open console (cmd.exe) or some file manager like Total Commander or Far with Administrator rights (choice "Run as Administrator" in a context menu).
+4. Open "Developer Command Prompt for VS 201?" (from Windows Start menu) with Administrator rights (choice "Run as Administrator" in a context menu). Or open console (cmd.exe) or some file manager like Total Commander or Far and make sure that the VS150COMNTOOLS  environment variable is set (point to <<VS Install Dir>>\Common7\Tools\).
 5. Run DevBuildQuick-VS201?.cmd (with Administrator rights) where ? is version (year) of Visual Studio installed on this computer. If you have multiple versions of VS installed select the highest version. You cannot build VS plugin for older versions.
